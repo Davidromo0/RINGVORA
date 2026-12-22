@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_27",
+  "name": "Valkiria de Plata",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_35.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 24,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "relampago",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

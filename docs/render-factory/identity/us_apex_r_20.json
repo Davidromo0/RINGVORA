@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_20",
+  "name": "Hayden Rhodes",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_03.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 21,
+    "ageBracket": "18-22",
+    "nationality": "US",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

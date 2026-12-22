@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_22",
+  "name": "César Ríos",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/lucha_cyber_cyan.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 23,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#DC2626",
+    "hairStyle": "mohawk",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "relampago",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

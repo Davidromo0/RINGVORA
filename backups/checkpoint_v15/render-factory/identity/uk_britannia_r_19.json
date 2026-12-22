@@ -1,0 +1,42 @@
+{
+  "id": "uk_britannia_r_19",
+  "name": "Mélanie Côté",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_20.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 23,
+    "ageBracket": "23-27",
+    "nationality": "CA",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#DC2626",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

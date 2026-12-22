@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_5",
+  "name": "Sienna Hollis",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_35.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

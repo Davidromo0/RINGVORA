@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_12",
+  "name": "Miles Wolfe",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/ms_09.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 27,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "bald",
+    "hairLength": "none",
+    "facialHair": "full_beard",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#D97706",
+      "secondaryColor": "#D97706"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#D97706",
+      "secondaryColor": "#D97706"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

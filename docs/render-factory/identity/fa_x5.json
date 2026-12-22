@@ -1,0 +1,42 @@
+{
+  "id": "fa_x5",
+  "name": "Tessa Vance",
+  "source": "free_agent_ext",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/roster_portraits/fa_x5.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

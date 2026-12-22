@@ -1,0 +1,42 @@
+{
+  "id": "ff_1",
+  "name": "Toro Salvatierra",
+  "source": "league:mx_furia",
+  "companyName": "Furia Fronteriza",
+  "portraitUrl": "/src/assets/images/roster_portraits/mp_01.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: luchador de cabello largo oscuro, barba, cicatriz y tatuaje tribal. Render: hombre de cabello corto en malla azul/negra con toro.",
+  "attributes": {
+    "gender": "M",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

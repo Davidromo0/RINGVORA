@@ -1,0 +1,42 @@
+{
+  "id": "uk_britannia_r_5",
+  "name": "Ruby Sinclair",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_07.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

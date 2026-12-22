@@ -1,0 +1,42 @@
+{
+  "id": "mx_consejo_r_20",
+  "name": "Centella Chicali",
+  "source": "league:mx_consejo",
+  "companyName": "Consejo Azteca de Lucha",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_11.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 21,
+    "ageBracket": "18-22",
+    "nationality": "MX",
+    "skinTone": "#E4B48C",
+    "hairColor": "#DC2626",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "relampago",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_2",
+  "name": "Estrella Americana",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_15.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 30,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "azteca",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

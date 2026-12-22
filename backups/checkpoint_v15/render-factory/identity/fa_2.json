@@ -1,0 +1,42 @@
+{
+  "id": "fa_2",
+  "name": "César Drago",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/portraits/pacific_power.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#FACC15",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "goatee",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "robe",
+      "accentColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

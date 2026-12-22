@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_10",
+  "name": "Derrick Rhodes",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/mp_24.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#FACC15",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

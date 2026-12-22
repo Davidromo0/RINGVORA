@@ -1,0 +1,42 @@
+{
+  "id": "mx_consejo_r_8",
+  "name": "Jimena Guerrero",
+  "source": "league:mx_consejo",
+  "companyName": "Consejo Azteca de Lucha",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_13.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

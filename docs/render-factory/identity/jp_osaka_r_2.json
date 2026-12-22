@@ -1,0 +1,42 @@
+{
+  "id": "jp_osaka_r_2",
+  "name": "Asuka Nakamura",
+  "source": "league:jp_osaka",
+  "companyName": "Osaka Dragon Gate",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_00.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "Generado con retrato wj_00.webp. Coincidencia exacta: corte bob negro con flequillo, lunar bajo el ojo izquierdo y singlet negro con bordado geométrico. Hoja: batch_tier_s_03_contrast.webp.",
+  "attributes": {
+    "gender": "F",
+    "age": 28,
+    "ageBracket": "28-34",
+    "nationality": "JP",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#64748B",
+      "secondaryColor": "#64748B"
+    },
+    "facePaint": "lightning",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#64748B",
+      "secondaryColor": "#64748B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

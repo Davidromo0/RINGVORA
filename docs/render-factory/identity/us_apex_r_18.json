@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_18",
+  "name": "Cristian Escobar",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/lucha_tiger_gold.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "esmeralda",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

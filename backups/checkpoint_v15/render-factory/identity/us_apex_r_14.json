@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_14",
+  "name": "Dakota Hollis",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_11.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "lightning",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

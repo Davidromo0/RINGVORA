@@ -1,0 +1,42 @@
+{
+  "id": "us_ironclad_r_9",
+  "name": "Trent Bennett",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/roster_portraits/mp_30.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 27,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

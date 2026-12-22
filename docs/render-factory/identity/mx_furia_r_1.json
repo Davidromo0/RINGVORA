@@ -1,0 +1,42 @@
+{
+  "id": "mx_furia_r_1",
+  "name": "Ángel Celeste",
+  "source": "league:mx_furia",
+  "companyName": "Furia Fronteriza",
+  "portraitUrl": "/src/assets/images/roster_portraits/ml_01.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 30,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "azteca",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

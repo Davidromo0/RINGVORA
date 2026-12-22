@@ -1,0 +1,42 @@
+{
+  "id": "us_ironclad_r_13",
+  "name": "Nolan Ransom",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/powerhouse_viking_portrait_1797383112665.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 23,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#DC2626",
+    "hairStyle": "bald",
+    "hairLength": "none",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

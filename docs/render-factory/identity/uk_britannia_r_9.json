@@ -1,0 +1,42 @@
+{
+  "id": "uk_britannia_r_9",
+  "name": "Liam Mercer",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_09.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 27,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

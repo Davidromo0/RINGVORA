@@ -1,0 +1,42 @@
+{
+  "id": "mx_furia_r_6",
+  "name": "Gael Ríos",
+  "source": "league:mx_furia",
+  "companyName": "Furia Fronteriza",
+  "portraitUrl": "/src/assets/images/roster_portraits/mp_11.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#E4B48C",
+    "hairColor": "#DC2626",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    },
+    "facePaint": "crimson_eye",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

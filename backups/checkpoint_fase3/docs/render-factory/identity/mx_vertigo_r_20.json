@@ -1,0 +1,42 @@
+{
+  "id": "mx_vertigo_r_20",
+  "name": "Neón Azteca",
+  "source": "league:mx_vertigo",
+  "companyName": "Vértigo Internacional",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_29.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 24,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#FACC15",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "relampago",
+      "primaryColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

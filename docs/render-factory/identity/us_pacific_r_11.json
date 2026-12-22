@@ -1,0 +1,42 @@
+{
+  "id": "us_pacific_r_11",
+  "name": "Scarlett Ransom",
+  "source": "league:us_pacific",
+  "companyName": "Pacific Elite Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_16.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "uk_britannia_r_8",
+  "name": "Imogen Kensington",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_19.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

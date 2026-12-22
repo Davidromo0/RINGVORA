@@ -1,0 +1,42 @@
+{
+  "id": "leg_6",
+  "name": "Kaori Takahashi",
+  "source": "legend",
+  "companyName": "Salón de Leyendas",
+  "portraitUrl": "/src/assets/images/legend_kaori_jp_1797463409685.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 47,
+    "ageBracket": "43+",
+    "nationality": "JP",
+    "skinTone": "#E4B48C",
+    "hairColor": "#94A3B8",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "robe",
+      "accentColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "w_9",
+  "name": "Mateo Navarro",
+  "source": "starter_custom",
+  "companyName": "Plantilla Base Custom",
+  "portraitUrl": "/src/assets/images/portraits/euro_tactician.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 27,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#0EA5E9",
+      "secondaryColor": "#0EA5E9"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#0EA5E9",
+      "secondaryColor": "#0EA5E9"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

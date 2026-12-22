@@ -1,0 +1,42 @@
+{
+  "id": "us_ironclad_r_15",
+  "name": "Hunter Driscoll",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/roster_portraits/ms_09.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "skull",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

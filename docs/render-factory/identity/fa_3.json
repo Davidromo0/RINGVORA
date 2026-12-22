@@ -1,0 +1,42 @@
+{
+  "id": "fa_3",
+  "name": "Lord Alistair",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/portraits/british.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 39,
+    "ageBracket": "35-42",
+    "nationality": "UK",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#451A03",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#991B1B",
+      "secondaryColor": "#991B1B"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "robe",
+      "accentColor": "#991B1B",
+      "secondaryColor": "#991B1B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

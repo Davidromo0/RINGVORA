@@ -1,0 +1,140 @@
+name: Build iOS IPA (Unsigned / Free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: 'Ejecutar suite completa de tests antes de compilar'
+        required: false
+        default: false
+        type: boolean
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect macOS & Xcode toolchain
+        run: |
+          sw_vers
+          ls -la /Applications | grep -i xcode || true
+          xcodebuild -version
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          if [ -f "package-lock.json" ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Verify TypeScript, UI rules & zero-SVG
+        run: |
+          npm run lint
+          node scripts/check-ui-rules.mjs
+          node scripts/check-no-svg.mjs
+
+      - name: Run full test suite (optional)
+        if: github.event.inputs.run_tests == 'true'
+        run: npm test
+
+      - name: Build web app (Vite + PWA)
+        run: npm run build
+
+      - name: Verify zero-SVG in built dist
+        run: node scripts/check-no-svg.mjs
+
+      - name: Prepare Capacitor iOS project & icons
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+          node scripts/sync-native-icons.mjs --platform ios
+
+      - name: Polish Info.plist metadata for iOS
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          APP_VER=$(node -p "require('./package.json').version.split('-')[0]")
+          BUILD_NUM="${{ github.run_number }}"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'RingSide GM'" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 'RingSide GM'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString '$APP_VER'" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion '$BUILD_NUM'" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance true" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool true" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :UIStatusBarStyle 'UIStatusBarStyleLightContent'" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIStatusBarStyle string 'UIStatusBarStyleLightContent'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :UIRequiresFullScreen false" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIRequiresFullScreen bool false" "$PLIST"
+
+      - name: Install CocoaPods if legacy Podfile exists
+        run: |
+          if [ -f "ios/App/Podfile" ] && [ ! -d "ios/App/App.xcworkspace" ]; then
+            cd ios/App
+            pod install
+          else
+            echo "SPM project detected (Capacitor 9) — no CocoaPods needed."
+          fi
+
+      - name: Build unsigned iOS Release app bundle
+        run: |
+          cd ios/App
+          if [ -d "App.xcworkspace" ]; then
+            PROJECT_ARG="-workspace App.xcworkspace"
+          else
+            PROJECT_ARG="-project App.xcodeproj"
+          fi
+          echo "Using $PROJECT_ARG"
+
+          xcodebuild $PROJECT_ARG \
+            -scheme App \
+            -resolvePackageDependencies \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" || true
+
+          xcodebuild $PROJECT_ARG \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
+            clean build
+
+      - name: Package unsigned IPA (ready for Sideloadly / AltStore / TrollStore)
+        run: |
+          APP_BUNDLE="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP_BUNDLE" || { echo "ERROR: App.app not found at $APP_BUNDLE"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/ipa-build/Payload" out-ipa
+          cp -R "$APP_BUNDLE" "$RUNNER_TEMP/ipa-build/Payload/"
+          cd "$RUNNER_TEMP/ipa-build"
+          zip -r -y "$GITHUB_WORKSPACE/out-ipa/RingSideGM-unsigned.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/out-ipa/RingSideGM-unsigned.ipa"
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ringside-gm-ios-unsigned-ipa
+          path: out-ipa/RingSideGM-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error

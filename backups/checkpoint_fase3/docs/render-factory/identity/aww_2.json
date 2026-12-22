@@ -1,0 +1,42 @@
+{
+  "id": "aww_2",
+  "name": "Damien Sterling",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/manager_suit.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: ejecutivo mayor canoso en traje y corbata. Render: luchador joven castaño en singlet.",
+  "attributes": {
+    "gender": "M",
+    "age": 33,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#D97706",
+      "secondaryColor": "#D97706"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#D97706",
+      "secondaryColor": "#D97706"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "jp_nippon_r_6",
+  "name": "Tomohiro Fujimoto",
+  "source": "league:jp_nippon",
+  "companyName": "Nippon Pro Spirit",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_06.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 33,
+    "ageBracket": "28-34",
+    "nationality": "JP",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#DC2626",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

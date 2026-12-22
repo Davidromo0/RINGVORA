@@ -1,0 +1,42 @@
+{
+  "id": "fa_28",
+  "name": "Haruka Nishimura",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/extra_haruka_jp_1797463425130.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "JP",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#A855F7",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#9333EA",
+      "secondaryColor": "#9333EA"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#9333EA",
+      "secondaryColor": "#9333EA"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

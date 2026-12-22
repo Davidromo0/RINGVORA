@@ -1,0 +1,42 @@
+{
+  "id": "aww_1",
+  "name": "Marcus Rex",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/hardcore_mohawk.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: hombre blanco con mohawk y cicatriz. Render: hombre afrodescendiente con barba en malla roja.",
+  "attributes": {
+    "gender": "M",
+    "age": 35,
+    "ageBracket": "35-42",
+    "nationality": "US",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#DC2626",
+      "secondaryColor": "#DC2626"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

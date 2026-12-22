@@ -1,0 +1,42 @@
+{
+  "id": "ca_maple_r_1",
+  "name": "Owen MacLeod",
+  "source": "league:ca_maple",
+  "companyName": "Maple Leaf Grappling",
+  "portraitUrl": "/src/assets/images/legend_gordy_ca_1797463409021.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: veterano canoso con barba poblada y chaleco de cuero. Render: joven afeitado en singlet morado.",
+  "attributes": {
+    "gender": "M",
+    "age": 35,
+    "ageBracket": "35-42",
+    "nationality": "CA",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "full_beard",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

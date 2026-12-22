@@ -1,0 +1,42 @@
+{
+  "id": "fa_4",
+  "name": "Renata Fuerza",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/portraits/woman_brawler_braids.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 31,
+    "ageBracket": "28-34",
+    "nationality": "UK",
+    "skinTone": "#C98E63",
+    "hairColor": "#DC2626",
+    "hairStyle": "mohawk",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

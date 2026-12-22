@@ -1,0 +1,42 @@
+{
+  "id": "jp_osaka_r_1",
+  "name": "Oni de Plata",
+  "source": "league:jp_osaka",
+  "companyName": "Osaka Dragon Gate",
+  "portraitUrl": "/src/assets/images/roster_portraits/ml_06.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "Intento 1 rechazado (cinturón no solicitado). Intento 2 regenerado con retrato ml_06.webp: máscara Oni plateada/roja con cuernos, armadura plateada, sin cinturón extra. Hoja: batch_tier_s_03_contrast.webp.",
+  "attributes": {
+    "gender": "M",
+    "age": 38,
+    "ageBracket": "35-42",
+    "nationality": "JP",
+    "skinTone": "#A56B43",
+    "hairColor": "#DC2626",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "oni",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#EA580C",
+      "secondaryColor": "#EA580C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

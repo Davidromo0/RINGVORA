@@ -1,0 +1,42 @@
+{
+  "id": "ca_maple_r_3",
+  "name": "Tristan Côté",
+  "source": "league:ca_maple",
+  "companyName": "Maple Leaf Grappling",
+  "portraitUrl": "/src/assets/images/portraits/legend_vance_us.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 28,
+    "ageBracket": "28-34",
+    "nationality": "CA",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#DC2626",
+    "hairStyle": "spiky",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    },
+    "facePaint": "crimson_eye",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

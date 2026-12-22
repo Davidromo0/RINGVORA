@@ -1,0 +1,42 @@
+{
+  "id": "w_8",
+  "name": "Bruno Coloso",
+  "source": "starter_custom",
+  "companyName": "Plantilla Base Custom",
+  "portraitUrl": "/src/assets/images/portraits/headshot_w_8.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 35,
+    "ageBracket": "35-42",
+    "nationality": "UK",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "bald",
+    "hairLength": "none",
+    "facialHair": "full_beard",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#F97316",
+      "secondaryColor": "#F97316"
+    },
+    "facePaint": "lightning",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "singlet",
+      "accentColor": "#F97316",
+      "secondaryColor": "#F97316"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

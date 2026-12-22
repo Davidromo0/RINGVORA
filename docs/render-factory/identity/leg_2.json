@@ -1,0 +1,42 @@
+{
+  "id": "leg_2",
+  "name": "Takeshi Watanabe",
+  "source": "legend",
+  "companyName": "Salón de Leyendas",
+  "portraitUrl": "/src/assets/images/portraits/legend_watanabe_jp.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 51,
+    "ageBracket": "43+",
+    "nationality": "JP",
+    "skinTone": "#E4B48C",
+    "hairColor": "#E2E8F0",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#3B82F6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "robe",
+      "accentColor": "#3B82F6",
+      "secondaryColor": "#3B82F6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

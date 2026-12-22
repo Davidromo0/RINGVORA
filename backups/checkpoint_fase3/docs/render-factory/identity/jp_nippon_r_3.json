@@ -1,0 +1,42 @@
+{
+  "id": "jp_nippon_r_3",
+  "name": "Haruto Shibata",
+  "source": "league:jp_nippon",
+  "companyName": "Nippon Pro Spirit",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_00.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 30,
+    "ageBracket": "28-34",
+    "nationality": "JP",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

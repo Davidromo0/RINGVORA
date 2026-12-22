@@ -1,0 +1,42 @@
+{
+  "id": "ca_maple_r_16",
+  "name": "Harrison Blackwood",
+  "source": "league:ca_maple",
+  "companyName": "Maple Leaf Grappling",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_29.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 23,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "spiky",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "singlet",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

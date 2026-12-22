@@ -1,0 +1,42 @@
+{
+  "id": "cal_1",
+  "name": "El Jaguar Solís",
+  "source": "league:mx_consejo",
+  "companyName": "Consejo Azteca de Lucha",
+  "portraitUrl": "/src/assets/images/portraits/lucha_emerald.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: máscara verde esmeralda con cruz dorada sin orejas. Render: máscara diferente con orejas de jaguar y cinturón no solicitado.",
+  "attributes": {
+    "gender": "M",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "tigre",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#10B981"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#10B981",
+      "secondaryColor": "#10B981"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

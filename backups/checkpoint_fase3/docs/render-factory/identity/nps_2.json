@@ -1,0 +1,42 @@
+{
+  "id": "nps_2",
+  "name": "Akira Hoshino",
+  "source": "league:jp_nippon",
+  "companyName": "Nippon Pro Spirit",
+  "portraitUrl": "/src/assets/images/joshi_striker_portrait_1797383112396.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 28,
+    "ageBracket": "28-34",
+    "nationality": "JP",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#FACC15",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

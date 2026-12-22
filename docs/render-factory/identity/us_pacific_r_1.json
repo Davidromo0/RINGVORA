@@ -1,0 +1,42 @@
+{
+  "id": "us_pacific_r_1",
+  "name": "Colton Rhodes",
+  "source": "league:us_pacific",
+  "companyName": "Pacific Elite Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/showman_extravagant.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 33,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#DC2626",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

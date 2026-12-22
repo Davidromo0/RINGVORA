@@ -1,0 +1,8 @@
+{
+  "minApprovedRenders": 69,
+  "minApprovedPercent": 24.9,
+  "releaseRequiredPercent": 100,
+  "maxFullBytes": 460800,
+  "maxThumbBytes": 92160,
+  "notes": "Baseline real verificado en disco: 69/277 renders aprobados (24.91%; 13 rechazados archivados en _rejected/; 0 mismatch). Pausa de generación de lotes por límite de cuota de gemini-3.1-flash-image."
+}

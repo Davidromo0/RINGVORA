@@ -1,0 +1,42 @@
+{
+  "id": "us_lonestar_r_11",
+  "name": "Cédric Poirier",
+  "source": "league:us_lonestar",
+  "companyName": "Lone Star Pro",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_14.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 21,
+    "ageBracket": "18-22",
+    "nationality": "CA",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "skull",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

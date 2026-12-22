@@ -1,0 +1,42 @@
+{
+  "id": "mx_consejo_r_21",
+  "name": "Tyson Kemp",
+  "source": "league:mx_consejo",
+  "companyName": "Consejo Azteca de Lucha",
+  "portraitUrl": "/src/assets/images/roster_portraits/mp_22.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#10B981"
+    },
+    "facePaint": "stripes",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#10B981",
+      "secondaryColor": "#10B981"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

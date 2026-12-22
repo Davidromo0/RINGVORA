@@ -1,0 +1,42 @@
+{
+  "id": "fa_9",
+  "name": "Oliver Vance",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/portraits/legend_vance_us.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 42,
+    "ageBracket": "35-42",
+    "nationality": "US",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#E2E8F0",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#64748B",
+      "secondaryColor": "#64748B"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#64748B",
+      "secondaryColor": "#64748B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

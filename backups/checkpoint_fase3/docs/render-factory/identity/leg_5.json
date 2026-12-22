@@ -1,0 +1,42 @@
+{
+  "id": "leg_5",
+  "name": "Reina Valkiria",
+  "source": "legend",
+  "companyName": "Salón de Leyendas",
+  "portraitUrl": "/src/assets/images/legend_reina_mx_1797463409606.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 49,
+    "ageBracket": "43+",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "spiky",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "azteca",
+      "primaryColor": "#E2E8F0",
+      "secondaryColor": "#E5A93C"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "robe",
+      "accentColor": "#E2E8F0",
+      "secondaryColor": "#E5A93C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

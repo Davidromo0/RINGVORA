@@ -1,0 +1,42 @@
+{
+  "id": "w_10",
+  "name": "Damián Sombra",
+  "source": "starter_custom",
+  "companyName": "Plantilla Base Custom",
+  "portraitUrl": "/src/assets/images/portraits/hardcore_mohawk.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#6366F1",
+      "secondaryColor": "#6366F1"
+    },
+    "facePaint": "skull",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "vest",
+      "accentColor": "#6366F1",
+      "secondaryColor": "#6366F1"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

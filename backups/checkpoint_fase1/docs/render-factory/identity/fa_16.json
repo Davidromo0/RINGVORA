@@ -1,0 +1,42 @@
+{
+  "id": "fa_16",
+  "name": "Noriaki Morita",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/roster_portraits/ml_06.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 36,
+    "ageBracket": "35-42",
+    "nationality": "JP",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "oni",
+      "primaryColor": "#991B1B",
+      "secondaryColor": "#F59E0B"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "robe",
+      "accentColor": "#991B1B",
+      "secondaryColor": "#F59E0B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

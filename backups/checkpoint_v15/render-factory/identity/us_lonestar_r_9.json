@@ -1,0 +1,42 @@
+{
+  "id": "us_lonestar_r_9",
+  "name": "Zane Kemp",
+  "source": "league:us_lonestar",
+  "companyName": "Lone Star Pro",
+  "portraitUrl": "/src/assets/images/roster_portraits/ms_03.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

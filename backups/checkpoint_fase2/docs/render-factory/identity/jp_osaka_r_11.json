@@ -1,0 +1,42 @@
+{
+  "id": "jp_osaka_r_11",
+  "name": "Araña Nocturna",
+  "source": "league:jp_osaka",
+  "companyName": "Osaka Dragon Gate",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_22.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 22,
+    "ageBracket": "18-22",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "tigre",
+      "primaryColor": "#D97706",
+      "secondaryColor": "#D97706"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#D97706",
+      "secondaryColor": "#D97706"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ca_maple_r_2",
+  "name": "Camille Gagnon",
+  "source": "league:ca_maple",
+  "companyName": "Maple Leaf Grappling",
+  "portraitUrl": "/src/assets/images/portraits/valkyrie.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: mujer musculosa con trenzas largas rubias/castañas y chaleco de cuero. Render: mujer de cabello oscuro recogido en singlet con hoja de arce.",
+  "attributes": {
+    "gender": "F",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "CA",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "spiky",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#10B981"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#10B981",
+      "secondaryColor": "#10B981"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

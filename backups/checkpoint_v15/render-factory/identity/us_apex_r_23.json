@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_23",
+  "name": "Pantera Azul",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_08.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 22,
+    "ageBracket": "18-22",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "esmeralda",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#10B981"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#10B981",
+      "secondaryColor": "#10B981"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

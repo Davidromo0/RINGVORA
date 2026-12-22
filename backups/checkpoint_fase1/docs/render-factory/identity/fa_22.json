@@ -1,0 +1,42 @@
+{
+  "id": "fa_22",
+  "name": "Diego Santoro",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_22.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "full_beard",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#0284C7",
+      "secondaryColor": "#0284C7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "singlet",
+      "accentColor": "#0284C7",
+      "secondaryColor": "#0284C7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

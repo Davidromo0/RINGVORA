@@ -1,0 +1,42 @@
+{
+  "id": "mlg_1",
+  "name": "Liam Hartwell",
+  "source": "league:ca_maple",
+  "companyName": "Maple Leaf Grappling",
+  "portraitUrl": "/src/assets/images/canadian_tech_portrait_1797383112308.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 31,
+    "ageBracket": "28-34",
+    "nationality": "CA",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#FACC15",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

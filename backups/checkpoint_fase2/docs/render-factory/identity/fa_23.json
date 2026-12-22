@@ -1,0 +1,42 @@
+{
+  "id": "fa_23",
+  "name": "Rey Relámpago",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/extra_relampago_mx_1797463408992.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 24,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#92400E",
+    "hairStyle": "mohawk",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "relampago",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#FACC15"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#FACC15"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

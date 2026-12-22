@@ -1,0 +1,42 @@
+{
+  "id": "us_ironclad_r_14",
+  "name": "Natalie Strickland",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_24.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 24,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#2563EB",
+      "secondaryColor": "#2563EB"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

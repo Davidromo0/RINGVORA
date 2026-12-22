@@ -1,0 +1,42 @@
+{
+  "id": "us_ironclad_r_1",
+  "name": "Miles Mercer",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/portraits/giant.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#D97706",
+      "secondaryColor": "#D97706"
+    },
+    "facePaint": "stripes",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#D97706",
+      "secondaryColor": "#D97706"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

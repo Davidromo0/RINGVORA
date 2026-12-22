@@ -1,0 +1,42 @@
+{
+  "id": "leg_1",
+  "name": "El Cometa Mendoza",
+  "source": "legend",
+  "companyName": "Salón de Leyendas",
+  "portraitUrl": "/src/assets/images/portraits/legend_cometa_mx.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 54,
+    "ageBracket": "43+",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#18181B",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "azteca",
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#E2E8F0"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "robe",
+      "accentColor": "#F59E0B",
+      "secondaryColor": "#E2E8F0"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fa_x8",
+  "name": "Dominic Keller",
+  "source": "free_agent_ext",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/roster_portraits/fa_x8.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 22,
+    "ageBracket": "18-22",
+    "nationality": "US",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "full_beard",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#64748B",
+      "secondaryColor": "#64748B"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#64748B",
+      "secondaryColor": "#64748B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

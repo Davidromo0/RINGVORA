@@ -1,0 +1,42 @@
+{
+  "id": "mx_vertigo_r_3",
+  "name": "Sombra Carmesí",
+  "source": "league:mx_vertigo",
+  "companyName": "Vértigo Internacional",
+  "portraitUrl": "/src/assets/images/roster_portraits/ml_27.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "tigre",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "vest",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "mx_consejo_r_12",
+  "name": "Código Cian",
+  "source": "league:mx_consejo",
+  "companyName": "Consejo Azteca de Lucha",
+  "portraitUrl": "/src/assets/images/roster_portraits/ml_17.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 33,
+    "ageBracket": "28-34",
+    "nationality": "MX",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "esmeralda",
+      "primaryColor": "#64748B",
+      "secondaryColor": "#64748B"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#64748B",
+      "secondaryColor": "#64748B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

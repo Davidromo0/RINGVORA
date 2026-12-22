@@ -1,0 +1,42 @@
+{
+  "id": "uk_britannia_r_6",
+  "name": "Tobias Bennett",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_20.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "UK",
+    "skinTone": "#A56B43",
+    "hairColor": "#DC2626",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "full_beard",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

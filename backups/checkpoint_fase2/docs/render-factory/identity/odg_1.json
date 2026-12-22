@@ -1,0 +1,42 @@
+{
+  "id": "odg_1",
+  "name": "Ryota Hayabusa",
+  "source": "league:jp_osaka",
+  "companyName": "Osaka Dragon Gate",
+  "portraitUrl": "/src/assets/images/portraits/puro_junior.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "JP",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "full_beard",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

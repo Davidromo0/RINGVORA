@@ -1,0 +1,42 @@
+{
+  "id": "ca_maple_r_2",
+  "name": "Camille Gagnon",
+  "source": "league:ca_maple",
+  "companyName": "Maple Leaf Grappling",
+  "portraitUrl": "/src/assets/images/portraits/valkyrie.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "Regenerado con retrato valkyrie.webp. Coincidencia exacta: mujer musculosa con trenzas pegadas, singlet burdeos y chaleco de cuero con tachuelas. Hoja: batch_tier_s_02_contrast.webp.",
+  "attributes": {
+    "gender": "F",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "CA",
+    "skinTone": "#F5D0B5",
+    "hairColor": "#18181B",
+    "hairStyle": "spiky",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "visor",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#10B981"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#10B981",
+      "secondaryColor": "#10B981"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

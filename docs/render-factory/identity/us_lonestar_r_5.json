@@ -1,0 +1,42 @@
+{
+  "id": "us_lonestar_r_5",
+  "name": "Miles Ransom",
+  "source": "league:us_lonestar",
+  "companyName": "Lone Star Pro",
+  "portraitUrl": "/src/assets/images/roster_portraits/ms_29.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 31,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#EC4899",
+      "secondaryColor": "#EC4899"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

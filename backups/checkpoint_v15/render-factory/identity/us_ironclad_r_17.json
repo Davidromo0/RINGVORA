@@ -1,0 +1,42 @@
+{
+  "id": "us_ironclad_r_17",
+  "name": "Brooke Mercer",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_16.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 21,
+    "ageBracket": "18-22",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#DC2626",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

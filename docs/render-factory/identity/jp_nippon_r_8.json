@@ -1,0 +1,42 @@
+{
+  "id": "jp_nippon_r_8",
+  "name": "Yuna Mori",
+  "source": "league:jp_nippon",
+  "companyName": "Nippon Pro Spirit",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_18.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 23,
+    "ageBracket": "23-27",
+    "nationality": "JP",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "us_pacific_r_25",
+  "name": "Fénix Escarlata",
+  "source": "league:us_pacific",
+  "companyName": "Pacific Elite Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_07.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 21,
+    "ageBracket": "18-22",
+    "nationality": "MX",
+    "skinTone": "#E4B48C",
+    "hairColor": "#DC2626",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "azteca",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#B91C1C",
+      "secondaryColor": "#B91C1C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

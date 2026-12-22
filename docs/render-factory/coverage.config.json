@@ -1,0 +1,8 @@
+{
+  "minApprovedRenders": 180,
+  "minApprovedPercent": 64.9,
+  "releaseRequiredPercent": 100,
+  "maxFullBytes": 460800,
+  "maxThumbBytes": 92160,
+  "notes": "Baseline real verificado en disco: 180/277 renders aprobados (64.98%; 13 rechazados archivados en _rejected/; 0 mismatch)."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "us_pacific_r_15",
+  "name": "Noah Côté",
+  "source": "league:us_pacific",
+  "companyName": "Pacific Elite Wrestling",
+  "portraitUrl": "/src/assets/images/extra_connor_ca_1797463425991.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 33,
+    "ageBracket": "28-34",
+    "nationality": "CA",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "mohawk",
+    "hairLength": "short-medium",
+    "facialHair": "stubble",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#D97706",
+      "secondaryColor": "#D97706"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#D97706",
+      "secondaryColor": "#D97706"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "pew_2",
+  "name": "Madison Blaire",
+  "source": "league:us_pacific",
+  "companyName": "Pacific Elite Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/woman_flyer_blonde.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 26,
+    "ageBracket": "23-27",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fa_7",
+  "name": "Camila Fénix",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/luchadora_phoenix_portrait_1797383110908.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 24,
+    "ageBracket": "23-27",
+    "nationality": "MX",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "azteca",
+      "primaryColor": "#22C55E",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#22C55E",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "minApprovedRenders": 0,
+  "minApprovedPercent": 0,
+  "releaseRequiredPercent": 100,
+  "maxFullBytes": 460800,
+  "maxThumbBytes": 92160,
+  "notes": "Baseline real tras auditoría de identidad v1.2 (0/277 renders aprobados; 13 rechazados movidos a _rejected/). Subir este umbral conforme se aprueben lotes de la Pista R. Nunca bajar el umbral para forzar verde."
+}

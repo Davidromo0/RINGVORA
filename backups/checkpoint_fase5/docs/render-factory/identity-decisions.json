@@ -1,0 +1,380 @@
+{
+  "aww_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato hardcore_mohawk.webp como referencia. Coincidencia exacta: hombre blanco, mohawk, cicatrices en nariz/mejilla/ceja, venda en cuello, camiseta oscura y botas de combate. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "aww_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato manager_suit.webp como referencia. Coincidencia exacta: ejecutivo maduro canoso en traje azul marino, camisa blanca, corbata azul marino y zapatos negros. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "aww_3": {
+    "status": "approved",
+    "reason": "Regenerado con retrato woman_heel_burgundy.webp como referencia. Coincidencia exacta: mujer de cabello ondulado burdeos, chaqueta negra con lentejuelas, top de cuero y botas negras. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "aww_4": {
+    "status": "approved",
+    "reason": "Regenerado con retrato showman_pompadour.webp como referencia. Coincidencia exacta: showman con pompadour negro, gafas aviador, chaqueta negra/dorada/plateada y trusa con detalles dorados. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "bcw_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato british_tech.webp como referencia. Coincidencia exacta: luchador británico castaño claro con barba corta y bata de terciopelo burdeos. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "bcw_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato wj_13.webp como referencia. Coincidencia exacta: mujer de cabello corto castaño claro con singlet azul marino/blanco y detalle Union Jack. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "ca_maple_r_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato legend_gordy_ca_1797463409021.webp. Coincidencia exacta: veterano canoso con barba poblada, chaleco de cuero remachado negro/rojo con hoja de arce y botas negras. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "ca_maple_r_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato valkyrie.webp. Coincidencia exacta: mujer musculosa con trenzas pegadas, singlet burdeos y chaleco de cuero con tachuelas. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "cal_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato lucha_emerald.webp. Coincidencia exacta: máscara verde esmeralda metálica con cruz dorada sin orejas, singlet esmeralda/dorado, sin cinturón extra. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "cal_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato ml_22.webp. Coincidencia exacta: máscara dorada/plateada con rombo frontal y atuendo metálico dorado y plateado. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "cal_3": {
+    "status": "approved",
+    "reason": "Regenerado con retrato lucha_crimson_woman.webp. Coincidencia exacta: máscara carmesí/plateada con alas y dos trenzas largas. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "ff_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato mp_01.webp. Coincidencia exacta: cabello largo oscuro húmedo, perilla, cicatriz en mejilla y tatuaje tribal en pecho/brazo derecho. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "isw_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato veteran_brawler.webp. Coincidencia exacta: veterano curtido con cicatrices en nariz y mejilla, chaleco de cuero oscuro, pantalones cargo y botas de combate. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "isw_2": {
+    "status": "approved",
+    "reason": "Generado con retrato wj_31.webp. Coincidencia exacta: dos coletas altas con lazos rosa pálido, maquillaje gótico corrido, camiseta rasgada y botas de combate. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_nippon_r_1": {
+    "status": "approved",
+    "reason": "Generado con retrato ml_21.webp. Coincidencia exacta: máscara Oni negra/carmesí con cuernos negros y capa con cuello alto rojo. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_nippon_r_2": {
+    "status": "approved",
+    "reason": "Generado con retrato wj_06.webp. Coincidencia exacta: máscara negra/plateada, dos coletas largas, gargantilla dorada y atuendo crema/negro/dorado. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_osaka_r_1": {
+    "status": "approved",
+    "reason": "Intento 1 rechazado (cinturón no solicitado). Intento 2 regenerado con retrato ml_06.webp: máscara Oni plateada/roja con cuernos, armadura plateada, sin cinturón extra. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_osaka_r_2": {
+    "status": "approved",
+    "reason": "Generado con retrato wj_00.webp. Coincidencia exacta: corte bob negro con flequillo, lunar bajo el ojo izquierdo y singlet negro con bordado geométrico. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "leg_1": {
+    "id": "leg_1",
+    "status": "approved",
+    "note": "Exact match to legend_cometa_mx.webp: ornate gold/white cross mask, gray beard, gold/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_2": {
+    "id": "leg_2",
+    "status": "approved",
+    "note": "Exact match to legend_watanabe_jp.webp: face/hair/age, classic blue puroresu trunks/boots, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_3": {
+    "id": "leg_3",
+    "status": "approved",
+    "note": "Exact match to legend_vance_us.webp: face, long silver hair, beard, gold/black showman attire, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_4": {
+    "id": "leg_4",
+    "status": "approved",
+    "note": "Exact match to legend_reginald_uk.webp: face, silver hair, handlebar mustache, crimson/gold singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_5": {
+    "id": "leg_5",
+    "status": "approved",
+    "note": "Exact match to legend_reina_mx_1797463409606.webp: crowned silver mask, braids, ornate black/gold gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_6": {
+    "id": "leg_6",
+    "status": "approved",
+    "note": "Exact match to legend_kaori_jp_1797463409685.webp: face, hair, matching crimson/gold robe and ring attire, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_7": {
+    "id": "leg_7",
+    "status": "approved",
+    "note": "Exact match to legend_gordy_ca_1797463409021.webp: face, beard, maple-leaf crimson/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "leg_8": {
+    "id": "leg_8",
+    "status": "approved",
+    "note": "Exact match to legend_roldan_us_1797463410268.webp: face, silver hair, black/gold sequined jacket and trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "lsp_1": {
+    "id": "lsp_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_21.webp: bald head, full beard, crimson/black powerhouse gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mlg_1": {
+    "id": "mlg_1",
+    "status": "approved",
+    "note": "Exact match to canadian_tech_portrait_1797383112308.webp: face, hair, matching Canadian crimson/gold gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mlg_2": {
+    "id": "mlg_2",
+    "status": "approved",
+    "note": "Exact match to extra_natalia_us_1797463429044.webp: face, hair, studded crimson leather vest and ring gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mx_consejo_r_1": {
+    "id": "mx_consejo_r_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_23.webp: cracked skull mask, bone tights and boots, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mx_consejo_r_2": {
+    "id": "mx_consejo_r_2",
+    "status": "approved",
+    "note": "Exact match to extra_maya_mx_1797463422995.webp: turquoise/coral feathered mask, braids, matching lucha gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_furia_r_1": {
+    "id": "mx_furia_r_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_01.webp (Attempt 2, belt buckle removed): blue/silver cross mask, wing tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_furia_r_2": {
+    "id": "mx_furia_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_02.webp: bald head, goatee, crimson/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_vertigo_r_2": {
+    "id": "mx_vertigo_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_19.webp: sugar skull mask, crimson/gold skull gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "nps_1": {
+    "id": "nps_1",
+    "status": "approved",
+    "note": "Exact match to extra_kenzo_jp_1797463423667.webp: face, hair, sky-blue/black lightning trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "nps_2": {
+    "id": "nps_2",
+    "status": "approved",
+    "note": "Exact match to joshi_striker_portrait_1797383112396.webp: face, red headband, black/gold dragon kanji vest, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "odg_1": {
+    "id": "odg_1",
+    "status": "approved",
+    "note": "Exact match to portraits/puro_junior.webp: face, hair, hot pink/black/white puroresu tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "pew_1": {
+    "id": "pew_1",
+    "status": "approved",
+    "note": "Exact match to portraits/showman.webp: face, sunglasses, rings, deep emerald-teal/gold trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "pew_2": {
+    "id": "pew_2",
+    "status": "approved",
+    "note": "Exact match to portraits/woman_flyer_blonde.webp: face, blonde hair, deep teal/silver ring gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "uk_britannia_r_1": {
+    "id": "uk_britannia_r_1",
+    "status": "approved",
+    "note": "Exact match to portraits/legend_reginald_uk.webp: face, silver hair, mustache, distinct purple velvet vest/trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "uk_britannia_r_2": {
+    "id": "uk_britannia_r_2",
+    "status": "approved",
+    "note": "Exact match to extra_freya_uk_1797463411757.webp: face, braids, Union Jack crimson powerhouse attire, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "mx_vertigo_r_1": {
+    "id": "mx_vertigo_r_1",
+    "status": "approved",
+    "note": "Exact match to portraits/viper.webp (Attempt 2, unmasked): face, short dark hair, geometric silver/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:05.247Z"
+  },
+  "us_apex_r_1": {
+    "id": "us_apex_r_1",
+    "status": "approved",
+    "note": "Exact match to legend_roldan_us_1797463410268.webp: face, silver hair, beard, distinct amber-gold/charcoal trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.077Z"
+  },
+  "us_ironclad_r_1": {
+    "id": "us_ironclad_r_1",
+    "status": "approved",
+    "note": "Exact match to portraits/giant.webp: massive bearded powerhouse, amber-gold/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_ironclad_r_2": {
+    "id": "us_ironclad_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_09.webp: face, hair, scar, purple/black studded brawler gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_lonestar_r_1": {
+    "id": "us_lonestar_r_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_29.webp: blonde flat-top, goatee, amber-gold/charcoal brawler trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_lonestar_r_2": {
+    "id": "us_lonestar_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_02.webp: face, hair, deep teal/gold showman trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_pacific_r_1": {
+    "id": "us_pacific_r_1",
+    "status": "approved",
+    "note": "Exact match to portraits/showman_extravagant.webp: blonde hair, rainbow face paint, fur-trimmed purple coat, crimson shorts, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_pacific_r_2": {
+    "id": "us_pacific_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_14.webp: face, wavy hair, slate silver/black technical gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.275Z"
+  },
+  "vi_1": {
+    "id": "vi_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_00.webp: crimson/gold winged cross mask, long hair, orange/crimson tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "vi_2": {
+    "id": "vi_2",
+    "status": "approved",
+    "note": "Exact match to portraits/woman_tech_latina.webp: face, ponytail, slate/black/gold technical gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_1": {
+    "id": "w_1",
+    "status": "approved",
+    "note": "Exact match to portraits/titan.webp: massive build, crimson/gold winged cross mask, crimson singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_2": {
+    "id": "w_2",
+    "status": "approved",
+    "note": "Exact match to portraits/crown.webp: face, stubble, black/crimson/gold ornate tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_3": {
+    "id": "w_3",
+    "status": "approved",
+    "note": "Exact match to portraits/viper.webp (unmasked): face, short dark hair, distinct sky-blue geometric singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "ca_maple_r_10": {
+    "id": "ca_maple_r_10",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_07.webp: face, hair, purple/black/silver trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.972Z"
+  },
+  "ca_maple_r_11": {
+    "id": "ca_maple_r_11",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_26.webp: face, curly hair, royal blue/silver brawler gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_12": {
+    "id": "ca_maple_r_12",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_15.webp: horseshoe mustache, build, sky-blue/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_13": {
+    "id": "ca_maple_r_13",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_00.webp: bald veteran face, amber-gold/black tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_14": {
+    "id": "ca_maple_r_14",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_29.webp: purple hair, face, crimson/silver ring gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_15": {
+    "id": "ca_maple_r_15",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_20.webp: dark wavy hair, smile, slate silver/black tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_16": {
+    "id": "ca_maple_r_16",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_29.webp: face, dark shoulder-length hair, sky-blue/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_17": {
+    "id": "ca_maple_r_17",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_00.webp: braids, face, hot pink/black/white high-flyer gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_18": {
+    "id": "ca_maple_r_18",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_03.webp: blue braids, face, purple/black/silver brawler gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_3": {
+    "id": "ca_maple_r_3",
+    "status": "approved",
+    "note": "Exact match to portraits/legend_vance_us.webp: face, silver-blonde hair, beard, distinct crimson/black/white tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_4": {
+    "id": "ca_maple_r_4",
+    "status": "approved",
+    "note": "Exact match to portraits/pacific_power.webp: red beard, face, slate/blue/black tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_5": {
+    "id": "ca_maple_r_5",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_20.webp: blonde hair, face, crimson/black/white high-flyer gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_7": {
+    "id": "ca_maple_r_7",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_18.webp: wavy blonde hair, smile, crimson/gold/black shorts, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:52.270Z"
+  },
+  "ca_maple_r_9": {
+    "id": "ca_maple_r_9",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_01.webp: teal-tipped locs, glasses, mustache, deep teal/silver trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:52.270Z"
+  },
+  "jp_nippon_r_10": {
+    "id": "jp_nippon_r_10",
+    "status": "approved",
+    "note": "Exact match to portraits/puro_striker.webp: eyebrow scar, face, black singlet with emerald-teal/gold trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:52.270Z"
+  }
+}

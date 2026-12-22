@@ -1,0 +1,53 @@
+{
+  "app": "RingSide GM",
+  "version": "1.0.0-beta.1",
+  "exportedAt": "2026-12-01T12:00:00.000Z",
+  "career": {
+    "screen": "PLAYING",
+    "week": 24,
+    "budget": 610000,
+    "fans": 68000,
+    "prestige": 61,
+    "soundEnabled": true,
+    "brand": {
+      "name": "Pacific Crown Pro",
+      "shortCode": "PCP",
+      "country": "JP",
+      "city": "Tokio",
+      "primaryColor": "#E5A93C",
+      "secondaryColor": "#0EA5E9",
+      "focus": "tecnica",
+      "difficulty": "normal",
+      "campaignLength": 0
+    },
+    "roster": [
+      {
+        "id": "w_v1_1",
+        "name": "Takeshi Storm",
+        "alias": "Zero",
+        "ovr": 85,
+        "skill": 87,
+        "popularity": 83,
+        "charisma": 79,
+        "stamina": 88,
+        "morale": 84,
+        "fatigue": 10,
+        "injuredWeeks": 0,
+        "salary": 8500,
+        "contractWeeks": 30,
+        "alignment": "Técnico",
+        "style": "Técnico",
+        "division": "Masculina",
+        "cardPosition": "Estelar",
+        "nationality": "JP"
+      }
+    ],
+    "leagues": [],
+    "freeAgents": [],
+    "retiredLegends": [],
+    "championships": [],
+    "booking": [],
+    "history": [],
+    "rivalries": []
+  }
+}

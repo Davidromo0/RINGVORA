@@ -1,0 +1,42 @@
+{
+  "id": "isw_1",
+  "name": "Kade \"Mazo\" Callahan",
+  "source": "league:us_ironclad",
+  "companyName": "Ironclad Syndicate",
+  "portraitUrl": "/src/assets/images/portraits/veteran_brawler.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "Regenerado con retrato veteran_brawler.webp. Coincidencia exacta: veterano curtido con cicatrices en nariz y mejilla, chaleco de cuero oscuro, pantalones cargo y botas de combate. Hoja: batch_tier_s_03_contrast.webp.",
+  "attributes": {
+    "gender": "M",
+    "age": 37,
+    "ageBracket": "35-42",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "bald",
+    "hairLength": "none",
+    "facialHair": "stubble",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

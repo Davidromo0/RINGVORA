@@ -1,0 +1,42 @@
+{
+  "id": "bcw_1",
+  "name": "Arthur Pendelton",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/british_tech.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "Regenerado con retrato british_tech.webp como referencia. Coincidencia exacta: luchador británico castaño claro con barba corta y bata de terciopelo burdeos. Hoja: batch_tier_s_01_contrast.webp.",
+  "attributes": {
+    "gender": "M",
+    "age": 38,
+    "ageBracket": "35-42",
+    "nationality": "UK",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "stubble",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#D97706",
+      "secondaryColor": "#D97706"
+    },
+    "facePaint": "none",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#D97706",
+      "secondaryColor": "#D97706"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

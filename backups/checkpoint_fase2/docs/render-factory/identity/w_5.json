@@ -1,0 +1,42 @@
+{
+  "id": "w_5",
+  "name": "Kaito Takahashi",
+  "source": "starter_custom",
+  "companyName": "Plantilla Base Custom",
+  "portraitUrl": "/src/assets/images/portraits/samurai.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 30,
+    "ageBracket": "28-34",
+    "nationality": "JP",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#18181B",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "full_beard",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#3B82F6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "singlet",
+      "accentColor": "#3B82F6",
+      "secondaryColor": "#3B82F6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

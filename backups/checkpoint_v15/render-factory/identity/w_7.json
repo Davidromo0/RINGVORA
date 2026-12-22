@@ -1,0 +1,42 @@
+{
+  "id": "w_7",
+  "name": "Estrella Jade",
+  "source": "starter_custom",
+  "companyName": "Plantilla Base Custom",
+  "portraitUrl": "/src/assets/images/portraits/luchadora.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 22,
+    "ageBracket": "18-22",
+    "nationality": "MX",
+    "skinTone": "#A56B43",
+    "hairColor": "#DC2626",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "esmeralda",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#10B981"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#10B981",
+      "secondaryColor": "#10B981"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

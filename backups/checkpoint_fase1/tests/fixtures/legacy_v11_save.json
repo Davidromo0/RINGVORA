@@ -1,0 +1,97 @@
+{
+  "screen": "PLAYING",
+  "week": 3,
+  "budget": 420000,
+  "fans": 28500,
+  "prestige": 55,
+  "arenaTierIndex": 1,
+  "tvDealIndex": 1,
+  "trainingLevel": 1,
+  "activeSponsorIds": [],
+  "brand": {
+    "name": "Consejo Azteca Legacy",
+    "shortCode": "CAL",
+    "country": "MX",
+    "city": "Ciudad de México",
+    "campaignLength": 0,
+    "rosterQuality": "equilibrado",
+    "difficulty": "normal",
+    "startingBudgetTier": "medio",
+    "managedCompanyId": "mx_consejo"
+  },
+  "championships": [
+    {
+      "id": "cal_world_v11",
+      "leagueId": "player",
+      "name": "Campeonato Mundial CAL",
+      "tier": "principal",
+      "division": "Masculina",
+      "prestige": 78,
+      "prestigeBonus": 10,
+      "holderId": "cal_1",
+      "wonWeek": 1,
+      "defenses": 1,
+      "contenderIds": [],
+      "history": ["El Jaguar Solís (Sem. 1)"],
+      "reignHistory": [
+        {
+          "championId": "cal_1",
+          "championName": "El Jaguar Solís",
+          "wonWeek": 1,
+          "defenses": 1
+        }
+      ],
+      "stats": {
+        "totalReigns": 1,
+        "longestReignWeeks": 3,
+        "bestDefenseRating": 4.2
+      },
+      "imageUrl": "/src/assets/images/belt_world_championship_1797350210118.webp"
+    }
+  ],
+  "roster": [
+    {
+      "id": "cal_1",
+      "name": "El Jaguar Solís",
+      "alias": "El Rey de la Selva",
+      "bio": "Estrella mexicana",
+      "age": 29,
+      "retirementAge": 42,
+      "gender": "M",
+      "nationality": "MX",
+      "style": "Aéreo",
+      "alignment": "Face",
+      "tier": "Estelar",
+      "ovr": 84,
+      "potential": 90,
+      "popularity": 82,
+      "momentum": 76,
+      "morale": 85,
+      "stamina": 90,
+      "health": 96,
+      "accentColor": "#10B981",
+      "portraitUrl": "/src/assets/images/portraits/lucha_emerald.webp",
+      "titleHeld": "cal_world_v11",
+      "titlesHeld": ["cal_world_v11"]
+    }
+  ],
+  "tagTeams": [],
+  "freeAgents": [],
+  "retiredLegends": [],
+  "rivalries": [],
+  "pairEncounters": {},
+  "leagues": [],
+  "activeLoans": [],
+  "satisfactionAlerts": [],
+  "booking": [],
+  "history": [],
+  "lastShowOutcome": null,
+  "pendingEvent": null,
+  "nextShowRatingMod": 0,
+  "nextShowCrowdMod": 0,
+  "activeCollabLeagueId": null,
+  "marketingBoostWeeks": 0,
+  "counterProgramActive": false,
+  "soundEnabled": true,
+  "scoutCooldown": 0
+}

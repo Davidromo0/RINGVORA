@@ -1,0 +1,42 @@
+{
+  "id": "jp_osaka_r_3",
+  "name": "Tigre Dorado",
+  "source": "league:jp_osaka",
+  "companyName": "Osaka Dragon Gate",
+  "portraitUrl": "/src/assets/images/roster_portraits/ml_29.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 27,
+    "ageBracket": "23-27",
+    "nationality": "JP",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "long",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": true,
+      "maskType": "tigre",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

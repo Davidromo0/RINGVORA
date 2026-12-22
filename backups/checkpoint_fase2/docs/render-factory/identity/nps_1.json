@@ -1,0 +1,42 @@
+{
+  "id": "nps_1",
+  "name": "Kenji Sato",
+  "source": "league:jp_nippon",
+  "companyName": "Nippon Pro Spirit",
+  "portraitUrl": "/src/assets/images/extra_kenzo_jp_1797463423667.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 35,
+    "ageBracket": "35-42",
+    "nationality": "JP",
+    "skinTone": "#E4B48C",
+    "hairColor": "#DC2626",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "mustache",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Face",
+      "gearStyle": "bare_strap",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

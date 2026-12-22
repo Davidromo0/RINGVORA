@@ -1,0 +1,54 @@
+{
+  "aww_1": {
+    "status": "mismatch",
+    "reason": "Retrato: hombre blanco con mohawk y cicatriz. Render: hombre afrodescendiente con barba en malla roja."
+  },
+  "aww_2": {
+    "status": "mismatch",
+    "reason": "Retrato: ejecutivo mayor canoso en traje y corbata. Render: luchador joven castaño en singlet."
+  },
+  "aww_3": {
+    "status": "mismatch",
+    "reason": "Retrato: mujer de cabello ondulado burdeos/rojizo. Render: morena con coleta alta en atuendo cian."
+  },
+  "aww_4": {
+    "status": "mismatch",
+    "reason": "Retrato: showman con pompadour y gafas de sol. Render: cabello corto castaño genérico en malla negra y dorada."
+  },
+  "bcw_1": {
+    "status": "mismatch",
+    "reason": "Retrato: aristócrata británico cabello peinado castaño claro y bata burdeos. Render: luchador de cabello corto en singlet azul y naranja."
+  },
+  "bcw_2": {
+    "status": "mismatch",
+    "reason": "Retrato: mujer con cabello corto castaño claro y uniforme británico. Render: morena con trenzas en atuendo verde azulado."
+  },
+  "ca_maple_r_1": {
+    "status": "mismatch",
+    "reason": "Retrato: veterano canoso con barba poblada y chaleco de cuero. Render: joven afeitado en singlet morado."
+  },
+  "ca_maple_r_2": {
+    "status": "mismatch",
+    "reason": "Retrato: mujer musculosa con trenzas largas rubias/castañas y chaleco de cuero. Render: mujer de cabello oscuro recogido en singlet con hoja de arce."
+  },
+  "cal_1": {
+    "status": "mismatch",
+    "reason": "Retrato: máscara verde esmeralda con cruz dorada sin orejas. Render: máscara diferente con orejas de jaguar y cinturón no solicitado."
+  },
+  "cal_2": {
+    "status": "mismatch",
+    "reason": "Retrato: máscara blanca y dorada. Render: máscara morada con rayo plateado."
+  },
+  "cal_3": {
+    "status": "mismatch",
+    "reason": "Retrato: máscara carmesí/plateada con alas y dos trenzas largas. Render: máscara azul y dorada con coleta simple."
+  },
+  "ff_1": {
+    "status": "mismatch",
+    "reason": "Retrato: luchador de cabello largo oscuro, barba, cicatriz y tatuaje tribal. Render: hombre de cabello corto en malla azul/negra con toro."
+  },
+  "isw_1": {
+    "status": "mismatch",
+    "reason": "Retrato: veterano mayor muy curtido con cicatrices y chaleco. Render: luchador más joven con barba en singlet morado."
+  }
+}

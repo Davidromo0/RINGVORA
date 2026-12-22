@@ -1,0 +1,42 @@
+{
+  "id": "us_lonestar_r_3",
+  "name": "Derrick Maddox",
+  "source": "league:us_lonestar",
+  "companyName": "Lone Star Pro",
+  "portraitUrl": "/src/assets/images/roster_portraits/mp_27.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#FACC15",
+    "hairStyle": "ponytail",
+    "hairLength": "long",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

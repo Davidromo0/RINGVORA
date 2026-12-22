@@ -1,0 +1,42 @@
+{
+  "id": "us_apex_r_11",
+  "name": "Chloe Mercer",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wl_02.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 28,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fa_20",
+  "name": "Rocco Muerte",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/portraits/veteran_brawler.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 32,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#18181B",
+    "hairStyle": "mohawk",
+    "hairLength": "short-medium",
+    "facialHair": "stubble",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#991B1B",
+      "secondaryColor": "#991B1B"
+    },
+    "facePaint": "skull",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#991B1B",
+      "secondaryColor": "#991B1B"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

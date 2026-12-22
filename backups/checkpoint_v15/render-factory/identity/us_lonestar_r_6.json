@@ -1,0 +1,42 @@
+{
+  "id": "us_lonestar_r_6",
+  "name": "Shane Bennett",
+  "source": "league:us_lonestar",
+  "companyName": "Lone Star Pro",
+  "portraitUrl": "/src/assets/images/roster_portraits/ms_15.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 32,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#E4B48C",
+    "hairColor": "#92400E",
+    "hairStyle": "mohawk",
+    "hairLength": "short-medium",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#A855F7"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

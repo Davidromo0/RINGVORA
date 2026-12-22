@@ -1,0 +1,42 @@
+{
+  "id": "fa_10",
+  "name": "Tetsuya Hayashi",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/roster_portraits/mt_24.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 33,
+    "ageBracket": "28-34",
+    "nationality": "JP",
+    "skinTone": "#F1C7B1",
+    "hairColor": "#DC2626",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "full_beard",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#EF4444",
+      "secondaryColor": "#EF4444"
+    },
+    "facePaint": "none",
+    "scar": "cheek",
+    "attireHints": {
+      "style": "Brawler",
+      "alignment": "Face",
+      "gearStyle": "mask_collar",
+      "accentColor": "#EF4444",
+      "secondaryColor": "#EF4444"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

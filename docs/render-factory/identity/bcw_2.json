@@ -1,0 +1,42 @@
+{
+  "id": "bcw_2",
+  "name": "Evelyn Sterling",
+  "source": "league:uk_britannia",
+  "companyName": "Britannia Crown Wrestling",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_13.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": true,
+  "identityStatus": "approved",
+  "identityReason": "Regenerado con retrato wj_13.webp como referencia. Coincidencia exacta: mujer de cabello corto castaño claro con singlet azul marino/blanco y detalle Union Jack. Hoja: batch_tier_s_01_contrast.webp.",
+  "attributes": {
+    "gender": "F",
+    "age": 29,
+    "ageBracket": "28-34",
+    "nationality": "UK",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "vest",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

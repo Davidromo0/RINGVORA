@@ -1,0 +1,1050 @@
+{
+  "aww_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato hardcore_mohawk.webp como referencia. Coincidencia exacta: hombre blanco, mohawk, cicatrices en nariz/mejilla/ceja, venda en cuello, camiseta oscura y botas de combate. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "aww_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato manager_suit.webp como referencia. Coincidencia exacta: ejecutivo maduro canoso en traje azul marino, camisa blanca, corbata azul marino y zapatos negros. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "aww_3": {
+    "status": "approved",
+    "reason": "Regenerado con retrato woman_heel_burgundy.webp como referencia. Coincidencia exacta: mujer de cabello ondulado burdeos, chaqueta negra con lentejuelas, top de cuero y botas negras. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "aww_4": {
+    "status": "approved",
+    "reason": "Regenerado con retrato showman_pompadour.webp como referencia. Coincidencia exacta: showman con pompadour negro, gafas aviador, chaqueta negra/dorada/plateada y trusa con detalles dorados. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "bcw_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato british_tech.webp como referencia. Coincidencia exacta: luchador británico castaño claro con barba corta y bata de terciopelo burdeos. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "bcw_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato wj_13.webp como referencia. Coincidencia exacta: mujer de cabello corto castaño claro con singlet azul marino/blanco y detalle Union Jack. Hoja: batch_tier_s_01_contrast.webp."
+  },
+  "ca_maple_r_1": {
+    "id": "ca_maple_r_1",
+    "status": "approved",
+    "note": "Actualizado por coherencia de edad (35 años). Retrato único headshot_ca_maple_r_1.webp + render cuerpo completo: canadiense barbudo con chaleco de cuero negro/ciruela remachado con hoja de arce, sin canas prematuras, recorte limpio.",
+    "updatedAt": "2026-12-22T13:22:53.453Z"
+  },
+  "ca_maple_r_10": {
+    "id": "ca_maple_r_10",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_07.webp: face, hair, purple/black/silver trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.972Z"
+  },
+  "ca_maple_r_11": {
+    "id": "ca_maple_r_11",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_26.webp: face, curly hair, royal blue/silver brawler gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_12": {
+    "id": "ca_maple_r_12",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_15.webp: horseshoe mustache, build, sky-blue/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_13": {
+    "id": "ca_maple_r_13",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_00.webp: bald veteran face, amber-gold/black tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_14": {
+    "id": "ca_maple_r_14",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_29.webp: purple hair, face, crimson/silver ring gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_15": {
+    "id": "ca_maple_r_15",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_20.webp: dark wavy hair, smile, slate silver/black tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:05.973Z"
+  },
+  "ca_maple_r_16": {
+    "id": "ca_maple_r_16",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_29.webp: face, dark shoulder-length hair, sky-blue/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_17": {
+    "id": "ca_maple_r_17",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_00.webp: braids, face, hot pink/black/white high-flyer gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_18": {
+    "id": "ca_maple_r_18",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_03.webp: blue braids, face, purple/black/silver brawler gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato valkyrie.webp. Coincidencia exacta: mujer musculosa con trenzas pegadas, singlet burdeos y chaleco de cuero con tachuelas. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "ca_maple_r_3": {
+    "id": "ca_maple_r_3",
+    "status": "approved",
+    "note": "Actualizado por coherencia de edad (28 años). Retrato único headshot_ca_maple_r_3.webp + render cuerpo completo: atleta joven de cabello oscuro con equipo carmesí/negro/plata, recorte limpio.",
+    "updatedAt": "2026-12-22T13:22:53.453Z"
+  },
+  "ca_maple_r_4": {
+    "id": "ca_maple_r_4",
+    "status": "approved",
+    "note": "Exact match to portraits/pacific_power.webp: red beard, face, slate/blue/black tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_5": {
+    "id": "ca_maple_r_5",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_20.webp: blonde hair, face, crimson/black/white high-flyer gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:29.137Z"
+  },
+  "ca_maple_r_6": {
+    "id": "ca_maple_r_6",
+    "status": "approved",
+    "note": "Exact match to portraits/giant_monster.webp: bald scarred bearded heavyweight, black leather singlet, clean cutout. Note: wrestler metadata tags style as Aereo despite heavyweight monster portrait.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "ca_maple_r_7": {
+    "id": "ca_maple_r_7",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_18.webp: wavy blonde hair, smile, crimson/gold/black shorts, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:52.270Z"
+  },
+  "ca_maple_r_8": {
+    "id": "ca_maple_r_8",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_05.webp: brunette, studded choker, black ring gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "ca_maple_r_9": {
+    "id": "ca_maple_r_9",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_01.webp: teal-tipped locs, glasses, mustache, deep teal/silver trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:52.270Z"
+  },
+  "cal_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato lucha_emerald.webp. Coincidencia exacta: máscara verde esmeralda metálica con cruz dorada sin orejas, singlet esmeralda/dorado, sin cinturón extra. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "cal_2": {
+    "status": "approved",
+    "reason": "Regenerado con retrato ml_22.webp. Coincidencia exacta: máscara dorada/plateada con rombo frontal y atuendo metálico dorado y plateado. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "cal_3": {
+    "id": "cal_3",
+    "status": "approved",
+    "note": "Corregido color de identidad (antes usaba máscara carmesí). Retrato único headshot_cal_3.webp + render cuerpo completo: luchadora Alma Dorada (27 años, F) con máscara alada oro/marfil y equipo azul cobalto (#2563EB) con alas doradas.",
+    "updatedAt": "2026-12-22T13:33:09.302Z"
+  },
+  "fa_1": {
+    "id": "fa_1",
+    "status": "approved",
+    "note": "Coincidencia exacta con portraits/lucha_tiger_gold.webp (Rey Jaguar, 41 años, M): máscara metálica dorada/negra de tigre con orejas y pelaje lateral, barba recortada, malla y botas atigradas, recorte limpio.",
+    "updatedAt": "2026-12-22T13:27:49.743Z"
+  },
+  "fa_12": {
+    "id": "fa_12",
+    "status": "approved",
+    "note": "Coincidencia exacta con portraits/lucha_cyber_cyan.webp (Espectro Cibernético, 26 años, M): máscara negra con circuitos cian luminosos y triángulo frontal, malla cibernética negra/cian, recorte limpio.",
+    "updatedAt": "2026-12-22T13:27:49.743Z"
+  },
+  "fa_7": {
+    "id": "fa_7",
+    "status": "approved",
+    "note": "Coincidencia exacta con luchadora_phoenix_portrait_1797383110908.webp (Camila Fénix, 24 años, F): máscara y equipo esmeralda/oro brillante con motivo de fénix, trenzas con aros dorados; procesada con croma magenta para preservar el verde esmeralda.",
+    "updatedAt": "2026-12-22T13:27:49.743Z"
+  },
+  "ff_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato mp_01.webp. Coincidencia exacta: cabello largo oscuro húmedo, perilla, cicatriz en mejilla y tatuaje tribal en pecho/brazo derecho. Hoja: batch_tier_s_02_contrast.webp."
+  },
+  "isw_1": {
+    "status": "approved",
+    "reason": "Regenerado con retrato veteran_brawler.webp. Coincidencia exacta: veterano curtido con cicatrices en nariz y mejilla, chaleco de cuero oscuro, pantalones cargo y botas de combate. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "isw_2": {
+    "status": "approved",
+    "reason": "Generado con retrato wj_31.webp. Coincidencia exacta: dos coletas altas con lazos rosa pálido, maquillaje gótico corrido, camiseta rasgada y botas de combate. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_nippon_r_1": {
+    "status": "approved",
+    "reason": "Generado con retrato ml_21.webp. Coincidencia exacta: máscara Oni negra/carmesí con cuernos negros y capa con cuello alto rojo. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_nippon_r_10": {
+    "id": "jp_nippon_r_10",
+    "status": "approved",
+    "note": "Exact match to portraits/puro_striker.webp: eyebrow scar, face, black singlet with emerald-teal/gold trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:42:52.270Z"
+  },
+  "jp_nippon_r_11": {
+    "id": "jp_nippon_r_11",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_18.webp: twin dark braids, leather jacket, crimson top, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_12": {
+    "id": "jp_nippon_r_12",
+    "status": "approved",
+    "note": "Exact match to portraits/euro_tactician.webp: short beard, stern expression, dark compression top and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_13": {
+    "id": "jp_nippon_r_13",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_36.webp: face, hair, smile, ornate gold-embroidered robe (shifted from emerald to deep navy-black velvet to avoid chroma-key loss), clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_2": {
+    "status": "approved",
+    "reason": "Generado con retrato wj_06.webp. Coincidencia exacta: máscara negra/plateada, dos coletas largas, gargantilla dorada y atuendo crema/negro/dorado. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_nippon_r_3": {
+    "id": "jp_nippon_r_3",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_00.webp: face, short dark hair, black striped track jacket, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_4": {
+    "id": "jp_nippon_r_4",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_01.webp: face, fringe hair, black striped track jacket, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_5": {
+    "id": "jp_nippon_r_5",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_01.webp: platinum blonde bob, twin under-eye beauty marks, black/gold singlet, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_6": {
+    "id": "jp_nippon_r_6",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_06.webp: face, swept dark hair, black striped track jacket, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_7": {
+    "id": "jp_nippon_r_7",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_35.webp: veteran buzzed hair, face, black singlet with gold trim, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_8": {
+    "id": "jp_nippon_r_8",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_18.webp: dark bob, lace eye paint, black/gold gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_nippon_r_9": {
+    "id": "jp_nippon_r_9",
+    "status": "approved",
+    "note": "Exact match to portraits/samurai.webp: face, short dark hair, blue/black singlet without text, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_1": {
+    "status": "approved",
+    "reason": "Intento 1 rechazado (cinturón no solicitado). Intento 2 regenerado con retrato ml_06.webp: máscara Oni plateada/roja con cuernos, armadura plateada, sin cinturón extra. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_osaka_r_10": {
+    "id": "jp_osaka_r_10",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_13.webp: face, light brown hair, black/orange trim gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_11": {
+    "id": "jp_osaka_r_11",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_23.webp: bronze spiderweb mask, bronze/black bodysuit, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_2": {
+    "status": "approved",
+    "reason": "Generado con retrato wj_00.webp. Coincidencia exacta: corte bob negro con flequillo, lunar bajo el ojo izquierdo y singlet negro con bordado geométrico. Hoja: batch_tier_s_03_contrast.webp."
+  },
+  "jp_osaka_r_3": {
+    "id": "jp_osaka_r_3",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_29.webp: golden tiger mask, vest, tiger-stripe tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_4": {
+    "id": "jp_osaka_r_4",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_12.webp: face, slicked hair, black track jacket, gold/black tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_5": {
+    "id": "jp_osaka_r_5",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_12.webp: long dark hair, eye face paint, crimson/gold gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_6": {
+    "id": "jp_osaka_r_6",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_18.webp: face, short dark hair, black track jacket, slate tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_7": {
+    "id": "jp_osaka_r_7",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_31.webp: silver star mask, blue/silver tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_8": {
+    "id": "jp_osaka_r_8",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_24.webp: brown bob, face, crimson/gold gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "jp_osaka_r_9": {
+    "id": "jp_osaka_r_9",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_32.webp: black/orange tiger mask, flame tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "leg_1": {
+    "id": "leg_1",
+    "status": "approved",
+    "note": "Exact match to legend_cometa_mx.webp: ornate gold/white cross mask, gray beard, gold/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_2": {
+    "id": "leg_2",
+    "status": "approved",
+    "note": "Exact match to legend_watanabe_jp.webp: face/hair/age, classic blue puroresu trunks/boots, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_3": {
+    "id": "leg_3",
+    "status": "approved",
+    "note": "Exact match to legend_vance_us.webp: face, long silver hair, beard, gold/black showman attire, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_4": {
+    "id": "leg_4",
+    "status": "approved",
+    "note": "Exact match to legend_reginald_uk.webp: face, silver hair, handlebar mustache, crimson/gold singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_5": {
+    "id": "leg_5",
+    "status": "approved",
+    "note": "Exact match to legend_reina_mx_1797463409606.webp: crowned silver mask, braids, ornate black/gold gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_6": {
+    "id": "leg_6",
+    "status": "approved",
+    "note": "Exact match to legend_kaori_jp_1797463409685.webp: face, hair, matching crimson/gold robe and ring attire, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:15.046Z"
+  },
+  "leg_7": {
+    "id": "leg_7",
+    "status": "approved",
+    "note": "Exact match to legend_gordy_ca_1797463409021.webp: face, beard, maple-leaf crimson/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "leg_8": {
+    "id": "leg_8",
+    "status": "approved",
+    "note": "Exact match to legend_roldan_us_1797463410268.webp: face, silver hair, black/gold sequined jacket and trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "lsp_1": {
+    "id": "lsp_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_21.webp: bald head, full beard, crimson/black powerhouse gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mlg_1": {
+    "id": "mlg_1",
+    "status": "approved",
+    "note": "Exact match to canadian_tech_portrait_1797383112308.webp: face, hair, matching Canadian crimson/gold gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mlg_2": {
+    "id": "mlg_2",
+    "status": "approved",
+    "note": "Exact match to extra_natalia_us_1797463429044.webp: face, hair, studded crimson leather vest and ring gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mx_consejo_r_1": {
+    "id": "mx_consejo_r_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_23.webp: cracked skull mask, bone tights and boots, clean cutout.",
+    "updatedAt": "2026-12-19T23:38:58.102Z"
+  },
+  "mx_consejo_r_10": {
+    "id": "mx_consejo_r_10",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_30.webp: crimson/gold cross mask, ornate vest, crimson tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "mx_consejo_r_11": {
+    "id": "mx_consejo_r_11",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_09.webp: butterfly mask, purple/teal hair and bodysuit, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "mx_consejo_r_12": {
+    "id": "mx_consejo_r_12",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_34.webp: purple/gold crown mask, bearded chin, purple velvet vest/tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:32:11.938Z"
+  },
+  "mx_consejo_r_13": {
+    "id": "mx_consejo_r_13",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_16.webp: metallic gold/crimson horned Minotaur mask and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_14": {
+    "id": "mx_consejo_r_14",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_22.webp: midnight-navy spiderweb mask and bodysuit, dark hair, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_15": {
+    "id": "mx_consejo_r_15",
+    "status": "approved",
+    "note": "Exact match to cruiser_flyer_mx_portrait_1797383111836.webp: silver/blue lightning mask and singlet without text, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_16": {
+    "id": "mx_consejo_r_16",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_27.webp: black/crimson mask, hooded vest and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_17": {
+    "id": "mx_consejo_r_17",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_05.webp: high dark bun, royal-blue/black halter gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_18": {
+    "id": "mx_consejo_r_18",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_32.webp: short dark hair, shirtless, black trunks with crimson/white trim, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_19": {
+    "id": "mx_consejo_r_19",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_02.webp: black & neon-green horned bull mask and tights; magenta chroma-keyed cleanly.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_2": {
+    "id": "mx_consejo_r_2",
+    "status": "approved",
+    "note": "Exact match to extra_maya_mx_1797463422995.webp: turquoise/coral feathered mask, braids, matching lucha gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_consejo_r_20": {
+    "id": "mx_consejo_r_20",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_11.webp: sparkling blue/gold lightning mask and leotard, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_21": {
+    "id": "mx_consejo_r_21",
+    "status": "approved",
+    "note": "Generado con retrato roster_portraits/mp_22.webp. Coincidencia exacta: hombre musculoso, corte flat-top rubio cenizo, rostro serio sin máscara, singlet burdeos, rodilleras negras y botas negras. Hoja: batch_v2_p4_contrast.webp.",
+    "updatedAt": "2026-12-20T22:17:38.059Z"
+  },
+  "mx_consejo_r_22": {
+    "id": "mx_consejo_r_22",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_28.webp: short mohawk, black hoodie and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_23": {
+    "id": "mx_consejo_r_23",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_33.webp: ocean-blue seashell mask, aqua hair, scale bodysuit, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_24": {
+    "id": "mx_consejo_r_24",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_02.webp: blonde high ponytail, dark speckled/sky-blue singlet and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_3": {
+    "id": "mx_consejo_r_3",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_03.webp: white/crimson skull mask, skeletal tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_4": {
+    "id": "mx_consejo_r_4",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_14.webp: royal-blue/orange flame mask and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_5": {
+    "id": "mx_consejo_r_5",
+    "status": "approved",
+    "note": "Exact match to portraits/luchadora.webp: deep emerald-green & gold eagle mask, braids, tattoos; magenta chroma-keyed cleanly.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_6": {
+    "id": "mx_consejo_r_6",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_11.webp: metallic blue/silver classic lucha mask and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_7": {
+    "id": "mx_consejo_r_7",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_28.webp: blue/white sharp-line mask and tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_8": {
+    "id": "mx_consejo_r_8",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_13.webp: high dark ponytail, smoky eyes, black/gold halter gear, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_consejo_r_9": {
+    "id": "mx_consejo_r_9",
+    "status": "approved",
+    "note": "Exact match to portraits/prospect_young_mx.webp: short fade haircut, youthful face, black/silver diagonal singlet, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_1": {
+    "id": "mx_furia_r_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_01.webp (Attempt 2, belt buckle removed): blue/silver cross mask, wing tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_furia_r_10": {
+    "id": "mx_furia_r_10",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_30.webp: slicked dark hair, stubble, black singlet, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_11": {
+    "id": "mx_furia_r_11",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_21.webp: spiked brown hair, cobalt-blue/white singlet, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_2": {
+    "id": "mx_furia_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_02.webp: bald head, goatee, crimson/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_furia_r_3": {
+    "id": "mx_furia_r_3",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_20.webp: black/electric-blue lightning mask and top, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_4": {
+    "id": "mx_furia_r_4",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mt_17.webp: man-bun, short beard, black hoodie and grappling tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_5": {
+    "id": "mx_furia_r_5",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_24.webp: black/orange flame mask with crest, flame tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_6": {
+    "id": "mx_furia_r_6",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_11.webp: slicked dark hair, beard, black tactical vest and cargo pants, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_7": {
+    "id": "mx_furia_r_7",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_25.webp: deep emerald-green & gold Aztec sun mask and singlet; magenta chroma-keyed cleanly.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_8": {
+    "id": "mx_furia_r_8",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_14.webp: mohawk, full beard, black tank and trunks, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_furia_r_9": {
+    "id": "mx_furia_r_9",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_33.webp: white/crimson winged mask with satin collar ribbons, clean cutout.",
+    "updatedAt": "2026-12-20T21:57:59.090Z"
+  },
+  "mx_vertigo_r_1": {
+    "id": "mx_vertigo_r_1",
+    "status": "approved",
+    "note": "Corregido error crítico de máscara (antes usaba viper.webp sin máscara mal etiquetado). Retrato único headshot_mx_vertigo_r_1.webp + render cuerpo completo: luchador enmascarado de 31 años con máscara azteca negro/plata/turquesa profundo y equipo a juego, recorte limpio.",
+    "updatedAt": "2026-12-22T13:22:53.453Z"
+  },
+  "mx_vertigo_r_10": {
+    "id": "mx_vertigo_r_10",
+    "status": "approved",
+    "note": "Generado con retrato roster_portraits/ml_26.webp. Coincidencia exacta: máscara morada texturizada con cuernos plateados, chaleco morado/plateado con hombreras y mallas/botas a juego. Hoja: batch_v2_p4_contrast.webp.",
+    "updatedAt": "2026-12-20T22:17:38.059Z"
+  },
+  "mx_vertigo_r_11": {
+    "id": "mx_vertigo_r_11",
+    "status": "approved",
+    "note": "Generado con retrato roster_portraits/wl_31.webp. Coincidencia exacta: máscara azul/morada con rombo frontal y ribetes magenta, coletas altas con mechas magenta y azul, atuendo y botas a juego. Hoja: batch_v2_p4_contrast.webp.",
+    "updatedAt": "2026-12-20T22:17:38.059Z"
+  },
+  "mx_vertigo_r_12": {
+    "id": "mx_vertigo_r_12",
+    "status": "approved",
+    "note": "Generado con retrato roster_portraits/ml_13.webp. Coincidencia exacta: máscara negra/dorada con cruz frontal, chaleco barroco negro/dorado de cuello alto y mallas/botas bordadas. Hoja: batch_v2_p4_contrast.webp.",
+    "updatedAt": "2026-12-20T22:17:38.059Z"
+  },
+  "mx_vertigo_r_13": {
+    "id": "mx_vertigo_r_13",
+    "status": "approved",
+    "note": "Generado con retrato extra_relampago_mx_1797463408992.webp. Coincidencia exacta: máscara azul real con tres rayos dorados, barba incipiente, singlet azul/dorado y botas a juego. Despill aplicado en rodilleras/botas doradas. Hoja: batch_v2_p4_contrast.webp.",
+    "updatedAt": "2026-12-20T22:17:38.059Z"
+  },
+  "mx_vertigo_r_14": {
+    "id": "mx_vertigo_r_14",
+    "status": "approved",
+    "note": "Generado con retrato roster_portraits/wl_34.webp. Coincidencia exacta: máscara steampunk acero oscuro con engranajes de latón, dos trenzas largas oscuras, atuendo carbón/latón con detalles mecánicos. Hoja: batch_v2_p4_contrast.webp.",
+    "updatedAt": "2026-12-20T22:17:38.059Z"
+  },
+  "mx_vertigo_r_15": {
+    "id": "mx_vertigo_r_15",
+    "status": "approved",
+    "note": "Regenerado batch v2 p5 vs mp_13.webp (Cristian Pacheco). Match exacto: dreadlocks, barba perilla, cicatriz bajo el ojo derecho, mallas gris pizarra/negro, rodilleras y botas negras. Recorte limpio sin halos ni sombras. Hoja: batch_v2_p5_contrast.webp.",
+    "updatedAt": "2026-12-20T22:26:52.706Z"
+  },
+  "mx_vertigo_r_16": {
+    "id": "mx_vertigo_r_16",
+    "status": "approved",
+    "note": "Regenerado batch v2 p5 vs ml_18.webp (Jaguar Esmeralda). Chroma magenta #FF00FF para preservar mascara, trusa, rodilleras y botas verde esmeralda con amarillo intactos. Recorte nitido sin halos magenta ni huecos interiores. Hoja: batch_v2_p5_contrast.webp.",
+    "updatedAt": "2026-12-20T22:26:52.706Z"
+  },
+  "mx_vertigo_r_17": {
+    "id": "mx_vertigo_r_17",
+    "status": "approved",
+    "note": "Regenerado batch v2 p5 vs wl_12.webp (Fabiola Montoya). Match exacto: cabello trenzado, top halter azul marino brillante con vivos dorados, short, rodilleras y botas a juego. Recorte limpio sin halos ni sombras. Hoja: batch_v2_p5_contrast.webp.",
+    "updatedAt": "2026-12-20T22:26:52.706Z"
+  },
+  "mx_vertigo_r_18": {
+    "id": "mx_vertigo_r_18",
+    "status": "approved",
+    "note": "Regenerado batch v2 p5 vs ms_10.webp (Caleb Kemp). Match exacto: cabello negro peinado hacia atras, marca facial derecha, chaqueta de cuero negra abierta con tachuelas, mallas negras con franja roja lateral y botas negras. Recorte limpio. Hoja: batch_v2_p5_contrast.webp.",
+    "updatedAt": "2026-12-20T22:26:52.706Z"
+  },
+  "mx_vertigo_r_19": {
+    "id": "mx_vertigo_r_19",
+    "status": "approved",
+    "note": "Regenerado batch v2 p5 vs mt_22.webp (Alistair Sinclair). Match exacto: cabello corto oscuro, barba leve, singlet azul marino/carbon con vivos blancos, cinta blanca en munecas, rodilleras y botas negras con agujetas blancas. Recorte limpio. Hoja: batch_v2_p5_contrast.webp.",
+    "updatedAt": "2026-12-20T22:26:52.706Z"
+  },
+  "mx_vertigo_r_2": {
+    "id": "mx_vertigo_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wl_19.webp: sugar skull mask, crimson/gold skull gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "mx_vertigo_r_20": {
+    "id": "mx_vertigo_r_20",
+    "status": "approved",
+    "note": "Regenerado batch v2 p5 vs wl_35.webp (Valkiria de Plata). Match exacto: mascara plateada/dorada con puas, enterizo metalico plata/oro con relieves, rodilleras y botas con agujetas. Despill metalico aplicado (0.00% cast verde). Hoja: batch_v2_p5_contrast.webp.",
+    "updatedAt": "2026-12-20T22:26:52.706Z"
+  },
+  "mx_vertigo_r_21": {
+    "id": "mx_vertigo_r_21",
+    "status": "approved",
+    "note": "Regenerado batch v2 p6 vs wj_10.webp (Lucy Fletcher). Match exacto: cabello platino peinado hacia atras, ligera sonrisa, singlet negro mate, coderas/munequeras, rodilleras y botas negras. Despill aplicado en botas (0.00% cast verde). Hoja: batch_v2_p6_contrast.webp.",
+    "updatedAt": "2026-12-20T22:34:55.701Z"
+  },
+  "mx_vertigo_r_3": {
+    "id": "mx_vertigo_r_3",
+    "status": "approved",
+    "note": "Regenerado batch v2 p6 vs ml_05.webp (Avispón Dorado). Match exacto: mascara amarillo/negro con cruz en la frente, singlet amarillo/negro, mallas negras con flamas amarillas, rodilleras y botas a juego. Recorte nitido sin halos. Hoja: batch_v2_p6_contrast.webp.",
+    "updatedAt": "2026-12-20T22:34:55.701Z"
+  },
+  "mx_vertigo_r_4": {
+    "id": "mx_vertigo_r_4",
+    "status": "approved",
+    "note": "Regenerado batch v2 p6 vs ml_08.webp (Furia Esmeralda). Chroma magenta #FF00FF para preservar mascara de terciopelo verde esmeralda con cruz dorada y joya roja, chaleco verde/oro, mallas doradas y botas verdes/oro. Recorte limpio sin halos magenta. Hoja: batch_v2_p6_contrast.webp.",
+    "updatedAt": "2026-12-20T22:34:55.701Z"
+  },
+  "mx_vertigo_r_5": {
+    "id": "mx_vertigo_r_5",
+    "status": "approved",
+    "note": "Regenerado batch v2 p6 vs wl_26.webp (Estrella Cósmica). Match exacto: mascara azul medianoche con constelaciones blancas y bordes dorados, cabello largo azul con estrellas, enterizo celestial, cinta blanca y botas azul/oro. Recorte limpio. Hoja: batch_v2_p6_contrast.webp.",
+    "updatedAt": "2026-12-20T22:34:55.701Z"
+  },
+  "mx_vertigo_r_6": {
+    "id": "mx_vertigo_r_6",
+    "status": "approved",
+    "note": "Regenerado batch v2 p6 vs ml_09.webp (Centinela Negro). Match exacto: mascara negra futurista con visor azul cobalto y placa frontal azul cielo, top compresivo negro/azul, guantes, mallas tacticas y botas negras/azul. Recorte limpio. Hoja: batch_v2_p6_contrast.webp.",
+    "updatedAt": "2026-12-20T22:34:55.701Z"
+  },
+  "mx_vertigo_r_7": {
+    "id": "mx_vertigo_r_7",
+    "status": "approved",
+    "note": "Regenerado batch v2 p6 vs mt_16.webp (Rodrigo Salinas). Match exacto: cabello corto ondulado oscuro, rostro afeitado, singlet grafico rojo/blanco/azul con borde carbon, cinta blanca, rodilleras azul marino y botas negras. Recorte limpio. Hoja: batch_v2_p6_contrast.webp.",
+    "updatedAt": "2026-12-20T22:34:55.701Z"
+  },
+  "mx_vertigo_r_8": {
+    "id": "mx_vertigo_r_8",
+    "status": "approved",
+    "note": "Regenerado batch v2 p7 vs wl_01.webp (Marisol Mejía). Match exacto: coleta alta negra, maquillaje ahumado, tank racerback gris/marino con vivos blancos, short a juego, vendas negras, rodilleras y botas de combate. Recorte limpio. Hoja: batch_v2_p7_contrast.webp.",
+    "updatedAt": "2026-12-20T22:44:24.268Z"
+  },
+  "mx_vertigo_r_9": {
+    "id": "mx_vertigo_r_9",
+    "status": "approved",
+    "note": "Regenerado batch v2 p7 vs ml_10.webp (Llama Carmesí). Match exacto: mascara roja carmesi con flamas blancas, singlet y mallas de flamas a juego, cinta blanca, rodilleras rojo/blanco y botas con agujetas blancas. Recorte nitido. Hoja: batch_v2_p7_contrast.webp.",
+    "updatedAt": "2026-12-20T22:44:24.268Z"
+  },
+  "nps_1": {
+    "id": "nps_1",
+    "status": "approved",
+    "note": "Exact match to extra_kenzo_jp_1797463423667.webp: face, hair, sky-blue/black lightning trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:39:42.797Z"
+  },
+  "nps_2": {
+    "id": "nps_2",
+    "status": "approved",
+    "note": "Exact match to joshi_striker_portrait_1797383112396.webp: face, red headband, black/gold dragon kanji vest, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "odg_1": {
+    "id": "odg_1",
+    "status": "approved",
+    "note": "Exact match to portraits/puro_junior.webp: face, hair, hot pink/black/white puroresu tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "pew_1": {
+    "id": "pew_1",
+    "status": "approved",
+    "note": "Exact match to portraits/showman.webp: face, sunglasses, rings, deep emerald-teal/gold trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "pew_2": {
+    "id": "pew_2",
+    "status": "approved",
+    "note": "Exact match to portraits/woman_flyer_blonde.webp: face, blonde hair, deep teal/silver ring gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "uk_britannia_r_1": {
+    "id": "uk_britannia_r_1",
+    "status": "approved",
+    "note": "Actualizado por coherencia de edad (38 años). Retrato único headshot_uk_britannia_r_1.webp + render cuerpo completo: británico en su plenitud con chaleco de terciopelo azul marino y dorado, recorte limpio.",
+    "updatedAt": "2026-12-22T13:22:53.453Z"
+  },
+  "uk_britannia_r_10": {
+    "id": "uk_britannia_r_10",
+    "status": "approved",
+    "note": "Regenerado batch v2 p7 vs mt_04.webp (Oliver Blackwood). Match exacto: cabello castano peinado atras, barba corta, camiseta compresiva negra con costuras gris claro, mallas con vivos grises, vendas, rodilleras y botas negras. Despill aplicado (0.00% cast verde). Hoja: batch_v2_p7_contrast.webp.",
+    "updatedAt": "2026-12-20T22:44:24.268Z"
+  },
+  "uk_britannia_r_11": {
+    "id": "uk_britannia_r_11",
+    "status": "approved",
+    "note": "Regenerado batch v2 p7 vs woman_brawler_braids.webp (Phoebe Crawford). Match exacto: trenzas cornrow sobre hombros, mirada severa, chaleco de cuero marron con tachuelas sobre tank negro, pantalon con cinturon tachonado, guantes sin dedos y botas de combate. Recorte limpio. Hoja: batch_v2_p7_contrast.webp.",
+    "updatedAt": "2026-12-20T22:44:24.268Z"
+  },
+  "uk_britannia_r_12": {
+    "id": "uk_britannia_r_12",
+    "status": "approved",
+    "note": "Regenerado batch v2 p7 vs mt_26.webp (Alistair Fletcher). Match exacto: calvo, orejas de coliflor, barba espesa entrecana, singlet negro con borde dorado antiguo, cinta blanca, rodilleras y botas negras. Despill aplicado (0.01% cast verde). Hoja: batch_v2_p7_contrast.webp.",
+    "updatedAt": "2026-12-20T22:44:24.268Z"
+  },
+  "uk_britannia_r_13": {
+    "id": "uk_britannia_r_13",
+    "status": "approved",
+    "note": "Regenerado batch v2 p7 vs mt_25.webp (Callum Fletcher). Match exacto: cabello castano peinado atras, barba corta, singlet azul marino/negro con parches rayados rojo/blanco/azul, cinta blanca, rodilleras y botas negras con agujetas blancas. Recorte limpio. Hoja: batch_v2_p7_contrast.webp.",
+    "updatedAt": "2026-12-20T22:44:24.268Z"
+  },
+  "uk_britannia_r_14": {
+    "id": "uk_britannia_r_14",
+    "status": "approved",
+    "note": "Regenerado batch v2 p8 vs wj_33.webp (Charlotte Mercer). Match exacto: cabello rizado voluminoso, maquillaje ahumado, singlet racerback y mallas negras mate, vendas, rodilleras y botas negras. Recorte nitido en rizos. Hoja: batch_v2_p8_contrast.webp.",
+    "updatedAt": "2026-12-20T22:54:03.230Z"
+  },
+  "uk_britannia_r_15": {
+    "id": "uk_britannia_r_15",
+    "status": "approved",
+    "note": "Regenerado batch v2 p8 vs mt_27.webp (Gavin Fletcher). Match exacto: cabello castano ondulado medio, barba corta, singlet burdeos/carbon con paneles grises, rodilleras carbon, cinta negra y botas negras. Recorte limpio. Hoja: batch_v2_p8_contrast.webp.",
+    "updatedAt": "2026-12-20T22:54:03.230Z"
+  },
+  "uk_britannia_r_16": {
+    "id": "uk_britannia_r_16",
+    "status": "approved",
+    "note": "Regenerado batch v2 p9 vs mp_16.webp (Brandon Strickland). Match exacto: cabello corto peinado atras, barba leve, singlet negro mate con costuras carbon, vendas, rodilleras y botas negras. Recorte nitido sin halos. Hoja: batch_v2_p9_contrast.webp.",
+    "updatedAt": "2026-12-20T23:00:17.257Z"
+  },
+  "uk_britannia_r_17": {
+    "id": "uk_britannia_r_17",
+    "status": "approved",
+    "note": "Regenerado batch v2 p8 vs wj_15.webp (Lucy Bennett). Match exacto: cabello negro humedo peinado atras, mirada estoica, singlet/tank y short negros mate, cinta blanca, rodilleras y botas negras. Recorte limpio. Hoja: batch_v2_p8_contrast.webp.",
+    "updatedAt": "2026-12-20T22:54:03.230Z"
+  },
+  "uk_britannia_r_18": {
+    "id": "uk_britannia_r_18",
+    "status": "approved",
+    "note": "Regenerado batch v2 p8 vs mp_20.webp (Connor Fraser). Match exacto: mohawk castano, barba recortada, chaleco de cuero con puas plateadas en hombros, cinturon tachonado, mallas negras, vendas y botas de combate. Recorte limpio. Hoja: batch_v2_p8_contrast.webp.",
+    "updatedAt": "2026-12-20T22:54:03.230Z"
+  },
+  "uk_britannia_r_19": {
+    "id": "uk_britannia_r_19",
+    "status": "approved",
+    "note": "Regenerado batch v2 p8 vs wj_28.webp (Mélanie Côté). Match exacto: cabello largo negro ondulado, maquillaje ahumado, enterizo negro con vivos rojo carmesi, vendas, rodilleras y botas negras con detalle rojo. Recorte limpio. Hoja: batch_v2_p8_contrast.webp.",
+    "updatedAt": "2026-12-20T22:54:03.230Z"
+  },
+  "uk_britannia_r_2": {
+    "id": "uk_britannia_r_2",
+    "status": "approved",
+    "note": "Exact match to extra_freya_uk_1797463411757.webp: face, braids, Union Jack crimson powerhouse attire, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:04.137Z"
+  },
+  "uk_britannia_r_3": {
+    "id": "uk_britannia_r_3",
+    "status": "approved",
+    "note": "Regenerado batch v2 p9 vs mt_10.webp (Rhys Aldridge). Match exacto: cabello castano claro con raya, singlet blanco y azul pizarra, cinta blanca, rodilleras azul pizarra y botas negro/pizarra. Recorte limpio. Hoja: batch_v2_p9_contrast.webp.",
+    "updatedAt": "2026-12-20T23:00:17.257Z"
+  },
+  "uk_britannia_r_4": {
+    "id": "uk_britannia_r_4",
+    "status": "approved",
+    "note": "Regenerado batch v2 p9 vs mt_02.webp (Sebastian Blackwood). Match exacto: cabello corto fade, barba corta, torso descubierto, trusa carbon/marino con vivos plata y violeta, cinta blanca, rodilleras y botas negras. Despill aplicado (0.00% cast verde). Hoja: batch_v2_p9_contrast.webp.",
+    "updatedAt": "2026-12-20T23:00:17.257Z"
+  },
+  "uk_britannia_r_5": {
+    "id": "uk_britannia_r_5",
+    "status": "approved",
+    "note": "Regenerado batch v2 p9 vs wj_07.webp (Ruby Sinclair). Match exacto: pixie platino en puntas, enterizo de terciopelo azul marino con vivos dorados y bandera Union Jack en tirante izquierdo, vendas negro/oro, rodilleras y botas con acento dorado. Recorte limpio. Hoja: batch_v2_p9_contrast.webp.",
+    "updatedAt": "2026-12-20T23:00:17.257Z"
+  },
+  "uk_britannia_r_6": {
+    "id": "uk_britannia_r_6",
+    "status": "approved",
+    "note": "Regenerado batch v2 p9 vs mt_20.webp (Tobias Bennett). Match exacto: cabello oscuro corto peinado arriba, barba recortada, singlet azul rey con vivos blancos, cinta blanca, rodilleras azul/blanco y botas negras con azul. Recorte limpio. Hoja: batch_v2_p9_contrast.webp.",
+    "updatedAt": "2026-12-20T23:00:17.257Z"
+  },
+  "uk_britannia_r_7": {
+    "id": "uk_britannia_r_7",
+    "status": "approved",
+    "note": "Regenerado batch v2 p9 vs mt_03.webp (Finley Whitaker). Chroma magenta #FF00FF para preservar singlet verde bosque con vivos dorados y negros intacto, cabello y barba pelirroja, cinta blanca, rodilleras y botas verde/oro. Sombra de piso eliminada por completo. Hoja: batch_v2_p9_contrast.webp.",
+    "updatedAt": "2026-12-20T23:00:17.257Z"
+  },
+  "uk_britannia_r_8": {
+    "id": "uk_britannia_r_8",
+    "status": "approved",
+    "note": "Regenerado batch v2 p10 vs wj_19.webp (Imogen Kensington). Match exacto: corte pixie castano rojizo, pecas, singlet bandera Union Jack, cinta blanca, rodilleras azul marino y botas negras con acento rojo. Recorte limpio. Hoja: batch_v2_p10_contrast.webp.",
+    "updatedAt": "2026-12-20T23:28:08.215Z"
+  },
+  "uk_britannia_r_9": {
+    "id": "uk_britannia_r_9",
+    "status": "approved",
+    "note": "Regenerado batch v2 p10 vs mt_09.webp (Liam Mercer). Match exacto: cabello rizado oscuro, bigote espeso y barba corta, singlet burdeos con borde crema, cinta blanca, rodilleras burdeos y botas negras con agujetas crema. Recorte limpio. Hoja: batch_v2_p10_contrast.webp.",
+    "updatedAt": "2026-12-20T23:28:08.215Z"
+  },
+  "us_apex_r_1": {
+    "id": "us_apex_r_1",
+    "status": "approved",
+    "note": "Rejuvenecido por coherencia de edad (37 años, sin canas). Retrato único headshot_us_apex_r_1.webp + render cuerpo completo con trusa negro/ámbar dorado (#D97706) y texto limpio con su nombre real.",
+    "updatedAt": "2026-12-22T13:33:09.302Z"
+  },
+  "us_apex_r_10": {
+    "id": "us_apex_r_10",
+    "status": "approved",
+    "note": "Regenerado batch v2 p10 vs mp_26.webp (Derrick Rhodes). Match exacto: calvo, barba poblada, chaleco de cuero negro desgastado con parches carmesi, trusa con cinturon, vendas negras y botas de combate. Recorte limpio. Hoja: batch_v2_p10_contrast.webp.",
+    "updatedAt": "2026-12-20T23:28:08.215Z"
+  },
+  "us_apex_r_11": {
+    "id": "us_apex_r_11",
+    "status": "approved",
+    "note": "Regenerado batch v2 p10 vs wj_34.webp (Chloe Mercer). Match exacto: cabello platino corto peinado atras, gafas aviador azul espejo sin tinte verde, tank y short negro con vivos plata, vendas, rodilleras y botas negras. Recorte limpio. Hoja: batch_v2_p10_contrast.webp.",
+    "updatedAt": "2026-12-20T23:28:08.215Z"
+  },
+  "us_apex_r_12": {
+    "id": "us_apex_r_12",
+    "status": "approved",
+    "note": "Regenerado batch v2 p10 vs ms_13.webp (Miles Wolfe). Chroma magenta #FF00FF para preservar bata de satin verde esmeralda con brocado paisley dorado, trusa y rodilleras esmeralda/oro, cinta blanca y botas negro/oro. Recorte nitido sin halos. Hoja: batch_v2_p10_contrast.webp.",
+    "updatedAt": "2026-12-20T23:28:08.215Z"
+  },
+  "us_apex_r_13": {
+    "id": "us_apex_r_13",
+    "status": "approved",
+    "note": "Regenerado batch v2 p10 vs ml_04.webp (Centella Púrpura). Match exacto: mascara morado real con rayos dorados, trusa y rodilleras purpura/oro, cinta blanca y botas purpura con agujetas doradas. Recorte limpio. Hoja: batch_v2_p10_contrast.webp.",
+    "updatedAt": "2026-12-20T23:28:08.215Z"
+  },
+  "us_apex_r_15": {
+    "id": "us_apex_r_15",
+    "status": "approved",
+    "note": "Corregido por coherencia de edad (35 años, antes heredaba retrato veterano de 60 años). Retrato único headshot_us_apex_r_15.webp + render cuerpo completo: showman británico con chaleco carmesí/negro/plata, recorte limpio.",
+    "updatedAt": "2026-12-22T13:33:09.302Z"
+  },
+  "us_apex_r_2": {
+    "id": "us_apex_r_2",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/wl_15.webp (Estrella Americana, 30 años, F): máscara y atuendo de barras y estrellas rojo/blanco/azul, recorte limpio.",
+    "updatedAt": "2026-12-22T13:22:53.453Z"
+  },
+  "us_apex_r_23": {
+    "id": "us_apex_r_23",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/wl_17.webp (Relámpago Azul Femenil, 22 años, F): máscara y equipo azul rey con relámpagos dorados y coleta oscura, bloqueada en CANONICAL_RENDER_PORTRAITS para evitar colisión en takeover, recorte limpio.",
+    "updatedAt": "2026-12-22T13:22:53.453Z"
+  },
+  "us_apex_r_27": {
+    "id": "us_apex_r_27",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/wl_29.webp (Neón Azteca, 24 años, F): máscara morada con detalles lima neón/rosa/cian y mechones rosa/cian; procesada sobre fondo blanco puro para preservar el verde lima.",
+    "updatedAt": "2026-12-22T13:33:09.302Z"
+  },
+  "us_ironclad_r_1": {
+    "id": "us_ironclad_r_1",
+    "status": "approved",
+    "note": "Exact match to portraits/giant.webp: massive bearded powerhouse, amber-gold/black singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_ironclad_r_2": {
+    "id": "us_ironclad_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_09.webp: face, hair, scar, purple/black studded brawler gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_lonestar_r_1": {
+    "id": "us_lonestar_r_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/mp_29.webp: blonde flat-top, goatee, amber-gold/charcoal brawler trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_lonestar_r_2": {
+    "id": "us_lonestar_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ms_02.webp: face, hair, deep teal/gold showman trunks, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_pacific_r_1": {
+    "id": "us_pacific_r_1",
+    "status": "approved",
+    "note": "Exact match to portraits/showman_extravagant.webp: blonde hair, rainbow face paint, fur-trimmed purple coat, crimson shorts, clean cutout.",
+    "updatedAt": "2026-12-19T23:40:25.078Z"
+  },
+  "us_pacific_r_13": {
+    "id": "us_pacific_r_13",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/ml_12.webp (Fénix Blanco, 31 años, M): máscara blanca con emblema de espada/fénix carmesí, malla y botas blancas con llamas rojas, recorte limpio.",
+    "updatedAt": "2026-12-22T13:27:49.743Z"
+  },
+  "us_pacific_r_18": {
+    "id": "us_pacific_r_18",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/ml_15.webp (El Príncipe Morado, 25 años, M): máscara calavera morada con diamante plateado, capa corta de terciopelo morado con broches plateados, malla esquelética y botas morado/negro, recorte limpio.",
+    "updatedAt": "2026-12-22T13:27:49.743Z"
+  },
+  "us_pacific_r_2": {
+    "id": "us_pacific_r_2",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/wj_14.webp: face, wavy hair, slate silver/black technical gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.275Z"
+  },
+  "us_pacific_r_20": {
+    "id": "us_pacific_r_20",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/wl_27.webp (La Tigresa Dorada, 24 años, F): máscara completa de tigre naranja/negro con pelaje blanco y equipo atigrado a juego, recorte limpio.",
+    "updatedAt": "2026-12-22T13:33:09.302Z"
+  },
+  "us_pacific_r_21": {
+    "id": "us_pacific_r_21",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/ml_17.webp (Código Cian, 25 años, M): máscara negra brillante con ribetes cian eléctrico, malla geométrica y botas negro/cian, recorte limpio.",
+    "updatedAt": "2026-12-22T13:27:49.743Z"
+  },
+  "us_pacific_r_25": {
+    "id": "us_pacific_r_25",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/wl_21.webp (Ciber-Estrella, 21 años, F): máscara negra con visor pixelado azul/rosa y cuernos cortos, equipo cibernético a juego, recorte limpio.",
+    "updatedAt": "2026-12-22T13:33:09.302Z"
+  },
+  "vi_1": {
+    "id": "vi_1",
+    "status": "approved",
+    "note": "Exact match to roster_portraits/ml_00.webp: crimson/gold winged cross mask, long hair, orange/crimson tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "vi_2": {
+    "id": "vi_2",
+    "status": "approved",
+    "note": "Exact match to portraits/woman_tech_latina.webp: face, ponytail, slate/black/gold technical gear, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_1": {
+    "id": "w_1",
+    "status": "approved",
+    "note": "Exact match to portraits/titan.webp: massive build, crimson/gold winged cross mask, crimson singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_10": {
+    "id": "w_10",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_10.webp + matching full-body render: nocturnal Mexican brawler, smoky eyeliner, dark undercut hair, distressed sleeveless hoodie vest, clean cutout.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "w_2": {
+    "id": "w_2",
+    "status": "approved",
+    "note": "Exact match to portraits/crown.webp: face, stubble, black/crimson/gold ornate tights, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_3": {
+    "id": "w_3",
+    "status": "approved",
+    "note": "Exact match to portraits/viper.webp (unmasked): face, short dark hair, distinct sky-blue geometric singlet, clean cutout.",
+    "updatedAt": "2026-12-19T23:41:17.276Z"
+  },
+  "w_4": {
+    "id": "w_4",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_4.webp + matching full-body render: Latina ex-MMA brawler, eyebrow scar, cornrows, crimson/black leather vest, clean cutout.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "w_5": {
+    "id": "w_5",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_5.webp + matching full-body render: Japanese technician, parted dark hair, cobalt-blue/black singlet with zero text, clean cutout.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "w_6": {
+    "id": "w_6",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_6.webp + matching full-body render: arrogant showman, wavy hair, violet shades, royal-purple embroidered velvet jacket, clean cutout.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "w_7": {
+    "id": "w_7",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_7.webp + matching full-body render: young luchadora, emerald-jade & gold star-and-feather mask, ponytail; magenta chroma-keyed cleanly.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "w_8": {
+    "id": "w_8",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_8.webp + matching full-body render: massive bald bearded British heavyweight, burnt-orange/black singlet with zero text, clean cutout.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "w_9": {
+    "id": "w_9",
+    "status": "approved",
+    "note": "Unique portrait portraits/headshot_w_9.webp + matching full-body render: British-Spanish tactician, goatee, sky-blue/black compression rashguard & tights, clean cutout.",
+    "updatedAt": "2026-12-20T21:37:43.258Z"
+  }
+}

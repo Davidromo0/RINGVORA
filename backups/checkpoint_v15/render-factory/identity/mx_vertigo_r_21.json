@@ -1,0 +1,42 @@
+{
+  "id": "mx_vertigo_r_21",
+  "name": "Lucy Fletcher",
+  "source": "league:mx_vertigo",
+  "companyName": "Vértigo Internacional",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_02.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 25,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#A56B43",
+    "hairColor": "#92400E",
+    "hairStyle": "braids",
+    "hairLength": "long",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    },
+    "facePaint": "skull",
+    "scar": "none",
+    "attireHints": {
+      "style": "Aéreo",
+      "alignment": "Face",
+      "gearStyle": "jacket",
+      "accentColor": "#14B8A6",
+      "secondaryColor": "#14B8A6"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

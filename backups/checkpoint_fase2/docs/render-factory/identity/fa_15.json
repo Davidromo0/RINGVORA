@@ -1,0 +1,42 @@
+{
+  "id": "fa_15",
+  "name": "Valentina Vex",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/roster_portraits/wj_19.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "F",
+    "age": 27,
+    "ageBracket": "23-27",
+    "nationality": "UK",
+    "skinTone": "#7A4B2E",
+    "hairColor": "#A855F7",
+    "hairStyle": "wavy",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#DB2777",
+      "secondaryColor": "#DB2777"
+    },
+    "facePaint": "stripes",
+    "scar": "brow",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#DB2777",
+      "secondaryColor": "#DB2777"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

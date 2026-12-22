@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Broadcast Dark Design Tokens */
+    --bg-base: #0B0E14;
+    --bg-surface: #141923;
+    --bg-elevated: #1B2230;
+    --bg-inset: #080A0F;
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    --accent-gold: #E5A93C;
+    --accent-red: #DC2626;
+    --accent-emerald: #10B981;
+    --accent-sky: #38BDF8;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+
+    --radius-card: 0.875rem;
+    --radius-control: 0.5rem;
+    --ui-text-scale: 1;
+
+    /* Typographic Scale Tokens */
+    --font-size-meta: 0.75rem;     /* 12px */
+    --font-size-body: 0.875rem;    /* 14px */
+    --font-size-subtitle: 1rem;    /* 16px */
+    --font-size-title: 1.25rem;    /* 20px */
+    --font-size-display: 1.75rem;  /* 28px */
+  }
+
+  html {
+    font-size: calc(16px * var(--ui-text-scale, 1));
+  }
+
+  html.text-scale-large {
+    --ui-text-scale: 1.1;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.type-meta {
+  font-size: var(--font-size-meta);
+  line-height: 1.35;
+}
+
+.type-body {
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.type-subtitle {
+  font-size: var(--font-size-subtitle);
+  line-height: 1.35;
+}
+
+.type-title {
+  font-size: var(--font-size-title);
+  line-height: 1.2;
+}
+
+.type-display {
+  font-size: var(--font-size-display);
+  line-height: 1.1;
+}
+
+/* Reduced motion preference (media query OR user setting toggle) */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle scrollbars for dense roster/market grids */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0E14;
+}
+::-webkit-scrollbar-thumb {
+  background: #283244;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B475E;
+}
+
+@keyframes rsKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rsFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rsPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: rsKenBurns 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-fade-up {
+  animation: rsFadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-panel-in {
+  animation: rsPanelIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rsConfettiFall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(18px, 190px, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.animate-confetti {
+  animation: rsConfettiFall 2.2s ease-in infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes rsViewEnter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-view-enter {
+  animation: rsViewEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Raster PNG mask icon primitive (zero SVG in DOM) */
+.rs-icon {
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  forced-color-adjust: none;
+}
+
+/* Subtle raster PNG film grain overlay (replaces SVG feTurbulence filter) */
+.rs-grain-overlay {
+  background-image: url('./assets/images/textures/grain.png');
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+}
+
+/* Ambient arena broadcast spotlight wash */
+.rs-arena-lights {
+  background:
+    radial-gradient(ellipse 46% 36% at 18% 8%, rgba(229, 169, 60, 0.14), transparent 70%),
+    radial-gradient(ellipse 42% 32% at 84% 12%, rgba(56, 189, 248, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+/* Tactical tactile button press feedback */
+.rs-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, border-color 160ms ease;
+}
+.rs-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@keyframes rsShimmerSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+.rs-belt-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.rs-belt-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 244, 200, 0.34) 50%, transparent 100%);
+  animation: rsShimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes rsSkeletonPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.rs-skeleton {
+  animation: rsSkeletonPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes rsShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-5px, 0, 0); }
+  40% { transform: translate3d(5px, 0, 0); }
+  60% { transform: translate3d(-3px, 0, 0); }
+  80% { transform: translate3d(3px, 0, 0); }
+}
+
+.rs-anim-shake {
+  animation: rsShake 0.34s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+@keyframes rsPulseGold {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.88; }
+}
+
+.rs-anim-pulse-gold {
+  animation: rsPulseGold 1.8s ease-in-out infinite;
+}
+
+@keyframes rsFlashBrief {
+  0% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+.rs-anim-flash {
+  animation: rsFlashBrief 0.26s ease-out forwards;
+}
+
+html.reduce-motion .animate-confetti,
+html.reduce-motion .animate-pulse,
+html.reduce-motion .animate-view-enter,
+html.reduce-motion .animate-ken-burns,
+html.reduce-motion .rs-belt-shimmer::after,
+html.reduce-motion .rs-skeleton,
+html.reduce-motion .rs-anim-pulse-gold,
+html.reduce-motion .rs-anim-shake {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.reduce-flashes .rs-anim-flash,
+html.reduce-flashes .rs-belt-shimmer::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+/* Quality tier utility hooks */
+html.quality-low .rs-belt-shimmer::after,
+html.quality-minimal .rs-belt-shimmer::after,
+html.quality-low .rs-arena-lights,
+html.quality-minimal .rs-arena-lights {
+  display: none !important;
+}
+html.quality-minimal .animate-ken-burns {
+  animation: none !important;
+  transform: none !important;
+}
+

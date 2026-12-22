@@ -1,0 +1,42 @@
+{
+  "id": "fa_13",
+  "name": "Goliath Krane",
+  "source": "free_agent_base",
+  "companyName": "Agentes Libres",
+  "portraitUrl": "/src/assets/images/portraits/giant_monster.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 34,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#C98E63",
+    "hairColor": "#FACC15",
+    "hairStyle": "bald",
+    "hairLength": "none",
+    "facialHair": "goatee",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#7C3AED",
+      "secondaryColor": "#7C3AED"
+    },
+    "facePaint": "crimson_eye",
+    "scar": "none",
+    "attireHints": {
+      "style": "Powerhouse",
+      "alignment": "Heel",
+      "gearStyle": "bare_strap",
+      "accentColor": "#7C3AED",
+      "secondaryColor": "#7C3AED"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

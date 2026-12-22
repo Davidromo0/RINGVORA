@@ -1,0 +1,42 @@
+{
+  "id": "aww_3",
+  "name": "Victoria Cross",
+  "source": "league:us_apex",
+  "companyName": "Apex World Wrestling",
+  "portraitUrl": "/src/assets/images/portraits/woman_heel_burgundy.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "mismatch",
+  "identityReason": "Retrato: mujer de cabello ondulado burdeos/rojizo. Render: morena con coleta alta en atuendo cian.",
+  "attributes": {
+    "gender": "F",
+    "age": 30,
+    "ageBracket": "28-34",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#DC2626",
+    "hairStyle": "short",
+    "hairLength": "short-medium",
+    "facialHair": "none",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Técnico",
+      "alignment": "Heel",
+      "gearStyle": "mask_collar",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#38BDF8"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

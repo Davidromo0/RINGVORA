@@ -1,0 +1,42 @@
+{
+  "id": "leg_8",
+  "name": "Aurelio Roldán",
+  "source": "legend",
+  "companyName": "Salón de Leyendas",
+  "portraitUrl": "/src/assets/images/legend_roldan_us_1797463410268.webp",
+  "portraitExists": true,
+  "hasFullBodyRender": false,
+  "identityStatus": "pending",
+  "identityReason": "",
+  "attributes": {
+    "gender": "M",
+    "age": 50,
+    "ageBracket": "43+",
+    "nationality": "US",
+    "skinTone": "#A56B43",
+    "hairColor": "#94A3B8",
+    "hairStyle": "slick",
+    "hairLength": "short-medium",
+    "facialHair": "stubble",
+    "eyewear": "none",
+    "mask": {
+      "masked": false,
+      "maskType": "none",
+      "primaryColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    },
+    "facePaint": "none",
+    "scar": "none",
+    "attireHints": {
+      "style": "Showman",
+      "alignment": "Heel",
+      "gearStyle": "jacket",
+      "accentColor": "#E5A93C",
+      "secondaryColor": "#E5A93C"
+    }
+  },
+  "avatarValidation": {
+    "valid": true,
+    "discrepancies": []
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RingSide GM</string>
+    <string name="title_activity_main">RingSide GM</string>
+    <string name="package_name">com.ringsidegm.app</string>
+    <string name="custom_url_scheme">com.ringsidegm.app</string>
+</resources>
