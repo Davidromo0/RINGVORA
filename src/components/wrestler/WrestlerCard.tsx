@@ -48,7 +48,7 @@ export const WrestlerCard: React.FC<WrestlerCardProps> = React.memo(({
   return (
     <TiltCard>
       <Card
-        className={`flex flex-col justify-between gap-3 p-4 transition-colors min-w-0 ${
+        className={`flex flex-col justify-between gap-3 p-4 transition-colors min-w-0 overflow-hidden ${
           compared ? 'border-[#E5A93C]/70 bg-[#1B2230]/80' : ''
         }`}
       >
@@ -117,11 +117,11 @@ export const WrestlerCard: React.FC<WrestlerCardProps> = React.memo(({
           </div>
 
           {/* Status Badges: Champion, Injury, Contract */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 min-w-0 max-w-full">
             {heldBelts.map((b) => (
-              <Badge key={b.id} tone="gold">
-                <Award className="w-3 h-3" />
-                <span className="truncate max-w-[140px]">{b.name}</span>
+              <Badge key={b.id} tone="gold" className="max-w-full min-w-0 overflow-hidden">
+                <Award className="w-3 h-3 shrink-0" />
+                <span className="truncate min-w-0">{b.name}</span>
               </Badge>
             ))}
             {wrestler.injuredWeeks > 0 && (

@@ -10,8 +10,10 @@ import {
 import {
   GmDiplomaticAction,
   GmWrestlerTalkAction,
+  applyForGmJob,
   executeGmDiplomaticAction,
   performWrestlerOneOnOne,
+  respondToGmJobOffer,
   switchPlayerCompany,
 } from '../engine/gmSystem';
 import { evaluateCounterIncomingOffer, resolveIncomingTransferOffer } from '../engine/incomingOffers';
@@ -66,6 +68,7 @@ import {
   resolveStoryArcDecision,
   startStoryArc,
 } from '../engine/storyArcs';
+import { resolvePpvPrepActivity } from '../engine/ppvPrep';
 import {
   holdLockerRoomMeeting,
   setCreativeDirective,
@@ -728,6 +731,31 @@ export function useCareerActions() {
     return { ok: res.ok, message: res.message };
   };
 
+  const handleApplyForGmJob = (leagueId: string) => {
+    if (!career) return { ok: false, message: 'Sin partida activa.' };
+    const res = applyForGmJob(career, leagueId);
+    setCareer(res.nextState);
+    if (res.ok) soundEngine.playSignContract();
+    showNotice(res.message);
+    return { ok: res.ok, message: res.message };
+  };
+
+  const handleRespondToGmJobOffer = (
+    offerId: string,
+    action: 'aceptar' | 'rechazar' | 'negociar'
+  ) => {
+    if (!career) return { ok: false, message: 'Sin partida activa.' };
+    const res = respondToGmJobOffer(career, offerId, action);
+    setCareer(res.nextState);
+    if (res.ok && action === 'aceptar') {
+      soundEngine.playSignContract();
+      dispatch({ type: 'SET_DRAWER_STACK', updater: [] });
+      dispatch({ type: 'SET_TAB', tab: 'hub' });
+    }
+    showNotice(res.message);
+    return { ok: res.ok, message: res.message };
+  };
+
   const handleToggleSponsorContract = (sponsorId: string) => {
     setCareer((prev) => (prev ? toggleSponsorInState(prev, sponsorId) : prev));
     showNotice('Estado de patrocinio actualizado.');
@@ -775,6 +803,17 @@ export function useCareerActions() {
       setCareer(res.nextState);
     }
     showNotice(res.message, res.ok ? 'success' : 'error');
+  };
+
+  const handleResolvePpvPrepActivity = (activityId: string, optionId: string) => {
+    if (!career) return;
+    const nextState = resolvePpvPrepActivity(career, activityId, optionId);
+    if (nextState !== career) {
+      soundEngine.playCrowdPop('big');
+      setCareer(nextState);
+      void persistCareerNow(nextState);
+      showNotice('Actividad especial del PPV completada con impacto en tu cartelera.', 'success');
+    }
   };
 
   const handleFireScout = (scoutId: string) => {
@@ -1412,6 +1451,8 @@ export function useCareerActions() {
     handleGmDiplomaticAction,
     handleWrestlerOneOnOne,
     handleSwitchCompany,
+    handleApplyForGmJob,
+    handleRespondToGmJobOffer,
     handleToggleSponsorContract,
     handleUpgradeArena,
     handleSignTvDeal,
@@ -1438,6 +1479,7 @@ export function useCareerActions() {
     handleCancelStoryArc,
     handleResolveStoryArcDecision,
     handleResolvePpvPressConference,
+    handleResolvePpvPrepActivity,
     handleHoldLockerRoomMeeting,
     handleSetRecoveryPlan,
     handleUpgradeStaff,

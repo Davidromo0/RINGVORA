@@ -58,6 +58,7 @@ interface CarteleraViewProps {
   onCancelStoryArc?: (arcId: string) => void;
   onResolveStoryArcDecision?: (arcId: string, optionId: string) => void;
   onResolvePpvPressConference?: (optionId: string) => void;
+  onResolvePpvPrepActivity?: (activityId: string, optionId: string) => void;
   onOpenSpecialEvents?: () => void;
   onOpenTournaments?: () => void;
 }
@@ -81,6 +82,7 @@ export const CarteleraView: React.FC<CarteleraViewProps> = ({
   onCancelStoryArc,
   onResolveStoryArcDecision,
   onResolvePpvPressConference,
+  onResolvePpvPrepActivity,
   onOpenSpecialEvents,
   onOpenTournaments,
 }) => {
@@ -319,6 +321,7 @@ export const CarteleraView: React.FC<CarteleraViewProps> = ({
           onCancelStoryArc={onCancelStoryArc}
           onResolveStoryArcDecision={onResolveStoryArcDecision}
           onResolvePpvPressConference={onResolvePpvPressConference}
+          onResolvePpvPrepActivity={onResolvePpvPrepActivity}
         />
       )}
 

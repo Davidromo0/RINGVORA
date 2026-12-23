@@ -193,8 +193,19 @@ test('pressConference: generates varied scripts on PPV weeks and updates fans, G
   assert.ok(resolved.nextState.fans > initialFans);
   assert.ok(resolved.nextState.gmLeagueRelations![relKey].score < initialRel);
   assert.ok(resolved.nextState.rivalries.find((r) => !r.resolved)!.heat > initialHeat);
+  assert.ok((resolved.nextState.nextShowRatingMod ?? 0) > (ppv4.nextShowRatingMod ?? 0));
+  assert.ok((resolved.nextState.nextShowCrowdMod ?? 0) > (ppv4.nextShowCrowdMod ?? 0));
+  assert.ok(conf4.subtitle.includes(ppv4.brand.city));
   assert.deepEqual(resolved.nextState.pressConferenceResolvedWeeks, [4]);
   assert.equal(generatePpvPressConference(resolved.nextState), null);
+
+  // Verify corporativo grants sponsor cash bonus and later PPV weeks rotate across new scripts
+  const ppv16 = makeTestCareer(16);
+  const conf16 = generatePpvPressConference(ppv16);
+  assert.ok(conf16 && conf16.title !== conf4.title);
+  const corp = resolvePpvPressConference({ ...ppv16, activePressConference: conf16 }, 'opt_corporativo');
+  assert.equal(corp.ok, true);
+  assert.equal(corp.nextState.budget, ppv16.budget + 18000);
 });
 
 test('storyArcs: hydrateCareerState preserves defaults for legacy v0.7 saves', () => {

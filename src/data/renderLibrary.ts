@@ -75,6 +75,7 @@ export function isKnownManifestAsset(assetPath: string | null | undefined): bool
   if (!assetPath) return false;
   if (Object.values(ASSET_MANIFEST.logos).includes(assetPath)) return true;
   if (Object.values(ASSET_MANIFEST.placeholders).includes(assetPath)) return true;
+  if (ASSET_MANIFEST.canonicalPortraits.includes(assetPath)) return true;
   if (ASSET_MANIFEST.portraits.includes(assetPath)) return true;
   if (ASSET_MANIFEST.rosterPortraits.includes(assetPath)) return true;
   if (ASSET_MANIFEST.belts.includes(assetPath)) return true;

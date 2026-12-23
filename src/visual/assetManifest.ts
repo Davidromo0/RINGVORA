@@ -8,8 +8,8 @@ export interface FullBodyRenderEntry {
 }
 
 export const ASSET_MANIFEST = {
-  generatedFilesCount: 833,
-  totalAssetBytes: 30605099,
+  generatedFilesCount: 1085,
+  totalAssetBytes: 34336394,
   logos: {
   "ca_maple": "/src/assets/images/logos/ca_maple.webp",
   "jp_nippon": "/src/assets/images/logos/jp_nippon.webp",
@@ -151,6 +151,11 @@ export const ASSET_MANIFEST = {
     "thumb": "/src/assets/renders/thumb/ca_maple_r_9.webp",
     "identityStatus": "approved"
   },
+  "ca_maple_r_new1": {
+    "full": "/src/assets/renders/full/ca_maple_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/ca_maple_r_new1.webp",
+    "identityStatus": "approved"
+  },
   "cal_1": {
     "full": "/src/assets/renders/full/cal_1.webp",
     "thumb": "/src/assets/renders/thumb/cal_1.webp",
@@ -179,6 +184,46 @@ export const ASSET_MANIFEST = {
   "fa_7": {
     "full": "/src/assets/renders/full/fa_7.webp",
     "thumb": "/src/assets/renders/thumb/fa_7.webp",
+    "identityStatus": "approved"
+  },
+  "fa_new_1": {
+    "full": "/src/assets/renders/full/fa_new_1.webp",
+    "thumb": "/src/assets/renders/thumb/fa_new_1.webp",
+    "identityStatus": "approved"
+  },
+  "fa_new_2": {
+    "full": "/src/assets/renders/full/fa_new_2.webp",
+    "thumb": "/src/assets/renders/thumb/fa_new_2.webp",
+    "identityStatus": "approved"
+  },
+  "fa_rookie_1": {
+    "full": "/src/assets/renders/full/fa_rookie_1.webp",
+    "thumb": "/src/assets/renders/thumb/fa_rookie_1.webp",
+    "identityStatus": "approved"
+  },
+  "fa_rookie_2": {
+    "full": "/src/assets/renders/full/fa_rookie_2.webp",
+    "thumb": "/src/assets/renders/thumb/fa_rookie_2.webp",
+    "identityStatus": "approved"
+  },
+  "fa_rookie_3": {
+    "full": "/src/assets/renders/full/fa_rookie_3.webp",
+    "thumb": "/src/assets/renders/thumb/fa_rookie_3.webp",
+    "identityStatus": "approved"
+  },
+  "fa_rookie_4": {
+    "full": "/src/assets/renders/full/fa_rookie_4.webp",
+    "thumb": "/src/assets/renders/thumb/fa_rookie_4.webp",
+    "identityStatus": "approved"
+  },
+  "fa_rookie_5": {
+    "full": "/src/assets/renders/full/fa_rookie_5.webp",
+    "thumb": "/src/assets/renders/thumb/fa_rookie_5.webp",
+    "identityStatus": "approved"
+  },
+  "fa_rookie_6": {
+    "full": "/src/assets/renders/full/fa_rookie_6.webp",
+    "thumb": "/src/assets/renders/thumb/fa_rookie_6.webp",
     "identityStatus": "approved"
   },
   "ff_1": {
@@ -261,6 +306,16 @@ export const ASSET_MANIFEST = {
     "thumb": "/src/assets/renders/thumb/jp_nippon_r_9.webp",
     "identityStatus": "approved"
   },
+  "jp_nippon_r_new1": {
+    "full": "/src/assets/renders/full/jp_nippon_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/jp_nippon_r_new1.webp",
+    "identityStatus": "approved"
+  },
+  "jp_nippon_r_new2": {
+    "full": "/src/assets/renders/full/jp_nippon_r_new2.webp",
+    "thumb": "/src/assets/renders/thumb/jp_nippon_r_new2.webp",
+    "identityStatus": "approved"
+  },
   "jp_osaka_r_1": {
     "full": "/src/assets/renders/full/jp_osaka_r_1.webp",
     "thumb": "/src/assets/renders/thumb/jp_osaka_r_1.webp",
@@ -314,6 +369,11 @@ export const ASSET_MANIFEST = {
   "jp_osaka_r_9": {
     "full": "/src/assets/renders/full/jp_osaka_r_9.webp",
     "thumb": "/src/assets/renders/thumb/jp_osaka_r_9.webp",
+    "identityStatus": "approved"
+  },
+  "jp_osaka_r_new1": {
+    "full": "/src/assets/renders/full/jp_osaka_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/jp_osaka_r_new1.webp",
     "identityStatus": "approved"
   },
   "leg_1": {
@@ -491,6 +551,16 @@ export const ASSET_MANIFEST = {
     "thumb": "/src/assets/renders/thumb/mx_consejo_r_9.webp",
     "identityStatus": "approved"
   },
+  "mx_consejo_r_new1": {
+    "full": "/src/assets/renders/full/mx_consejo_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/mx_consejo_r_new1.webp",
+    "identityStatus": "approved"
+  },
+  "mx_consejo_r_new2": {
+    "full": "/src/assets/renders/full/mx_consejo_r_new2.webp",
+    "thumb": "/src/assets/renders/thumb/mx_consejo_r_new2.webp",
+    "identityStatus": "approved"
+  },
   "mx_furia_r_1": {
     "full": "/src/assets/renders/full/mx_furia_r_1.webp",
     "thumb": "/src/assets/renders/thumb/mx_furia_r_1.webp",
@@ -544,6 +614,16 @@ export const ASSET_MANIFEST = {
   "mx_furia_r_9": {
     "full": "/src/assets/renders/full/mx_furia_r_9.webp",
     "thumb": "/src/assets/renders/thumb/mx_furia_r_9.webp",
+    "identityStatus": "approved"
+  },
+  "mx_furia_r_new1": {
+    "full": "/src/assets/renders/full/mx_furia_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/mx_furia_r_new1.webp",
+    "identityStatus": "approved"
+  },
+  "mx_furia_r_new2": {
+    "full": "/src/assets/renders/full/mx_furia_r_new2.webp",
+    "thumb": "/src/assets/renders/thumb/mx_furia_r_new2.webp",
     "identityStatus": "approved"
   },
   "mx_vertigo_r_1": {
@@ -649,6 +729,11 @@ export const ASSET_MANIFEST = {
   "mx_vertigo_r_9": {
     "full": "/src/assets/renders/full/mx_vertigo_r_9.webp",
     "thumb": "/src/assets/renders/thumb/mx_vertigo_r_9.webp",
+    "identityStatus": "approved"
+  },
+  "mx_vertigo_r_new1": {
+    "full": "/src/assets/renders/full/mx_vertigo_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/mx_vertigo_r_new1.webp",
     "identityStatus": "approved"
   },
   "nps_1": {
@@ -771,6 +856,11 @@ export const ASSET_MANIFEST = {
     "thumb": "/src/assets/renders/thumb/uk_britannia_r_9.webp",
     "identityStatus": "approved"
   },
+  "uk_britannia_r_new1": {
+    "full": "/src/assets/renders/full/uk_britannia_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/uk_britannia_r_new1.webp",
+    "identityStatus": "approved"
+  },
   "us_apex_r_1": {
     "full": "/src/assets/renders/full/us_apex_r_1.webp",
     "thumb": "/src/assets/renders/thumb/us_apex_r_1.webp",
@@ -831,6 +921,16 @@ export const ASSET_MANIFEST = {
     "thumb": "/src/assets/renders/thumb/us_apex_r_7.webp",
     "identityStatus": "approved"
   },
+  "us_apex_r_new1": {
+    "full": "/src/assets/renders/full/us_apex_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/us_apex_r_new1.webp",
+    "identityStatus": "approved"
+  },
+  "us_apex_r_new2": {
+    "full": "/src/assets/renders/full/us_apex_r_new2.webp",
+    "thumb": "/src/assets/renders/thumb/us_apex_r_new2.webp",
+    "identityStatus": "approved"
+  },
   "us_ironclad_r_1": {
     "full": "/src/assets/renders/full/us_ironclad_r_1.webp",
     "thumb": "/src/assets/renders/thumb/us_ironclad_r_1.webp",
@@ -841,6 +941,11 @@ export const ASSET_MANIFEST = {
     "thumb": "/src/assets/renders/thumb/us_ironclad_r_2.webp",
     "identityStatus": "approved"
   },
+  "us_ironclad_r_new1": {
+    "full": "/src/assets/renders/full/us_ironclad_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/us_ironclad_r_new1.webp",
+    "identityStatus": "approved"
+  },
   "us_lonestar_r_1": {
     "full": "/src/assets/renders/full/us_lonestar_r_1.webp",
     "thumb": "/src/assets/renders/thumb/us_lonestar_r_1.webp",
@@ -849,6 +954,11 @@ export const ASSET_MANIFEST = {
   "us_lonestar_r_2": {
     "full": "/src/assets/renders/full/us_lonestar_r_2.webp",
     "thumb": "/src/assets/renders/thumb/us_lonestar_r_2.webp",
+    "identityStatus": "approved"
+  },
+  "us_lonestar_r_new1": {
+    "full": "/src/assets/renders/full/us_lonestar_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/us_lonestar_r_new1.webp",
     "identityStatus": "approved"
   },
   "us_pacific_r_1": {
@@ -884,6 +994,11 @@ export const ASSET_MANIFEST = {
   "us_pacific_r_25": {
     "full": "/src/assets/renders/full/us_pacific_r_25.webp",
     "thumb": "/src/assets/renders/thumb/us_pacific_r_25.webp",
+    "identityStatus": "approved"
+  },
+  "us_pacific_r_new1": {
+    "full": "/src/assets/renders/full/us_pacific_r_new1.webp",
+    "thumb": "/src/assets/renders/thumb/us_pacific_r_new1.webp",
     "identityStatus": "approved"
   },
   "vi_1": {
@@ -947,6 +1062,214 @@ export const ASSET_MANIFEST = {
     "identityStatus": "approved"
   }
 } as Record<string, FullBodyRenderEntry>,
+  canonicalPortraits: [
+  "/src/assets/portraits_canonical/aww_1.webp",
+  "/src/assets/portraits_canonical/aww_2.webp",
+  "/src/assets/portraits_canonical/aww_3.webp",
+  "/src/assets/portraits_canonical/aww_4.webp",
+  "/src/assets/portraits_canonical/bcw_1.webp",
+  "/src/assets/portraits_canonical/bcw_2.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_1.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_10.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_11.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_12.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_13.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_14.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_15.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_16.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_17.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_18.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_2.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_3.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_4.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_5.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_6.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_7.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_8.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_9.webp",
+  "/src/assets/portraits_canonical/ca_maple_r_new1.webp",
+  "/src/assets/portraits_canonical/cal_1.webp",
+  "/src/assets/portraits_canonical/cal_2.webp",
+  "/src/assets/portraits_canonical/cal_3.webp",
+  "/src/assets/portraits_canonical/fa_1.webp",
+  "/src/assets/portraits_canonical/fa_12.webp",
+  "/src/assets/portraits_canonical/fa_7.webp",
+  "/src/assets/portraits_canonical/fa_new_1.webp",
+  "/src/assets/portraits_canonical/fa_new_2.webp",
+  "/src/assets/portraits_canonical/fa_rookie_1.webp",
+  "/src/assets/portraits_canonical/fa_rookie_2.webp",
+  "/src/assets/portraits_canonical/fa_rookie_3.webp",
+  "/src/assets/portraits_canonical/fa_rookie_4.webp",
+  "/src/assets/portraits_canonical/fa_rookie_5.webp",
+  "/src/assets/portraits_canonical/fa_rookie_6.webp",
+  "/src/assets/portraits_canonical/ff_1.webp",
+  "/src/assets/portraits_canonical/isw_1.webp",
+  "/src/assets/portraits_canonical/isw_2.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_1.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_10.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_11.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_12.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_13.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_2.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_3.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_4.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_5.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_6.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_7.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_8.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_9.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_new1.webp",
+  "/src/assets/portraits_canonical/jp_nippon_r_new2.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_1.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_10.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_11.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_2.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_3.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_4.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_5.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_6.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_7.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_8.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_9.webp",
+  "/src/assets/portraits_canonical/jp_osaka_r_new1.webp",
+  "/src/assets/portraits_canonical/leg_1.webp",
+  "/src/assets/portraits_canonical/leg_2.webp",
+  "/src/assets/portraits_canonical/leg_3.webp",
+  "/src/assets/portraits_canonical/leg_4.webp",
+  "/src/assets/portraits_canonical/leg_5.webp",
+  "/src/assets/portraits_canonical/leg_6.webp",
+  "/src/assets/portraits_canonical/leg_7.webp",
+  "/src/assets/portraits_canonical/leg_8.webp",
+  "/src/assets/portraits_canonical/lsp_1.webp",
+  "/src/assets/portraits_canonical/mlg_1.webp",
+  "/src/assets/portraits_canonical/mlg_2.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_1.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_10.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_11.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_12.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_13.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_14.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_15.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_16.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_17.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_18.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_19.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_2.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_20.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_21.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_22.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_23.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_24.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_3.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_4.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_5.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_6.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_7.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_8.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_9.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_new1.webp",
+  "/src/assets/portraits_canonical/mx_consejo_r_new2.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_1.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_10.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_11.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_2.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_3.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_4.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_5.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_6.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_7.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_8.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_9.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_new1.webp",
+  "/src/assets/portraits_canonical/mx_furia_r_new2.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_1.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_10.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_11.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_12.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_13.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_14.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_15.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_16.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_17.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_18.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_19.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_2.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_20.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_21.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_3.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_4.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_5.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_6.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_7.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_8.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_9.webp",
+  "/src/assets/portraits_canonical/mx_vertigo_r_new1.webp",
+  "/src/assets/portraits_canonical/nps_1.webp",
+  "/src/assets/portraits_canonical/nps_2.webp",
+  "/src/assets/portraits_canonical/odg_1.webp",
+  "/src/assets/portraits_canonical/pew_1.webp",
+  "/src/assets/portraits_canonical/pew_2.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_1.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_10.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_11.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_12.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_13.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_14.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_15.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_16.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_17.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_18.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_19.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_2.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_3.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_4.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_5.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_6.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_7.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_8.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_9.webp",
+  "/src/assets/portraits_canonical/uk_britannia_r_new1.webp",
+  "/src/assets/portraits_canonical/us_apex_r_1.webp",
+  "/src/assets/portraits_canonical/us_apex_r_10.webp",
+  "/src/assets/portraits_canonical/us_apex_r_11.webp",
+  "/src/assets/portraits_canonical/us_apex_r_12.webp",
+  "/src/assets/portraits_canonical/us_apex_r_13.webp",
+  "/src/assets/portraits_canonical/us_apex_r_15.webp",
+  "/src/assets/portraits_canonical/us_apex_r_2.webp",
+  "/src/assets/portraits_canonical/us_apex_r_23.webp",
+  "/src/assets/portraits_canonical/us_apex_r_27.webp",
+  "/src/assets/portraits_canonical/us_apex_r_4.webp",
+  "/src/assets/portraits_canonical/us_apex_r_5.webp",
+  "/src/assets/portraits_canonical/us_apex_r_7.webp",
+  "/src/assets/portraits_canonical/us_apex_r_new1.webp",
+  "/src/assets/portraits_canonical/us_apex_r_new2.webp",
+  "/src/assets/portraits_canonical/us_ironclad_r_1.webp",
+  "/src/assets/portraits_canonical/us_ironclad_r_2.webp",
+  "/src/assets/portraits_canonical/us_ironclad_r_new1.webp",
+  "/src/assets/portraits_canonical/us_lonestar_r_1.webp",
+  "/src/assets/portraits_canonical/us_lonestar_r_2.webp",
+  "/src/assets/portraits_canonical/us_lonestar_r_new1.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_1.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_13.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_18.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_2.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_20.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_21.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_25.webp",
+  "/src/assets/portraits_canonical/us_pacific_r_new1.webp",
+  "/src/assets/portraits_canonical/vi_1.webp",
+  "/src/assets/portraits_canonical/vi_2.webp",
+  "/src/assets/portraits_canonical/w_1.webp",
+  "/src/assets/portraits_canonical/w_10.webp",
+  "/src/assets/portraits_canonical/w_2.webp",
+  "/src/assets/portraits_canonical/w_3.webp",
+  "/src/assets/portraits_canonical/w_4.webp",
+  "/src/assets/portraits_canonical/w_5.webp",
+  "/src/assets/portraits_canonical/w_6.webp",
+  "/src/assets/portraits_canonical/w_7.webp",
+  "/src/assets/portraits_canonical/w_8.webp",
+  "/src/assets/portraits_canonical/w_9.webp"
+] as readonly string[],
   rejectedRenderIds: [] as readonly string[],
   arenas: [
   "/src/assets/images/arena_hero_banner_1797350210202.webp",

@@ -1014,10 +1014,7 @@ export function resolvePpvPressConference(
     chosen.tone === 'provocador' ? 0.08 : chosen.tone === 'corporativo' ? 0.05 : 0.04;
   const prestigeDelta = chosen.fansDelta >= 2400 || chosen.tone === 'corporativo' ? 1 : 0;
 
-  const nextRoster =
-    moraleDelta !== 0
-      ? state.roster.map((w) => shiftWrestlerMorale(w, moraleDelta, 12, 100))
-      : state.roster;
+  const nextRoster = state.roster.map((w) => shiftWrestlerMorale(w, moraleDelta, 12, 100));
 
   const cashPart = sponsorCashBonus > 0 ? `, +$${sponsorCashBonus.toLocaleString('es-ES')} patrocinio` : '';
   const summaryText = `Acción "${chosen.label}": +${chosen.fansDelta.toLocaleString('es-ES')} fans, ${

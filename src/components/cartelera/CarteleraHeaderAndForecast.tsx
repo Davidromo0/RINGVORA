@@ -95,71 +95,81 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
   onOpenSpecialEvents,
 }) => {
   const [stingerOpen, setStingerOpen] = React.useState(false);
-  const autoShownKeyRef = React.useRef<string | null>(null);
   const urgentAlerts = (state.satisfactionAlerts ?? []).filter((a) => !a.resolved && a.urgent);
   const projectedPostShowCash = state.budget + expectedProfit;
   const marginPct = expectedRevenue > 0 ? Math.round((expectedProfit / expectedRevenue) * 100) : 0;
   const isPreDebut = state.history.length === 0;
   const eventCtx = getActiveShowEventContext(state);
-  const isSpecialOrPpv = isPPV || eventCtx.showType !== 'semanal';
+  const isEffectivePPV = Boolean(isPPV || eventCtx.isPPV || eventCtx.showType !== 'semanal');
   const eventBrandKey = resolveEventBrandKey({
     showType: eventCtx.showType,
     themeId: eventCtx.theme?.id,
   });
   const eventBrand = getEventBrand(eventBrandKey);
-  const editionNumber =
-    eventCtx.showType === 'magno_evento' || eventCtx.showType === 'aniversario'
-      ? Math.max(1, Math.ceil(state.week / 48))
-      : Math.max(1, Math.ceil(state.week / 4));
-  const calendarImportance =
-    eventCtx.showType === 'magno_evento'
-      ? 'Magno Evento del Año'
-      : eventCtx.showType === 'aniversario'
-      ? 'Gala de Aniversario'
-      : eventCtx.showType === 'gira_internacional'
-      ? 'Gira Internacional'
-      : eventCtx.showType === 'tematico'
-      ? 'Especial Temático'
-      : 'PPV Mensual Oficial';
   const roadInfo = getRoadToMagnoEvento(state);
   const magnoAchievedCount = roadInfo.cardPreview.pillars.filter((p) => p.achieved).length;
   const availableTitleShotsCount = (state.pendingTitleShots ?? []).filter(
     (s) => s.status === 'disponible'
   ).length;
+  const ppvSessionKey = `ringvora_ppv_stinger_seen_${state.brand.shortCode}_${state.week}_${eventCtx.showType}_${eventCtx.eventTitle}`;
+  const ppvEditionNum = eventCtx.isSeasonFinale
+    ? `Edición #${Math.max(1, (state.magnoEventoEditions ?? 0) + 1)}`
+    : isEffectivePPV
+    ? `PPV #${Math.max(1, Math.ceil(state.week / 4))}`
+    : undefined;
+  const ppvImportanceLabel = eventCtx.isSeasonFinale
+    ? 'Evento Cumbre de Temporada'
+    : eventCtx.showType === 'aniversario'
+    ? 'Gala Histórica de Aniversario'
+    : eventCtx.showType === 'gira_internacional'
+    ? 'Cierre de Gira Internacional'
+    : eventCtx.showType === 'tematico'
+    ? 'Especial Temático de Pago por Ver'
+    : isEffectivePPV
+    ? 'Evento Especial de Pago por Ver'
+    : undefined;
 
-  // Automatically trigger the cinematic stinger ONCE per PPV/special edition before editing the card.
-  // Regular weekly shows NEVER auto-trigger. Re-renders or state updates inside the card NEVER replay it.
-  const ppvIntroKey = `${state.brand.managedCompanyId ?? state.brand.shortCode}:w${state.week}:${eventBrandKey}`;
+  const autoTriggeredKeyRef = React.useRef<string | null>(null);
   React.useEffect(() => {
-    if (!isSpecialOrPpv) return;
-    if (autoShownKeyRef.current === ppvIntroKey) return;
+    if (!isEffectivePPV) {
+      autoTriggeredKeyRef.current = null;
+      return;
+    }
+    if (autoTriggeredKeyRef.current === ppvSessionKey) return;
     let alreadySeen = false;
     try {
-      const raw = window.sessionStorage.getItem('ringvora_seen_ppv_intros_v1');
-      const seenList: string[] = raw ? JSON.parse(raw) : [];
-      alreadySeen = seenList.includes(ppvIntroKey);
-      if (!alreadySeen) {
-        const nextList = [...seenList.slice(-24), ppvIntroKey];
-        window.sessionStorage.setItem('ringvora_seen_ppv_intros_v1', JSON.stringify(nextList));
-      }
+      alreadySeen = typeof window !== 'undefined' && window.sessionStorage.getItem(ppvSessionKey) === '1';
     } catch {
-      // sessionStorage may be unavailable in restricted contexts; ref still guards re-renders.
+      alreadySeen = false;
     }
-    autoShownKeyRef.current = ppvIntroKey;
+    autoTriggeredKeyRef.current = ppvSessionKey;
     if (!alreadySeen) {
       setStingerOpen(true);
     }
-  }, [isSpecialOrPpv, ppvIntroKey]);
+  }, [isEffectivePPV, ppvSessionKey]);
+
+  const handleCloseStinger = () => {
+    try {
+      if (typeof window !== 'undefined') {
+        window.sessionStorage.setItem(ppvSessionKey, '1');
+      }
+    } catch {
+      // ignore storage errors
+    }
+    setStingerOpen(false);
+  };
 
   return (
     <>
       {stingerOpen && (
         <EventStingerOverlay
           brandKey={eventBrandKey}
-          title={eventCtx.showType !== 'semanal' ? eventCtx.eventTitle : `${state.brand.shortCode} · ${eventBrand.name}`}
-          subtitle={`Edición #${editionNumber} · ${calendarImportance} · ${eventCtx.city}, ${eventCtx.countryLabel}`}
+          title={eventCtx.showType !== 'semanal' ? eventCtx.eventTitle : `${state.brand.shortCode} · PPV Semana ${state.week}`}
+          subtitle={`Semana ${state.week} · ${eventCtx.city}, ${eventCtx.countryLabel}`}
+          editionLabel={ppvEditionNum}
+          importanceLabel={ppvImportanceLabel}
           countryCode={eventCtx.activeTour?.country}
-          onClose={() => setStingerOpen(false)}
+          onClose={handleCloseStinger}
         />
       )}
 
@@ -180,7 +190,7 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
           }
         >
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-            {isSpecialOrPpv && (
+            {eventCtx.showType !== 'semanal' && (
               <EventLogo
                 brandKey={eventBrandKey}
                 size="lg"
@@ -190,10 +200,12 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
               />
             )}
             <div className="min-w-0">
-              <div className={`text-xs font-medium mb-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 ${isSpecialOrPpv ? eventBrand.accentTextClass : 'text-[#E5A93C]'}`}>
+              <div className={`text-xs font-medium mb-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 ${eventCtx.showType !== 'semanal' ? eventBrand.accentTextClass : 'text-[#E5A93C]'}`}>
                 <span>
-                  {isSpecialOrPpv
-                    ? `${calendarImportance} · Edición #${editionNumber}`
+                  {eventCtx.showType !== 'semanal'
+                    ? eventCtx.shortTag
+                    : isPPV
+                    ? 'Evento Especial PPV'
                     : 'Show Semanal en Vivo'}
                   {' · '}Semana {state.week}
                   {' · '}
@@ -204,13 +216,20 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
                     Meta {eventCtx.expectedMinRating.toFixed(2)}★
                   </span>
                 )}
+                {ppvEditionNum && (
+                  <span className="font-mono-tabular text-white/90 font-semibold">
+                    · {ppvEditionNum}
+                  </span>
+                )}
               </div>
               <h1 className="rs-land-title font-display font-bold text-3xl sm:text-4xl text-white tracking-tight truncate">
-                {eventCtx.showType !== 'semanal' ? eventCtx.eventTitle : 'Cartelera de la Semana'}
+                {eventCtx.showType !== 'semanal' ? eventCtx.eventTitle : isEffectivePPV ? `PPV · ${state.brand.name}` : 'Cartelera de la Semana'}
               </h1>
               <p className="rs-land-hide text-sm text-slate-300 mt-1">
                 {eventCtx.showType !== 'semanal'
                   ? eventCtx.stakesSummary
+                  : isEffectivePPV
+                  ? `Noche de pago por ver en ${eventCtx.city}: cada combate, rivalidad y defensa define el prestigio de la temporada.`
                   : 'Arma tus luchas, guarda cada combate para ver el resumen de la función y ajusta cualquier detalle cuando quieras.'}
               </p>
             </div>
@@ -254,6 +273,19 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
               <Trash2 className="w-3.5 h-3.5" />
               Limpiar
             </button>
+            {isEffectivePPV && eventCtx.showType === 'semanal' && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setStingerOpen(true);
+                }}
+                className="min-h-[44px] px-3 py-2 rounded-lg bg-[#0B0E14]/85 border border-[#E5A93C]/45 text-xs font-semibold text-[#E5A93C] hover:bg-[#E5A93C]/10 flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Play className="w-3.5 h-3.5" />
+                Intro PPV
+              </button>
+            )}
             {onOpenGmOffice && (
               <button
                 type="button"

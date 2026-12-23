@@ -46,18 +46,18 @@ test('Portrait assignment keeps zero duplicates and strict gender match across u
   enforceUniqueAvatarsAndPhotos([starter, ...leagueRosters, fa, legends]);
 
   const all = [starter, ...leagueRosters, fa, legends].flat();
-  assert.ok(all.length >= 250, `Expected full universe, got ${all.length}`);
+  assert.equal(all.length, 206, `Expected closed 206-character universe, got ${all.length}`);
 
   const seen = new Set<string>();
   for (const w of all) {
-    if (!w.portraitUrl) continue; // Overflow slots render deterministic studio fallback in WrestlerAvatar.tsx
+    assert.ok(w.portraitUrl, `Missing portraitUrl on ${w.id} (${w.name})`);
     assert.equal(seen.has(w.portraitUrl), false, `Duplicate portrait URL ${w.portraitUrl} on ${w.name}`);
     seen.add(w.portraitUrl);
     const entry = getPortraitEntry(w.portraitUrl);
     assert.ok(entry, `Portrait ${w.portraitUrl} not found in catalog for ${w.name}`);
     assert.equal(entry.gender, w.gender === 'F' ? 'F' : 'M', `Gender mismatch for ${w.name}`);
   }
-  assert.ok(seen.size >= 250, `Expected >=250 unique portraits assigned, got ${seen.size}`);
+  assert.equal(seen.size, 206, `Expected 206 unique portraits assigned, got ${seen.size}`);
 });
 
 test('Divisions unified by gender: Crucero accepts all men and blocks women', () => {

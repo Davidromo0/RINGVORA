@@ -123,7 +123,7 @@ export interface RematchEvaluationResult {
 }
 
 /**
- * Narrative-aware rematch evaluation (§2):
+ * Narrative-aware rematch evaluation:
  * - Rewards justified rivalry rematches, title defenses, story arcs, and stipulation changes
  *   instead of blindly punishing recurring feud matches.
  * - Softens unmotivated repetition penalties so bad repetition still matters without wrecking ratings.
@@ -182,7 +182,7 @@ export function evaluateRematchPenalty(input: RematchEvaluationInput): RematchEv
 }
 
 /**
- * Classifies overall show rating into clear proportional consequence tiers (§2).
+ * Classifies overall show rating into clear proportional consequence tiers.
  */
 export function classifyShowQualityTier(overallRating: number): ShowQualityTier {
   if (overallRating >= 4.25) return 'clasico';

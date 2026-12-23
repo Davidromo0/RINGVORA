@@ -1,31 +1,23 @@
-# RingVora GM — Preparación Android e iOS con Capacitor (ROMVORA STUDIOS)
+# RingSide GM — Preparación Android con Capacitor
 
 ## Estado actual (honesto y verificado)
 
-- **Estado:** `Proyectos android/ e ios/ generados + iconos/splash sincronizados` (listos para compilar en GitHub Actions; sin JDK/Android SDK/Xcode local).
-- **Guía paso a paso gratis (sin Mac):** consulta [`APK_E_IPA_GRATIS.md`](./APK_E_IPA_GRATIS.md).
+- **Estado:** `Configurado` (no `Sincronizado`, no `Compilado`, no `Probado` en dispositivo).
 - **Dependencias instaladas:**
   - `@capacitor/core`: `^9.2.0`
   - `@capacitor/cli`: `^9.2.0`
   - `@capacitor/android`: `^9.2.0`
-  - `@capacitor/ios`: `^9.2.0`
   - `@capacitor/app`: `^9.0.2`
   - `@capacitor/status-bar`: `^9.0.2`
 - **Archivos de integración:**
-  - `capacitor.config.ts` (`appId: com.ringsidegm.app`, `appName: RingVora GM`, `webDir: dist`, fondo/barra `#0B0E14`, `allowMixedContent: false`, `ios.contentInset: 'never'`, sin bloqueo de orientación).
+  - `capacitor.config.ts` (`appId: com.ringsidegm.app`, `appName: RingSide GM`, `webDir: dist`, fondo/barra `#0B0E14`, `allowMixedContent: false`, sin bloqueo de orientación).
   - `src/utils/nativeShell.ts` (barra de estado oscura `#0B0E14`, botón atrás físico de Android con prioridad **cerrar overlay/modal/drawer → volver a `hub` → salir en raíz**, no-op seguro en navegador web y Node/SSR).
-  - `scripts/sync-native-icons.mjs` (genera iconos RingVora GM en 5 densidades Android, `AppIcon-512@2x.png` 1024×1024 opaco para iOS y splash screens `#0B0E14`).
-  - `.github/workflows/build-android-apk.yml` y `.github/workflows/build-ios-ipa.yml` (compilación gratuita en la nube).
   - `src/app/AppShell.tsx` (conectado a `initNativeShell`).
-  - `vite.config.ts` (manifiesto PWA sin `orientation: 'landscape'` forzado y exclusión de `dist/assets/aistudio`).
-- **Scripts en `package.json`:**
-  - `npm run cap:sync` → compila, sincroniza Android/iOS y actualiza iconos nativos
-  - `npm run cap:sync:android` → solo Android
-  - `npm run cap:sync:ios` → solo iOS
-  - `npm run cap:icons` → regenera iconos y splash screens nativos
-  - `npm run cap:open` → abre `android/` en Android Studio
-  - `npm run cap:open:ios` → abre `ios/` en Xcode
-  - `npm run cap:run` → ejecuta en Android
+  - `vite.config.ts` (manifiesto PWA sin `orientation: 'landscape'` forzado).
+- **Scripts añadidos en `package.json`:**
+  - `npm run cap:sync` → `npm run build && npx cap sync android`
+  - `npm run cap:open` → `npx cap open android`
+  - `npm run cap:run` → `npx cap run android`
 
 ## Limitaciones del entorno de desarrollo
 

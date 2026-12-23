@@ -40,8 +40,8 @@ export const WizardGmStep: React.FC<WizardGmStepProps> = ({
       <div>
         <h2 className="font-display text-xl font-bold text-white">Elige tu General Manager</h2>
         <p className="text-xs text-slate-400">
-          Selecciona uno de los perfiles preseleccionados o crea tu propio directivo con retrato de
-          estudio.
+          Selecciona uno de los perfiles preseleccionados o crea tu propio directivo con retrato y
+          render completo de estudio.
         </p>
       </div>
 
@@ -113,6 +113,7 @@ export const WizardGmStep: React.FC<WizardGmStepProps> = ({
                     name={gm.name}
                     age={gm.age}
                     gender={gm.gender}
+                    nationality={gm.nationality}
                   />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
@@ -144,7 +145,7 @@ export const WizardGmStep: React.FC<WizardGmStepProps> = ({
 
         <div className="rounded-xl bg-[#0B0E14] border border-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-slate-300">
-            ¿Quieres editar el nombre, retrato o atributos de{' '}
+            ¿Quieres editar el nombre, retrato, render o atributos de{' '}
             <strong className="text-white">{selectedGmPreset.profile.name}</strong>?
           </span>
           <button

@@ -9,14 +9,4 @@ coverage/
 .aistudio/
 dev-dist/
 bun.lock
-# Local mobile secrets & build outputs
-*.jks
-*.keystore
-*.apk
-*.aab
-*.ipa
-android/local.properties
-android/app/release.jks
-ios/DerivedData/
-
 

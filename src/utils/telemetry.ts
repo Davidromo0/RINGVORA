@@ -104,7 +104,7 @@ export function buildFeedbackReport(
       : ['- Sin eventos registrados (registro local desactivado o vacío).'];
 
   return [
-    `RingVora GM — Informe de Comentarios (ROMVORA STUDIOS)`,
+    `RINGVORA GM — Informe de Comentarios`,
     `Versión: ${APP_VERSION}`,
     `Generado: ${new Date().toISOString()}`,
     '',

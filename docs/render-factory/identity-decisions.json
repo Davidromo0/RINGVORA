@@ -1064,5 +1064,97 @@
     "status": "approved",
     "note": "Coincidencia exacta con roster_portraits/mp_07.webp: powerhouse calvo con barba espesa, torso muscular, trusa negra/gris con ribete plateado, vendas blancas y botas negras.",
     "updatedAt": "2026-12-22T23:37:30.540Z"
+  },
+  "ca_maple_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "fa_new_1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "fa_new_2": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "jp_nippon_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "jp_osaka_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "mx_consejo_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "mx_furia_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "mx_vertigo_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "uk_britannia_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "us_apex_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "us_ironclad_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "us_lonestar_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "us_pacific_r_new1": {
+    "status": "approved",
+    "note": "Original v2 canonical character render generated from scratch and visually audited."
+  },
+  "fa_rookie_1": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "fa_rookie_2": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "fa_rookie_3": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "fa_rookie_4": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "fa_rookie_5": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "fa_rookie_6": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "us_apex_r_new2": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "mx_consejo_r_new2": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "jp_nippon_r_new2": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
+  },
+  "mx_furia_r_new2": {
+    "status": "approved",
+    "note": "Original young prospect (19-21y) render generated from scratch and visually audited."
   }
 }

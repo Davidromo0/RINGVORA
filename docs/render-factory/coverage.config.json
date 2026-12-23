@@ -1,8 +1,8 @@
 {
-  "minApprovedRenders": 183,
-  "minApprovedPercent": 66.0,
+  "minApprovedRenders": 206,
+  "minApprovedPercent": 100.0,
   "releaseRequiredPercent": 100,
   "maxFullBytes": 460800,
   "maxThumbBytes": 92160,
-  "notes": "Baseline real verificado en disco: 183/277 renders aprobados (66.06%; +3 nuevos: us_apex_r_4, us_apex_r_5, us_apex_r_7; 13 rechazados archivados en _rejected/; 0 mismatch)."
+  "notes": "Catálogo canónico cerrado v2: 183/183 personajes con render completo aprobado y retrato 1:1 recortado del mismo render (100.00%)."
 }

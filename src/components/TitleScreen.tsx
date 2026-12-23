@@ -222,7 +222,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         womensDivisionStart,
         startingInfraTier,
         startingSponsorId: startingSponsorId || undefined,
-        startScenarioId: selectedScenarioId ?? undefined,
+        scenarioId: selectedScenarioId ?? undefined,
         gm: finalGm,
       });
       return;
@@ -244,8 +244,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       womensDivisionStart,
       startingInfraTier,
       startingSponsorId: startingSponsorId || undefined,
-      // Custom creation mode NEVER attaches a takeover scenario.
-      startScenarioId: undefined,
       gm: finalGm,
     });
   };
@@ -285,7 +283,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         } else {
           soundEngine.playClick();
           setRootMenu('nueva');
-          setCompanyMode('oficial');
           setSetupStep('empresa');
           setWizardReturnView('menu');
           setEntryView('wizard');
@@ -365,20 +362,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         }
         onContinue={onContinue}
         onNewCareer={() => {
-          setRootMenu('nueva');
           setCompanyMode('oficial');
+          setSelectedScenarioId(null);
+          setRootMenu('nueva');
           setSetupStep('empresa');
           setWizardReturnView('menu');
           setEntryView('wizard');
         }}
         onOpenLoad={() => setEntryView('cargar')}
-        onOpenUniverse={() => {
-          setRootMenu('nueva');
-          setCompanyMode('oficial');
-          setSetupStep('empresa');
-          setWizardReturnView('menu');
-          setEntryView('wizard');
-        }}
+        onOpenUniverse={() => setEntryView('universo')}
         onOpenHistory={() => setEntryView('estadisticas')}
         onOpenSettings={() => onOpenSettings?.()}
       />
@@ -397,9 +389,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         }}
         onCreateCustomCompany={() => {
           setCompanyMode('propia');
+          setSelectedScenarioId(null);
           setRootMenu('nueva');
           setSetupStep('empresa');
-          setWizardReturnView('empresas');
+          setWizardReturnView('menu');
           setEntryView('wizard');
         }}
       />
@@ -469,8 +462,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         slots={saveSlots}
         onBack={() => setEntryView('menu')}
         onNewCareer={() => {
-          setRootMenu('nueva');
           setCompanyMode('oficial');
+          setSelectedScenarioId(null);
+          setRootMenu('nueva');
           setSetupStep('empresa');
           setWizardReturnView('menu');
           setEntryView('wizard');
@@ -519,8 +513,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         savedSnapshot={savedSnapshot}
         onBack={() => setEntryView('cargar')}
         onNewCareer={() => {
-          setRootMenu('nueva');
           setCompanyMode('oficial');
+          setSelectedScenarioId(null);
+          setRootMenu('nueva');
           setSetupStep('empresa');
           setWizardReturnView('menu');
           setEntryView('wizard');
@@ -543,7 +538,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       savedBrandName={savedBrandName}
       savedWeek={savedWeek}
       companyMode={companyMode}
-      selectedScenarioId={companyMode === 'oficial' ? selectedScenarioId : null}
       setupStep={setupStep}
       countryFilter={countryFilter}
       filteredCompanies={filteredCompanies}
@@ -585,21 +579,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       onLoadSlot={onLoadSlot}
       onOpenSavedGames={onOpenSavedGames}
       onLaunchCareer={launchCareerNow}
+      selectedScenarioId={selectedScenarioId}
+      onSelectScenarioId={setSelectedScenarioId}
       onChangeCompanyMode={(mode) => {
         setCompanyMode(mode);
-        setSetupStep('empresa');
-        // Complete functional separation: switching modes always resets takeover scenario state.
         if (mode === 'propia') {
           setSelectedScenarioId(null);
-          setVacantTitlesStart(false);
-          setStartingBudgetTier('medio');
-          setDifficulty('normal');
-          setCampaignLength(0);
-          setWomensDivisionStart('auto');
-          setStartingInfraTier('local');
         }
+        setSetupStep('empresa');
       }}
-      onSelectScenario={setSelectedScenarioId}
       onChangeSetupStep={setSetupStep}
       onChangeCountryFilter={setCountryFilter}
       onSelectOfficial={setSelectedOfficialId}

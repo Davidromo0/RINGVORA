@@ -15,6 +15,8 @@ export interface EventStingerOverlayProps {
   brandKey: EventBrandKey;
   title?: string;
   subtitle?: string;
+  editionLabel?: string;
+  importanceLabel?: string;
   countryCode?: CountryCode;
   onClose: () => void;
 }
@@ -43,6 +45,8 @@ export const EventStingerOverlay: React.FC<EventStingerOverlayProps> = ({
   brandKey,
   title,
   subtitle,
+  editionLabel,
+  importanceLabel,
   countryCode,
   onClose,
 }) => {
@@ -181,7 +185,13 @@ export const EventStingerOverlay: React.FC<EventStingerOverlayProps> = ({
             style={{ color: brand.primaryHex }}
           >
             {brand.kicker}
+            {editionLabel ? ` · ${editionLabel}` : ''}
           </div>
+          {importanceLabel && (
+            <div className="text-xs font-bold uppercase tracking-widest text-amber-200/90">
+              {importanceLabel}
+            </div>
+          )}
           <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             {title ?? brand.name}
           </h2>

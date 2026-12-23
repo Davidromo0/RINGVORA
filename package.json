@@ -30,7 +30,7 @@
     "@capacitor/app": "^9.0.2",
     "@capacitor/cli": "^9.2.0",
     "@capacitor/core": "^9.2.0",
-    "@capacitor/ios": "^9.2.0",
+    "@capacitor/ios": "^9.2.1",
     "@capacitor/status-bar": "^9.0.2",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",

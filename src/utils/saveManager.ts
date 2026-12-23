@@ -726,7 +726,7 @@ function buildBackupMeta(slotId: string, rawPayload: string): StoredBackupRecord
       slotId,
       schemaVersion,
       week: typeof c.week === 'number' && Number.isFinite(c.week) ? c.week : 1,
-      brandName: typeof c.brand?.name === 'string' ? c.brand.name : 'RingVora GM',
+      brandName: typeof c.brand?.name === 'string' ? c.brand.name : 'RINGVORA GM',
       budget: typeof c.budget === 'number' && Number.isFinite(c.budget) ? c.budget : 0,
       fans: typeof c.fans === 'number' && Number.isFinite(c.fans) ? c.fans : 0,
       savedAt,
@@ -1158,7 +1158,7 @@ export function parseImportedCareerJson(rawJson: string): {
     if (!hydrated) {
       return {
         ok: false,
-        error: 'El archivo JSON no corresponde a una partida válida de RingVora GM.',
+        error: 'El archivo JSON no corresponde a una partida válida de RINGVORA GM.',
       };
     }
 

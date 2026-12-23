@@ -18,6 +18,7 @@ import {
   resolveRivalGm,
 } from '../data/gms';
 import {
+  estimateGmBuyoutFee,
   evaluateCompanySwitchEligibility,
   getGmGameplayBonuses,
   getGmLeagueRelationStatus,
@@ -33,7 +34,7 @@ import {
 } from '../types/game';
 import { CompanyLogo } from './CompanyLogo';
 import { GmAvatarCreator } from './GmAvatarCreator';
-import { GmPortrait } from './GmPortrait';
+import { GmFullBodyRender, GmPortrait } from './GmPortrait';
 import { WrestlerAvatar } from './WrestlerAvatar';
 import { Drawer, type BreadcrumbItem } from './ui';
 
@@ -56,6 +57,11 @@ interface GmOfficeModalProps {
     action: GmWrestlerTalkAction
   ) => { ok: boolean; message: string };
   onSwitchCompany: (leagueId: string) => { ok: boolean; message: string };
+  onApplyForGmJob?: (leagueId: string) => { ok: boolean; message: string };
+  onRespondToGmJobOffer?: (
+    offerId: string,
+    action: 'aceptar' | 'rechazar' | 'negociar'
+  ) => { ok: boolean; message: string };
   onOpenLeague: (league: RivalPromotion) => void;
   onOpenWrestler: (wrestler: Wrestler, readOnly?: boolean) => void;
 }
@@ -71,6 +77,8 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
   onDiplomaticAction,
   onWrestlerTalk,
   onSwitchCompany,
+  onApplyForGmJob,
+  onRespondToGmJobOffer,
   onOpenLeague,
   onOpenWrestler,
 }) => {
@@ -79,6 +87,7 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
     () => state.gm ?? createPresetPlayerGm({ nationality: state.brand.country })
   );
   const [editingProfile, setEditingProfile] = useState(false);
+  const [gmAgeValid, setGmAgeValid] = useState(true);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [wrestlerScope, setWrestlerScope] = useState<'roster' | 'otros'>('roster');
   const [wrestlerQuery, setWrestlerQuery] = useState('');
@@ -89,6 +98,7 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
       setActiveTab(initialTab);
       setDraftGm(state.gm ?? createPresetPlayerGm({ nationality: state.brand.country }));
       setEditingProfile(false);
+      setGmAgeValid(true);
       setConfirmSwitchId(null);
       setFeedback(null);
     }
@@ -104,11 +114,12 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
     GM_MANAGEMENT_STYLES.find((s) => s.id === gm.managementStyle)?.label ?? 'Visionario';
 
   const handleSaveProfile = () => {
+    if (!gmAgeValid) return;
     onUpdateGm(draftGm);
     setEditingProfile(false);
     setFeedback({
       ok: true,
-      text: 'Identidad, avatar y atributos del General Manager actualizados correctamente.',
+      text: 'Identidad, retrato, render y atributos del General Manager actualizados correctamente.',
     });
   };
 
@@ -128,6 +139,24 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
     if (res.ok) {
       setConfirmSwitchId(null);
     }
+  };
+
+  const handleApplyJob = (leagueId: string) => {
+    if (!onApplyForGmJob) {
+      handleConfirmSwitch(leagueId);
+      return;
+    }
+    const res = onApplyForGmJob(leagueId);
+    setFeedback({ ok: res.ok, text: res.message });
+  };
+
+  const handleOfferAction = (
+    offerId: string,
+    action: 'aceptar' | 'rechazar' | 'negociar'
+  ) => {
+    if (!onRespondToGmJobOffer) return;
+    const res = onRespondToGmJobOffer(offerId, action);
+    setFeedback({ ok: res.ok, text: res.message });
   };
 
   const getRelBadgeColor = (score: number) => {
@@ -207,6 +236,7 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
               name={gm.name}
               age={gm.age}
               gender={gm.gender}
+              nationality={gm.nationality}
               className="w-full h-full"
             />
           </div>
@@ -227,7 +257,7 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
               { id: 'perfil', label: 'Perfil y Avatar', icon: Briefcase },
               { id: 'gms', label: 'GMs Rivales', icon: Handshake },
               { id: 'luchadores', label: 'Vestidor y Trato', icon: Users },
-              { id: 'empresas', label: 'Cambiar de Empresa', icon: ArrowRightLeft },
+              { id: 'empresas', label: 'Mercado Laboral', icon: ArrowRightLeft },
               { id: 'trayectoria', label: 'Trayectoria', icon: History },
             ] as const
           ).map((t) => {
@@ -317,9 +347,30 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-[#161C2B] border border-white/10 space-y-3">
-                      <div className="flex items-center justify-between">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+                    <div
+                      className="md:col-span-3 rounded-xl border overflow-hidden flex flex-col justify-between min-h-[260px]"
+                      style={{ borderColor: `${gm.accentColor}55` }}
+                    >
+                      <GmFullBodyRender
+                        renderUrl={gm.renderUrl}
+                        portraitUrl={gm.portraitUrl}
+                        avatar={gm.avatar}
+                        accentColor={gm.accentColor}
+                        name={gm.name}
+                        gender={gm.gender}
+                        nationality={gm.nationality}
+                        size="full"
+                        className="w-full flex-1 min-h-[240px]"
+                      />
+                      <div className="px-3 py-2 bg-[#0B0E14] border-t border-white/10 text-center">
+                        <div className="text-xs font-bold text-white truncate">{gm.name}</div>
+                        <div className="text-xs text-[#E5A93C] truncate">&ldquo;{gm.alias}&rdquo;</div>
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-5 p-4 rounded-xl bg-[#161C2B] border border-white/10 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                           Perfil y Atributos Directivos
                         </h3>
@@ -358,7 +409,7 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#161C2B] border border-white/10 space-y-3">
+                    <div className="md:col-span-4 p-4 rounded-xl bg-[#161C2B] border border-white/10 space-y-3">
                       <h3 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
                         Ventajas Activas en tu Gestión
                       </h3>
@@ -417,6 +468,7 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
                     mode="edit"
                     onSave={handleSaveProfile}
                     saveLabel="Guardar Perfil y Avatar"
+                    onAgeValidityChange={setGmAgeValid}
                   />
                 </div>
               )}
@@ -684,33 +736,138 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
             </div>
           )}
 
-          {activeTab === 'empresas' && (
+          {activeTab === 'empresas' && (() => {
+            const contractWeeks = state.gmContractWeeksRemaining ?? 48;
+            const buyoutFee = estimateGmBuyoutFee(state);
+            const activeJobOffers = (state.gmJobOffers ?? []).filter(
+              (o) => o.status === 'pendiente' || o.status === 'contraoferta'
+            );
+            const appsMap = state.gmJobApplications ?? {};
+
+            return (
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-gradient-to-r from-[#171E2E] to-[#111622] border border-[#E5A93C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#E5A93C]">
-                    Mercado Internacional de Directivos
+                    Mercado Laboral Internacional
                   </div>
                   <h3 className="text-sm font-bold text-white">
-                    Cambia de empresa conservando tu GM, avatar, reputación y relaciones
+                    Postúlate, negocia contraofertas y conserva tu GM, retrato y reputación
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Tu compañía saliente ({state.brand.name}) seguirá compitiendo en el ecosistema bajo un GM interino. Tu reputación actual es{' '}
+                    Tu compañía saliente ({state.brand.name}) seguirá compitiendo bajo un GM interino. Tu reputación actual es{' '}
                     <span className="text-white font-bold">{gm.reputation}/100</span>.
                   </p>
                 </div>
-                <div className="px-3 py-2 rounded-lg bg-[#0B0E14] border border-white/10 text-xs shrink-0">
-                  <div className="text-slate-400 text-xs uppercase">Empresa Actual</div>
-                  <div className="font-bold text-white">
-                    {state.brand.name} (Prestigio {state.prestige})
+                <div className="grid grid-cols-2 gap-2 text-xs shrink-0">
+                  <div className="px-3 py-2 rounded-lg bg-[#0B0E14] border border-white/10">
+                    <div className="text-slate-400 text-xs uppercase">Contrato Actual</div>
+                    <div className="font-mono-tabular font-bold text-white">
+                      {contractWeeks} sem.
+                    </div>
+                  </div>
+                  <div className="px-3 py-2 rounded-lg bg-[#0B0E14] border border-white/10">
+                    <div className="text-slate-400 text-xs uppercase">Cláusula Salida</div>
+                    <div className="font-mono-tabular font-bold text-amber-300">
+                      ${buyoutFee.toLocaleString()}
+                    </div>
                   </div>
                 </div>
               </div>
+
+              {/* Active incoming / postulation offers */}
+              {activeJobOffers.length > 0 && (
+                <div className="space-y-2.5" data-testid="gm-active-job-offers">
+                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    Ofertas Formales Activas ({activeJobOffers.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {activeJobOffers.map((offer) => (
+                      <div
+                        key={offer.id}
+                        className="rounded-xl bg-[#101A26] border border-emerald-500/40 p-4 space-y-2.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="font-bold text-sm text-white">
+                              {offer.leagueName} ({offer.shortCode})
+                            </div>
+                            <div className="text-xs text-slate-400">
+                              {COUNTRIES[offer.country]?.flagLabel} · {offer.city} ·{' '}
+                              {offer.origin === 'entrante' ? 'Oferta entrante' : 'Respuesta a postulación'} · Expira sem. {offer.expiresWeek}
+                            </div>
+                          </div>
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold uppercase">
+                            {offer.status === 'contraoferta' ? 'Contraoferta' : 'Pendiente'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-300 leading-snug">
+                          {offer.counterOfferNote ?? offer.message}
+                        </p>
+                        <div className="grid grid-cols-3 gap-1.5 text-xs">
+                          <div className="p-2 rounded-lg bg-[#0B0E14] border border-white/5">
+                            <div className="text-slate-400 text-xs">Salario</div>
+                            <div className="font-mono-tabular font-bold text-emerald-300">
+                              ${offer.weeklySalary.toLocaleString()}/s
+                            </div>
+                          </div>
+                          <div className="p-2 rounded-lg bg-[#0B0E14] border border-white/5">
+                            <div className="text-slate-400 text-xs">Duración</div>
+                            <div className="font-mono-tabular font-bold text-white">
+                              {offer.contractWeeks} sem.
+                            </div>
+                          </div>
+                          <div className="p-2 rounded-lg bg-[#0B0E14] border border-white/5">
+                            <div className="text-slate-400 text-xs">Cláusula</div>
+                            <div className="font-mono-tabular font-bold text-amber-300">
+                              {offer.buyoutCoveredPct}% cub.
+                            </div>
+                          </div>
+                        </div>
+                        <ul className="space-y-0.5 text-xs text-slate-400">
+                          {offer.conditions.map((cond, i) => (
+                            <li key={i}>• {cond}</li>
+                          ))}
+                        </ul>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => handleOfferAction(offer.id, 'aceptar')}
+                            className="flex-1 py-1.5 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0B0E14] text-xs font-bold cursor-pointer"
+                          >
+                            Aceptar Firma
+                          </button>
+                          {offer.status === 'pendiente' && (
+                            <button
+                              type="button"
+                              onClick={() => handleOfferAction(offer.id, 'negociar')}
+                              className="py-1.5 px-3 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold cursor-pointer"
+                            >
+                              Negociar
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleOfferAction(offer.id, 'rechazar')}
+                            className="py-1.5 px-3 rounded-lg bg-white/5 hover:bg-red-500/20 border border-white/10 text-slate-300 hover:text-red-200 text-xs font-bold cursor-pointer"
+                          >
+                            Rechazar
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {sortedLeagues.map((league) => {
                   const rivalGm = resolveRivalGm(league);
                   const evalRes = evaluateCompanySwitchEligibility(state, league);
+                  const appState = appsMap[league.id];
+                  const onCooldown = Boolean(appState && appState.cooldownUntilWeek > state.week);
+                  const cooldownLeft = onCooldown && appState ? appState.cooldownUntilWeek - state.week : 0;
+                  const hasOpenOffer = activeJobOffers.some((o) => o.leagueId === league.id);
                   const confirming = confirmSwitchId === league.id;
                   return (
                     <div
@@ -735,18 +892,26 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
                                 {league.name}
                               </button>
                               <div className="text-xs text-slate-400">
-                                {COUNTRIES[league.country].flagLabel} · {league.city} · GM saliente: {rivalGm.name}
+                                {COUNTRIES[league.country].flagLabel} · {league.city} · GM actual: {rivalGm.name}
                               </div>
                             </div>
                           </div>
                           <span
                             className={`px-2 py-0.5 rounded-md border text-xs font-bold shrink-0 ${
-                              evalRes.allowed
+                              hasOpenOffer
                                 ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                                : onCooldown && appState?.status === 'rechazada'
+                                ? 'bg-red-500/15 border-red-500/35 text-red-300'
+                                : evalRes.allowed
+                                ? 'bg-sky-500/15 border-sky-500/35 text-sky-300'
                                 : 'bg-white/5 border-white/15 text-slate-400'
                             }`}
                           >
-                            {evalRes.fitLabel}
+                            {hasOpenOffer
+                              ? 'Oferta Activa'
+                              : onCooldown && appState?.status === 'rechazada'
+                              ? `En pausa (${cooldownLeft}s)`
+                              : evalRes.fitLabel}
                           </span>
                         </div>
 
@@ -778,25 +943,29 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
                         </div>
 
                         <p className="text-xs text-slate-400 leading-snug">
-                          {evalRes.reason}
+                          {appState?.reason ?? evalRes.reason}
                         </p>
                       </div>
 
                       {!confirming ? (
                         <button
                           type="button"
-                          disabled={!evalRes.allowed}
-                          onClick={() => setConfirmSwitchId(league.id)}
+                          disabled={onCooldown || hasOpenOffer}
+                          onClick={() => handleApplyJob(league.id)}
                           className={`w-full py-2 px-3 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${
-                            evalRes.allowed
+                            onCooldown || hasOpenOffer
+                              ? 'bg-white/5 text-slate-500 border border-white/10 cursor-not-allowed'
+                              : evalRes.allowed
                               ? 'bg-[#E5A93C] hover:bg-[#eab654] text-[#0B0E14] cursor-pointer'
-                              : 'bg-white/5 text-slate-500 border border-white/10 cursor-not-allowed'
+                              : 'bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 cursor-pointer'
                           }`}
                         >
                           <Building2 className="w-3.5 h-3.5" />
-                          {evalRes.allowed
-                            ? `Asumir Dirección de ${league.shortCode}`
-                            : `Requiere Rep. ${evalRes.minReputation}`}
+                          {hasOpenOffer
+                            ? 'Revisa la oferta arriba'
+                            : onCooldown
+                            ? `Disponible en ${cooldownLeft} sem.`
+                            : `Postularse a ${league.shortCode} (Rep. ref. ${evalRes.minReputation})`}
                         </button>
                       ) : (
                         <div className="p-2.5 rounded-lg bg-[#0B0E14] border border-[#E5A93C]/50 space-y-2">
@@ -826,7 +995,8 @@ export const GmOfficeModal: React.FC<GmOfficeModalProps> = ({
                 })}
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {activeTab === 'trayectoria' && (
             <div className="space-y-3">

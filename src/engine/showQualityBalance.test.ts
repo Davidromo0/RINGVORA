@@ -8,7 +8,9 @@ import {
   QUALITY_BALANCE_CAPS,
   applyQualityCeilingCurve,
   calculateCappedSegmentRivalryBoost,
+  classifyShowQualityTier,
   computeBalancedOverallRating,
+  evaluateRematchPenalty,
   evaluateShowCraftBonuses,
 } from './showQualityBalance';
 import {
@@ -374,4 +376,86 @@ test('Phase 5.3: across all 11 companies, passive auto-booking never goes bankru
   } finally {
     setEngineRandom(Math.random);
   }
+});
+
+test('evaluateRematchPenalty rewards rivalries, title bouts, story arcs, and stipulation changes', () => {
+  assert.equal(
+    evaluateRematchPenalty({
+      recentMatchesInWindow: 0,
+      hasActiveRivalry: false,
+      rivalryHeat: 0,
+      isPPV: false,
+      isTitleMatch: false,
+      isMainEvent: false,
+      changedStipulation: false,
+      hasStoryArc: false,
+    }).ratingDelta,
+    0
+  );
+
+  // Hot rivalry rematch is not punished on 2nd meeting
+  assert.equal(
+    evaluateRematchPenalty({
+      recentMatchesInWindow: 1,
+      hasActiveRivalry: true,
+      rivalryHeat: 72,
+      isPPV: false,
+      isTitleMatch: false,
+      isMainEvent: false,
+      changedStipulation: false,
+      hasStoryArc: false,
+    }).ratingDelta,
+    0
+  );
+
+  // Unmotivated 2nd meeting gets softened -0.08 penalty
+  const cold = evaluateRematchPenalty({
+    recentMatchesInWindow: 1,
+    hasActiveRivalry: false,
+    rivalryHeat: 0,
+    isPPV: false,
+    isTitleMatch: false,
+    isMainEvent: false,
+    changedStipulation: false,
+    hasStoryArc: false,
+  });
+  assert.equal(cold.ratingDelta, -0.08);
+  assert.equal(cold.countsAsExcessive, true);
+
+  // 3rd meeting in hot rivalry with new stipulation/PPV has minimal fatigue
+  const trilogy = evaluateRematchPenalty({
+    recentMatchesInWindow: 2,
+    hasActiveRivalry: true,
+    rivalryHeat: 80,
+    isPPV: true,
+    isTitleMatch: true,
+    isMainEvent: true,
+    changedStipulation: true,
+    hasStoryArc: true,
+  });
+  assert.equal(trilogy.ratingDelta, -0.06);
+  assert.equal(trilogy.countsAsExcessive, false);
+
+  // 3rd cold meeting is clearly excessive
+  const spam = evaluateRematchPenalty({
+    recentMatchesInWindow: 2,
+    hasActiveRivalry: false,
+    rivalryHeat: 0,
+    isPPV: false,
+    isTitleMatch: false,
+    isMainEvent: false,
+    changedStipulation: false,
+    hasStoryArc: false,
+  });
+  assert.equal(spam.ratingDelta, -0.22);
+  assert.equal(spam.countsAsExcessive, true);
+});
+
+test('classifyShowQualityTier maps rating bands accurately', () => {
+  assert.equal(classifyShowQualityTier(4.5), 'clasico');
+  assert.equal(classifyShowQualityTier(3.6), 'bueno');
+  assert.equal(classifyShowQualityTier(2.8), 'solido');
+  assert.equal(classifyShowQualityTier(2.3), 'mediocre');
+  assert.equal(classifyShowQualityTier(1.8), 'malo');
+  assert.equal(classifyShowQualityTier(1.2), 'desastroso');
 });

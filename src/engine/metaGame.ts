@@ -15,24 +15,7 @@ import {
   getSeasonAndCalendar,
 } from './careerHistory';
 
-export type StartScenarioId =
-  | 'rescate_gigante'
-  | 'potencia_exigente'
-  | 'dinastia_reconstruccion';
-
-export interface StartScenarioEffects {
-  budgetMult: number;
-  prestigeDelta: number;
-  fansMult: number;
-  moraleDelta: number;
-  initialRivalryHeat: number;
-  urgentContractsCount: number;
-  urgentContractWeeks: number;
-  initialRelationDelta: number;
-  objectiveSummary: string;
-  failConditionSummary: string;
-  winConditionSummary: string;
-}
+export type StartScenarioId = 'rescate_gigante' | 'dinastia_turbulenta' | 'expansion_global';
 
 export interface StartScenarioPreset {
   id: StartScenarioId;
@@ -40,7 +23,6 @@ export interface StartScenarioPreset {
   tagline: string;
   difficultyLabel: string;
   description: string;
-  /** Strictly takeover-only ('oficial'). Custom creation mode NEVER uses scenarios. */
   companyMode: 'oficial';
   difficulty: DifficultyMode;
   startingBudgetTier: StartingBudgetTier;
@@ -51,17 +33,29 @@ export interface StartScenarioPreset {
   startingInfraTier: 'local' | 'teatro';
   focus?: BrandFocus;
   highlights: string[];
-  effects: StartScenarioEffects;
+  // Real career start mutations applied in createInitialCareer.ts (oficial mode only)
+  budgetMult: number;
+  fansMult: number;
+  prestigeDelta: number;
+  moraleDelta: number;
+  contractPressureWeeks?: number;
+  rivalryHeatBoost: number;
+  seedExtraRivalry?: boolean;
+  startingSponsorBonus?: boolean;
+  debtAmount?: number;
+  objectives: string[];
+  winCondition: string;
+  failCondition: string;
 }
 
 export const START_SCENARIOS: StartScenarioPreset[] = [
   {
     id: 'rescate_gigante',
     title: 'Rescate del Gigante',
-    tagline: 'Detén la caída y recupera la corona',
+    tagline: 'Salva a una promotora histórica de la crisis financiera y de moral',
     difficultyLabel: 'Difícil',
     description:
-      'Asumes una promotora oficial golpeada por fuga de caja (-30%), caída de prestigio (-8), vestidor tenso (-14 moral) y 2 figuras por vencer contrato.',
+      'Asumes el mando en medio de deudas, vestidor desgastado y fuga de audiencia. Estabiliza las finanzas, recupera la confianza del público y devuelve el prestigio al trono.',
     companyMode: 'oficial',
     difficulty: 'dificil',
     startingBudgetTier: 'ajustado',
@@ -70,87 +64,83 @@ export const START_SCENARIOS: StartScenarioPreset[] = [
     vacantTitlesStart: false,
     womensDivisionStart: 'auto',
     startingInfraTier: 'local',
-    highlights: ['Caja -30%', 'Moral -14 · 2 urgentes', 'Objetivo: +10 prestigio'],
-    effects: {
-      budgetMult: 0.7,
-      prestigeDelta: -8,
-      fansMult: 0.85,
-      moraleDelta: -14,
-      initialRivalryHeat: 76,
-      urgentContractsCount: 2,
-      urgentContractWeeks: 6,
-      initialRelationDelta: -12,
-      objectiveSummary: 'Estabilizar caja positiva y recuperar +10 puntos de prestigio antes de semana 24.',
-      failConditionSummary: 'Quiebra prolongada o caída por debajo de 20 puntos de prestigio.',
-      winConditionSummary: 'Alcanzar prestigio inicial +10 y mantener caja sobre $250,000.',
-    },
+    highlights: ['Deuda inicial', 'Moral baja', 'Audiencia herida'],
+    budgetMult: 0.62,
+    fansMult: 0.82,
+    prestigeDelta: -9,
+    moraleDelta: -14,
+    rivalryHeatBoost: 12,
+    debtAmount: 45000,
+    objectives: [
+      'Cerrar 3 semanas seguidas con balance positivo antes de la semana 16.',
+      'Liquidar la deuda bancaria inicial sin perder estrellas principales.',
+      'Recuperar el prestigio original de la promotora y lograr un PPV de 3.60★+.',
+    ],
+    winCondition: 'Saldar la deuda, alcanzar moral media ≥ 72 y recuperar +9 puntos de prestigio.',
+    failCondition: 'Entrar en bancarrota o encadenar 4 semanas consecutivas en números rojos.',
   },
   {
-    id: 'potencia_exigente',
-    title: 'Potencia Bajo Presión',
-    tagline: 'Dominio comercial con exigencia máxima',
-    difficultyLabel: 'Equilibrado',
+    id: 'dinastia_turbulenta',
+    title: 'Dinastía en Tensión',
+    tagline: 'Defiende la corona con contratos por vencer y egos al límite',
+    difficultyLabel: 'Exigente',
     description:
-      'La junta directiva inyecta capital (+15% caja, +10% fans, +4 prestigio) pero exige shows de élite constantes y un feudo estelar encendido.',
+      'Tu compañía goza de prestigio y títulos fuertes, pero varias figuras están por expirar contrato y el vestidor arde con rivalidades internas.',
     companyMode: 'oficial',
     difficulty: 'normal',
     startingBudgetTier: 'medio',
+    rosterQuality: 'equilibrado',
+    campaignLength: 24,
+    vacantTitlesStart: false,
+    womensDivisionStart: 'auto',
+    startingInfraTier: 'teatro',
+    highlights: ['Contratos críticos', 'Doble rivalidad', 'Presión titular'],
+    budgetMult: 0.92,
+    fansMult: 1.0,
+    prestigeDelta: 3,
+    moraleDelta: -6,
+    contractPressureWeeks: 6,
+    rivalryHeatBoost: 24,
+    seedExtraRivalry: true,
+    objectives: [
+      'Renovar al menos 3 figuras clave antes de que expiren sus contratos.',
+      'Resolver dos rivalidades calientes en eventos PPV con nota ≥ 3.80★.',
+      'Defender cada campeonato activo sin dejar títulos estancados.',
+    ],
+    winCondition: 'Terminar la temporada reteniendo al Top 3 del roster y prestigio +5.',
+    failCondition: 'Perder a 3 o más estrellas estelares o caer 10 puntos de prestigio.',
+  },
+  {
+    id: 'expansion_global',
+    title: 'Conquista Internacional',
+    tagline: 'Capital agresivo para dominar rankings y audiencias globales',
+    difficultyLabel: 'Ambicioso',
+    description:
+      'La junta directiva inyecta fondos, patrocinio y respaldo comercial para que lleves la promotora al #1 mundial y superes a los gigantes establecidos.',
+    companyMode: 'oficial',
+    difficulty: 'normal',
+    startingBudgetTier: 'grande',
     rosterQuality: 'equilibrado',
     campaignLength: 0,
     vacantTitlesStart: false,
     womensDivisionStart: 'abierta',
     startingInfraTier: 'teatro',
-    highlights: ['Caja +15%', 'Fans +10% · Prestigio +4', 'Objetivo: #1 nacional'],
-    effects: {
-      budgetMult: 1.15,
-      prestigeDelta: 4,
-      fansMult: 1.1,
-      moraleDelta: 6,
-      initialRivalryHeat: 68,
-      urgentContractsCount: 1,
-      urgentContractWeeks: 10,
-      initialRelationDelta: 6,
-      objectiveSummary: 'Sostener shows >= 3.6★ y liderar el ranking nacional al cierre de la temporada.',
-      failConditionSummary: 'Acumular mala racha de TV que desplome el prestigio y la audiencia.',
-      winConditionSummary: 'Alcanzar el #1 nacional y cerrar la temporada con beneficio neto positivo.',
-    },
-  },
-  {
-    id: 'dinastia_reconstruccion',
-    title: 'Reconstrucción de la Era',
-    tagline: 'Cinturones vacantes y nuevo proyecto',
-    difficultyLabel: 'Estratégico',
-    description:
-      'Una reestructuración total deja todos los títulos vacantes para que corones una nueva generación con vestidor motivado (+8 moral) y relaciones neutrales.',
-    companyMode: 'oficial',
-    difficulty: 'normal',
-    startingBudgetTier: 'medio',
-    rosterQuality: 'equilibrado',
-    campaignLength: 48,
-    vacantTitlesStart: true,
-    womensDivisionStart: 'abierta',
-    startingInfraTier: 'local',
-    highlights: ['Títulos vacantes', 'Moral +8 · Renovación', 'Objetivo: 48 semanas'],
-    effects: {
-      budgetMult: 1.0,
-      prestigeDelta: -2,
-      fansMult: 0.95,
-      moraleDelta: 8,
-      initialRivalryHeat: 58,
-      urgentContractsCount: 0,
-      urgentContractWeeks: 0,
-      initialRelationDelta: 0,
-      objectiveSummary: 'Coronar a todos los nuevos campeones antes de la semana 8 y cerrar la temporada 1.',
-      failConditionSummary: 'Dejar el campeonato principal vacante demasiado tiempo o caer en deuda.',
-      winConditionSummary: 'Celebrar la Gala de Temporada con todos los cinturones defendidos y prestigio >= 60.',
-    },
+    highlights: ['Capital extra', 'Sponsor activo', 'Meta #1 mundial'],
+    budgetMult: 1.28,
+    fansMult: 1.12,
+    prestigeDelta: 4,
+    moraleDelta: 6,
+    rivalryHeatBoost: 10,
+    startingSponsorBonus: true,
+    objectives: [
+      'Escalar al Top 3 del ranking global y aumentar la base de fans un +35%.',
+      'Firmar una alianza o gira internacional con otra promotora importante.',
+      'Alcanzar un show estelar o PPV de 4.00★ o superior en tu primera temporada.',
+    ],
+    winCondition: 'Posicionar la marca en el Top 2 global con caja saludable al cierre de temporada.',
+    failCondition: 'Terminar el ciclo por debajo del ranking inicial o con presupuesto negativo.',
   },
 ];
-
-export function getStartScenarioById(id?: StartScenarioId | null): StartScenarioPreset | null {
-  if (!id) return null;
-  return START_SCENARIOS.find((s) => s.id === id) ?? null;
-}
 
 export type AchievementCategory = 'shows' | 'titulos' | 'economia' | 'universo' | 'gestion';
 

@@ -330,6 +330,8 @@ export const ProfileModalsHost: React.FC<ProfileModalsProps> = ({
             onDiplomaticAction={actions.handleGmDiplomaticAction}
             onWrestlerTalk={actions.handleWrestlerOneOnOne}
             onSwitchCompany={actions.handleSwitchCompany}
+            onApplyForGmJob={actions.handleApplyForGmJob}
+            onRespondToGmJobOffer={actions.handleRespondToGmJobOffer}
             onOpenLeague={(league) => openLeagueProfile(league.id)}
             onOpenWrestler={(w, readOnly) =>
               openWrestlerProfile(w, !readOnly && career.roster.some((x) => x.id === w.id))

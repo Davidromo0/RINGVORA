@@ -21,6 +21,8 @@ export interface GmPortraitEntry {
   id: string;
   label: string;
   url: string;
+  renderUrl: string;
+  renderThumbUrl: string;
   gender: Gender;
   regions: CountryCode[];
   masked?: boolean;
@@ -32,6 +34,8 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     id: 'gm_mx_veteran',
     label: 'Veterano Distinguido',
     url: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_mx_veteran.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_mx_veteran.webp',
     gender: 'M',
     regions: ['MX', 'US'],
     archetype: 'Promotor Tradicional · Traje y Corbata Esmeralda',
@@ -40,6 +44,8 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     id: 'gm_us_director_f',
     label: 'Directora Ejecutiva',
     url: '/src/assets/images/gm_director_female_us_1797540363632.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_us_director_f.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_us_director_f.webp',
     gender: 'F',
     regions: ['US', 'CA', 'UK'],
     archetype: 'Ejecutiva TV · Blazer Negro',
@@ -48,6 +54,8 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     id: 'gm_mx_masked',
     label: 'Promotor Enmascarado',
     url: '/src/assets/images/gm_masked_executive_mx_1797540362873.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_mx_masked.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_mx_masked.webp',
     gender: 'M',
     regions: ['MX'],
     masked: true,
@@ -57,6 +65,8 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     id: 'gm_jp_dojo',
     label: 'Director de Dojo',
     url: '/src/assets/images/gm_dojo_master_jp_1797540364638.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_jp_dojo.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_jp_dojo.webp',
     gender: 'M',
     regions: ['JP'],
     archetype: 'Estratega Puroresu · Cuello Mao y Lentes',
@@ -65,6 +75,8 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     id: 'gm_us_brawler',
     label: 'Promotor Callejero',
     url: '/src/assets/images/gm_brawler_boss_us_1797540365250.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_us_brawler.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_us_brawler.webp',
     gender: 'M',
     regions: ['US', 'CA'],
     archetype: 'Caos Hardcore · Chamarra de Cuero',
@@ -73,9 +85,72 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     id: 'gm_mx_director_f',
     label: 'Directora Creativa',
     url: '/src/assets/images/gm_director_female_mx_1797540365664.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_mx_director_f.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_mx_director_f.webp',
     gender: 'F',
     regions: ['MX', 'US'],
     archetype: 'Genio de Taquilla · Blazer con Solapa Dorada',
+  },
+  {
+    id: 'gm_uk_aristocrat',
+    label: 'Promotor Aristócrata',
+    url: '/src/assets/images/gm_uk_aristocrat_1797988407746.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_uk_aristocrat.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_uk_aristocrat.webp',
+    gender: 'M',
+    regions: ['UK', 'CA', 'US'],
+    archetype: 'Canciller Europeo · Traje Tres Piezas Borgoña',
+  },
+  {
+    id: 'gm_ca_strategist_f',
+    label: 'Estratega del Norte',
+    url: '/src/assets/images/gm_ca_strategist_f_1797988408102.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_ca_strategist_f.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_ca_strategist_f.webp',
+    gender: 'F',
+    regions: ['CA', 'US', 'UK'],
+    archetype: 'Directiva Corporativa · Blazer Azul Marino',
+  },
+  {
+    id: 'gm_jp_exec_f',
+    label: 'Directora de Liga',
+    url: '/src/assets/images/gm_jp_exec_f_1797988407309.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_jp_exec_f.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_jp_exec_f.webp',
+    gender: 'F',
+    regions: ['JP'],
+    archetype: 'Mente Analítica · Cuello Mao y Lentes Finos',
+  },
+  {
+    id: 'gm_us_young_mogul',
+    label: 'Magnate Moderno',
+    url: '/src/assets/images/gm_us_young_mogul_1797988410495.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_us_young_mogul.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_us_young_mogul.webp',
+    gender: 'M',
+    regions: ['US', 'UK', 'CA'],
+    archetype: 'Empresario Joven · Saco Negro y Cuello Alto',
+  },
+  {
+    id: 'gm_mx_masked_f',
+    label: 'Directora Enmascarada',
+    url: '/src/assets/images/gm_mx_masked_f_1797988410817.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_mx_masked_f.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_mx_masked_f.webp',
+    gender: 'F',
+    regions: ['MX'],
+    masked: true,
+    archetype: 'Ex-Gladiadora · Máscara Esmeralda y Plata',
+  },
+  {
+    id: 'gm_us_titan_veteran',
+    label: 'Comisionado de Hierro',
+    url: '/src/assets/images/gm_us_titan_veteran_1797988410985.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_us_titan_veteran.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_us_titan_veteran.webp',
+    gender: 'M',
+    regions: ['US', 'CA', 'UK'],
+    archetype: 'Autoridad Suprema · Saco de Lana Carbón',
   },
 ];
 
@@ -83,6 +158,30 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
 export function isExclusiveGmPortraitUrl(url?: string | null): boolean {
   if (!url) return false;
   return GM_PORTRAIT_LIBRARY.some((entry) => entry.url === url);
+}
+
+/** Strict quarantine check for exclusive GM full-body renders. */
+export function isExclusiveGmRenderUrl(url?: string | null): boolean {
+  if (!url) return false;
+  return GM_PORTRAIT_LIBRARY.some((entry) => entry.renderUrl === url || entry.renderThumbUrl === url);
+}
+
+/** Finds the canonical GM entry matching a portrait URL or full-body render URL. */
+export function findGmEntryByPortraitOrRender(
+  portraitUrl?: string | null,
+  renderUrl?: string | null
+): GmPortraitEntry | undefined {
+  if (portraitUrl) {
+    const byPortrait = GM_PORTRAIT_LIBRARY.find((entry) => entry.url === portraitUrl);
+    if (byPortrait) return byPortrait;
+  }
+  if (renderUrl) {
+    const byRender = GM_PORTRAIT_LIBRARY.find(
+      (entry) => entry.renderUrl === renderUrl || entry.renderThumbUrl === renderUrl
+    );
+    if (byRender) return byRender;
+  }
+  return undefined;
 }
 
 export const GM_SKIN_TONES: { hex: string; label: string }[] = [
@@ -380,7 +479,9 @@ export const PLAYER_GM_PRESETS: PlayerGmPreset[] = [
       managementStyle: 'visionario',
       bio: 'Promotor formado entre arenas fronterizas y giras nacionales. Sabe levantar carteleras rentables desde cero sin perder el respeto del vestidor.',
       accentColor: '#E5A93C',
-      portraitUrl: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
+      portraitUrl: '/src/assets/images/gm_us_titan_veteran_1797988410985.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_us_titan_veteran.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_us_titan_veteran.webp',
       avatar: {
         avatarId: 'gm_preset_renato',
         faceShape: 'angular',
@@ -632,16 +733,18 @@ export const PLAYER_GM_PRESETS: PlayerGmPreset[] = [
       managementStyle: 'espectaculo',
       bio: 'Maestro del micrófono y las activaciones comerciales. Transforma cualquier función semanal en un espectáculo de luces, taquilla llena y títulos memorables.',
       accentColor: '#F59E0B',
-      portraitUrl: '/src/assets/images/gm_brawler_boss_us_1797540365250.webp',
+      portraitUrl: '/src/assets/images/gm_us_young_mogul_1797988410495.webp',
+      renderUrl: '/src/assets/gm_renders/full/gm_us_young_mogul.webp',
+      renderThumbUrl: '/src/assets/gm_renders/thumb/gm_us_young_mogul.webp',
       avatar: {
         avatarId: 'gm_preset_johnny',
         faceShape: 'angular',
-        skinTone: '#E4B48C',
+        skinTone: '#A56B43',
         maskType: 'none',
-        hairStyle: 'slick',
+        hairStyle: 'short',
         hairColor: '#18181B',
-        facialHair: 'none',
-        eyewear: 'shades',
+        facialHair: 'stubble',
+        eyewear: 'none',
         facePaint: 'none',
         scar: 'none',
         gearStyle: 'tuxedo',
@@ -654,7 +757,193 @@ export const PLAYER_GM_PRESETS: PlayerGmPreset[] = [
       bestShowRating: 0,
     },
   },
+  {
+    presetId: 'preset_uk_aristocrat',
+    headline: 'Aristócrata Británico · Diplomacia y Catch Clásico',
+    profile: {
+      id: 'gm_preset_reginald',
+      name: 'Reginald Ashford',
+      alias: 'El Duque del Cuadrilátero',
+      age: 54,
+      gender: 'M',
+      nationality: 'UK',
+      origin: 'ejecutivo_tv',
+      managementStyle: 'diplomatico',
+      bio: 'Promotor londinense de impecable etiqueta y mano firme en los despachos. Eleva el prestigio de cualquier cartelera con acuerdos internacionales de alto nivel.',
+      accentColor: '#991B1B',
+      portraitUrl: '/src/assets/images/gm_uk_aristocrat_1797988407746.webp',
+      renderUrl: '/src/assets/gm_renders/full/gm_uk_aristocrat.webp',
+      renderThumbUrl: '/src/assets/gm_renders/thumb/gm_uk_aristocrat.webp',
+      avatar: {
+        avatarId: 'gm_preset_reginald',
+        faceShape: 'angular',
+        skinTone: '#F1C7B1',
+        maskType: 'none',
+        hairStyle: 'slick',
+        hairColor: '#E2E8F0',
+        facialHair: 'none',
+        eyewear: 'none',
+        facePaint: 'none',
+        scar: 'none',
+        gearStyle: 'suit_tie',
+        secondaryColor: '#F59E0B',
+      },
+      attributes: { negotiation: 7, booking: 4, finance: 6, lockerRoom: 3, diplomacy: 6 },
+      reputation: 54,
+      careerShowsBooked: 0,
+      careerTitlesAwarded: 0,
+      bestShowRating: 0,
+    },
+  },
+  {
+    presetId: 'preset_ca_estratega',
+    headline: 'Ejecutiva Canadiense · Talento y Alianzas',
+    profile: {
+      id: 'gm_preset_claire',
+      name: 'Claire Moreau',
+      alias: 'La Estratega del Norte',
+      age: 35,
+      gender: 'F',
+      nationality: 'CA',
+      origin: 'promotor_indie',
+      managementStyle: 'visionario',
+      bio: 'Directora moderna formada en Toronto y Montreal. Equilibra la disciplina financiera con el desarrollo de futuras estrellas técnicas.',
+      accentColor: '#38BDF8',
+      portraitUrl: '/src/assets/images/gm_ca_strategist_f_1797988408102.webp',
+      renderUrl: '/src/assets/gm_renders/full/gm_ca_strategist_f.webp',
+      renderThumbUrl: '/src/assets/gm_renders/thumb/gm_ca_strategist_f.webp',
+      avatar: {
+        avatarId: 'gm_preset_claire',
+        faceShape: 'oval',
+        skinTone: '#F5D0B5',
+        maskType: 'none',
+        hairStyle: 'short',
+        hairColor: '#FACC15',
+        facialHair: 'none',
+        eyewear: 'none',
+        facePaint: 'none',
+        scar: 'none',
+        gearStyle: 'blazer',
+        secondaryColor: '#38BDF8',
+      },
+      attributes: { negotiation: 6, booking: 5, finance: 6, lockerRoom: 4, diplomacy: 5 },
+      reputation: 53,
+      careerShowsBooked: 0,
+      careerTitlesAwarded: 0,
+      bestShowRating: 0,
+    },
+  },
+  {
+    presetId: 'preset_jp_directora',
+    headline: 'Ejecutiva de Tokio · Precisión y Prestigio',
+    profile: {
+      id: 'gm_preset_akemi',
+      name: 'Akemi Takahashi',
+      alias: 'La Mente del Strong Style',
+      age: 38,
+      gender: 'F',
+      nationality: 'JP',
+      origin: 'estratega_dojo',
+      managementStyle: 'disciplinado',
+      bio: 'Analista y dirigente formada entre Osaka y Tokio. Combina rigor táctico, respeto absoluto al ring y relaciones diplomáticas sólidas.',
+      accentColor: '#DC2626',
+      portraitUrl: '/src/assets/images/gm_jp_exec_f_1797988407309.webp',
+      renderUrl: '/src/assets/gm_renders/full/gm_jp_exec_f.webp',
+      renderThumbUrl: '/src/assets/gm_renders/thumb/gm_jp_exec_f.webp',
+      avatar: {
+        avatarId: 'gm_preset_akemi',
+        faceShape: 'oval',
+        skinTone: '#F5D0B5',
+        maskType: 'none',
+        hairStyle: 'long',
+        hairColor: '#18181B',
+        facialHair: 'none',
+        eyewear: 'glasses',
+        facePaint: 'none',
+        scar: 'none',
+        gearStyle: 'coach_jacket',
+        secondaryColor: '#DC2626',
+      },
+      attributes: { negotiation: 5, booking: 6, finance: 4, lockerRoom: 5, diplomacy: 6 },
+      reputation: 54,
+      careerShowsBooked: 0,
+      careerTitlesAwarded: 0,
+      bestShowRating: 0,
+    },
+  },
+  {
+    presetId: 'preset_mx_enmascarada',
+    headline: 'Ex-Gladiadora Enmascarada · Mística y Carisma',
+    profile: {
+      id: 'gm_preset_aguila_gm',
+      name: 'Dama Esmeralda',
+      alias: 'La Sombra del Despacho',
+      age: 34,
+      gender: 'F',
+      nationality: 'MX',
+      origin: 'ex_luchador',
+      managementStyle: 'visionario',
+      bio: 'Leyenda enmascarada que pasó del evento estelar a la presidencia creativa. Defiende la tradición aérea y la lealtad del vestidor.',
+      accentColor: '#10B981',
+      portraitUrl: '/src/assets/images/gm_mx_masked_f_1797988410817.webp',
+      renderUrl: '/src/assets/gm_renders/full/gm_mx_masked_f.webp',
+      renderThumbUrl: '/src/assets/gm_renders/thumb/gm_mx_masked_f.webp',
+      avatar: {
+        avatarId: 'gm_preset_aguila_gm',
+        faceShape: 'oval',
+        skinTone: '#C98E63',
+        maskType: 'esmeralda',
+        hairStyle: 'ponytail',
+        hairColor: '#451A03',
+        facialHair: 'none',
+        eyewear: 'none',
+        facePaint: 'none',
+        scar: 'none',
+        gearStyle: 'blazer',
+        secondaryColor: '#10B981',
+      },
+      attributes: { negotiation: 4, booking: 7, finance: 3, lockerRoom: 7, diplomacy: 5 },
+      reputation: 54,
+      careerShowsBooked: 0,
+      careerTitlesAwarded: 0,
+      bestShowRating: 0,
+    },
+  },
 ];
+
+export function resolveGmRenderUrl(
+  gm: Pick<GmProfile | RivalGmProfile, 'id' | 'gender' | 'nationality' | 'portraitUrl' | 'renderUrl' | 'renderThumbUrl' | 'avatar'>,
+  size: 'full' | 'thumb' = 'full'
+): string {
+  if (size === 'thumb' && gm.renderThumbUrl) return gm.renderThumbUrl;
+  if (size === 'full' && gm.renderUrl) return gm.renderUrl;
+  if (gm.renderUrl) return gm.renderUrl;
+
+  const byPortrait = findGmEntryByPortraitOrRender(gm.portraitUrl, gm.renderUrl);
+  if (byPortrait) return size === 'thumb' ? byPortrait.renderThumbUrl : byPortrait.renderUrl;
+
+  const isMasked = gm.avatar?.maskType && gm.avatar.maskType !== 'none';
+  if (isMasked) {
+    const masked =
+      GM_PORTRAIT_LIBRARY.find((e) => e.masked && e.gender === gm.gender) ??
+      GM_PORTRAIT_LIBRARY.find((e) => e.masked);
+    if (masked) return size === 'thumb' ? masked.renderThumbUrl : masked.renderUrl;
+  }
+
+  const exact = GM_PORTRAIT_LIBRARY.find(
+    (entry) => entry.gender === gm.gender && entry.regions.includes(gm.nationality) && !entry.masked
+  );
+  if (exact) return size === 'thumb' ? exact.renderThumbUrl : exact.renderUrl;
+
+  const byGender = GM_PORTRAIT_LIBRARY.find(
+    (entry) => entry.gender === gm.gender && !entry.masked
+  );
+  if (byGender) return size === 'thumb' ? byGender.renderThumbUrl : byGender.renderUrl;
+
+  return size === 'thumb'
+    ? GM_PORTRAIT_LIBRARY[0].renderThumbUrl
+    : GM_PORTRAIT_LIBRARY[0].renderUrl;
+}
 
 export function resolveGmPortraitUrl(
   gm: Pick<GmProfile | RivalGmProfile, 'id' | 'gender' | 'nationality' | 'portraitUrl' | 'avatar'>
@@ -663,7 +952,10 @@ export function resolveGmPortraitUrl(
 
   const isMasked = gm.avatar?.maskType && gm.avatar.maskType !== 'none';
   if (isMasked) {
-    return '/src/assets/images/gm_masked_executive_mx_1797540362873.webp';
+    const masked =
+      GM_PORTRAIT_LIBRARY.find((entry) => entry.masked && entry.gender === gm.gender) ??
+      GM_PORTRAIT_LIBRARY.find((entry) => entry.masked);
+    if (masked) return masked.url;
   }
 
   const exact = GM_PORTRAIT_LIBRARY.find(
@@ -704,6 +996,7 @@ export function createPresetPlayerGm(
       nationality: resolvedNationality,
       avatar: mergedAvatar,
     });
+  const matchingEntry = findGmEntryByPortraitOrRender(resolvedPortraitUrl, overrides.renderUrl);
 
   return {
     id: resolvedId,
@@ -717,6 +1010,20 @@ export function createPresetPlayerGm(
     bio: overrides.bio ?? defaultPreset.bio,
     accentColor: overrides.accentColor ?? defaultPreset.accentColor,
     portraitUrl: resolvedPortraitUrl,
+    renderUrl: overrides.renderUrl ?? matchingEntry?.renderUrl ?? resolveGmRenderUrl({
+      id: resolvedId,
+      gender: resolvedGender,
+      nationality: resolvedNationality,
+      portraitUrl: resolvedPortraitUrl,
+      avatar: mergedAvatar,
+    }, 'full'),
+    renderThumbUrl: overrides.renderThumbUrl ?? matchingEntry?.renderThumbUrl ?? resolveGmRenderUrl({
+      id: resolvedId,
+      gender: resolvedGender,
+      nationality: resolvedNationality,
+      portraitUrl: resolvedPortraitUrl,
+      avatar: mergedAvatar,
+    }, 'thumb'),
     avatar: mergedAvatar,
     attributes: {
       ...originCfg.baseAttributes,
@@ -726,6 +1033,10 @@ export function createPresetPlayerGm(
     careerShowsBooked: overrides.careerShowsBooked ?? 0,
     careerTitlesAwarded: overrides.careerTitlesAwarded ?? 0,
     bestShowRating: overrides.bestShowRating ?? 0,
+    ...(overrides.promoterSpecialty !== undefined ? { promoterSpecialty: overrides.promoterSpecialty } : {}),
+    ...(overrides.negotiationStyle !== undefined ? { negotiationStyle: overrides.negotiationStyle } : {}),
+    ...(overrides.lockerRoomApproach !== undefined ? { lockerRoomApproach: overrides.lockerRoomApproach } : {}),
+    ...(overrides.managementCapacity !== undefined ? { managementCapacity: overrides.managementCapacity } : {}),
   };
 }
 
@@ -742,7 +1053,9 @@ export const OFFICIAL_RIVAL_GMS: Record<string, RivalGmProfile> = {
     managementStyle: 'negociador',
     bio: 'Desde las torres corporativas de Nueva York dirige la hegemonía global de AWW fundada en 1984. Negocia con frialdad absoluta cada derecho televisivo y protege sus cinco campeonatos mundiales como activos estratégicos.',
     accentColor: '#E5A93C',
-    portraitUrl: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
+    portraitUrl: '/src/assets/images/gm_uk_aristocrat_1797988407746.webp',
+    renderUrl: '/src/assets/gm_renders/full/gm_uk_aristocrat.webp',
+    renderThumbUrl: '/src/assets/gm_renders/thumb/gm_uk_aristocrat.webp',
     preferredFocus: 'espectaculo',
     avatar: {
       avatarId: 'gm_us_apex',
@@ -1222,9 +1535,16 @@ export function resolveRivalGm(
   const official = OFFICIAL_RIVAL_GMS[league.id];
   if (league.gm) {
     const portraitUrl = league.gm.portraitUrl ?? official?.portraitUrl ?? resolveGmPortraitUrl(league.gm);
-    return portraitUrl === league.gm.portraitUrl
-      ? league.gm
-      : { ...league.gm, portraitUrl };
+    const renderUrl = league.gm.renderUrl ?? official?.renderUrl ?? resolveGmRenderUrl({ ...league.gm, portraitUrl }, 'full');
+    const renderThumbUrl = league.gm.renderThumbUrl ?? official?.renderThumbUrl ?? resolveGmRenderUrl({ ...league.gm, portraitUrl }, 'thumb');
+    if (
+      portraitUrl === league.gm.portraitUrl &&
+      renderUrl === league.gm.renderUrl &&
+      renderThumbUrl === league.gm.renderThumbUrl
+    ) {
+      return league.gm;
+    }
+    return { ...league.gm, portraitUrl, renderUrl, renderThumbUrl };
   }
   if (official) return official;
   const focus: BrandFocus =

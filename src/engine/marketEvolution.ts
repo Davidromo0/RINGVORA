@@ -807,13 +807,26 @@ export function spawnNewPromotion(params: {
     recruited.push(w);
   }
 
-  const worldChamp = recruited[0];
+  const maleRecruit = recruited.find((w) => w.gender === 'M') ?? null;
+  const femaleRecruit = recruited.find((w) => w.gender === 'F') ?? null;
+  const worldBeltDivision: Championship['division'] = maleRecruit
+    ? 'Masculina'
+    : femaleRecruit
+    ? 'Femenina'
+    : 'Abierto';
+  const worldChamp = maleRecruit ?? femaleRecruit ?? recruited[0] ?? null;
+  const eligibleContenders = recruited.filter(
+    (w) =>
+      w.id !== worldChamp?.id &&
+      (worldBeltDivision === 'Abierto' ||
+        (worldBeltDivision === 'Masculina' ? w.gender === 'M' : w.gender === 'F'))
+  );
   const worldBelt: Championship = {
     id: `${id}_world`,
     leagueId: id,
     name: `Campeonato ${chosen.code}`,
     tier: 'principal',
-    division: 'Masculina',
+    division: worldBeltDivision,
     prestige: 42,
     prestigeBonus: 0.25,
     creationCost: 15000,
@@ -822,7 +835,7 @@ export function spawnNewPromotion(params: {
     wonWeek: params.week,
     lastDefendedWeek: params.week,
     defenses: 0,
-    contenderIds: recruited.slice(1, 4).map((w) => w.id),
+    contenderIds: eligibleContenders.slice(0, 3).map((w) => w.id),
     history: worldChamp ? [`${worldChamp.name} (Sem. ${params.week})`] : [],
     reignHistory: worldChamp
       ? [{ championId: worldChamp.id, championName: worldChamp.name, wonWeek: params.week, defenses: 0 }]
@@ -832,7 +845,7 @@ export function spawnNewPromotion(params: {
       id: `${id}_world`,
       leagueId: id,
       name: `Campeonato ${chosen.code}`,
-      division: 'Masculina',
+      division: worldBeltDivision,
       tier: 'principal',
     }),
   };

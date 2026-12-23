@@ -16,7 +16,8 @@ import {
   WrestlerPersonality,
   WrestlingStyle,
 } from '../types/game';
-import { enforceUniqueAvatarsAndPhotos, pickCharacterGearColor } from './avatars';
+import { pickCharacterGearColor } from './avatars';
+import { getCanonicalLeagueRoster } from './characterCatalog';
 import { OFFICIAL_RIVAL_GMS } from './gms';
 import { getPortraitEntry, PORTRAIT_LIBRARY } from './portraits';
 import {
@@ -1668,11 +1669,16 @@ export function buildOfficialCompaniesEcosystem(
   }
 
   const companies: RivalPromotion[] = OFFICIAL_COMPANY_BLUEPRINTS.map((bp) => {
-    const roster = buildGeneratedRosterForCompany(bp, registry, currentWeek);
+    const roster = getCanonicalLeagueRoster(bp.id).map((w) => ({
+      ...w,
+      currentPromotionId: bp.id,
+      originLeagueId: bp.id,
+      originLeagueName: bp.name,
+    }));
     const tagTeams = buildTagTeamsForRoster(
       bp.id,
       roster,
-      bp.targetRosterSize >= 24 ? 6 : bp.targetRosterSize >= 18 ? 5 : 4
+      roster.length >= 18 ? 4 : roster.length >= 12 ? 3 : 2
     );
     const championships = buildChampionshipsForCompany(bp, roster, tagTeams, false, currentWeek);
     const weeklyPayroll = roster.reduce((sum, w) => sum + w.salary, 0);
@@ -1718,28 +1724,6 @@ export function buildOfficialCompaniesEcosystem(
   ranked.forEach((c, idx) => {
     c.globalRank = idx + 1;
   });
-
-  enforceUniqueAvatarsAndPhotos(
-    companies.map((c) => c.roster),
-    resObj?.portraits
-  );
-
-  const anchorProtectedIds = new Set<string>(
-    OFFICIAL_COMPANY_BLUEPRINTS.flatMap((bp) => bp.anchorStars.map((a) => a.id))
-  );
-  const companyById = new Map(companies.map((c) => [c.id, c.name]));
-
-  reconcileIdentitiesWithPortraits(
-    companies.map((c) => c.roster),
-    anchorProtectedIds,
-    (w) => companyById.get(w.currentPromotionId ?? w.originLeagueId ?? '') ?? 'el circuito profesional',
-    {
-      names: resObj?.names ?? (isIterable ? (reserved as Iterable<string>) : undefined),
-      aliases: resObj?.aliases,
-      finishers: resObj?.finishers,
-      bios: resObj?.bios,
-    }
-  );
 
   for (const c of companies) {
     c.roster = syncWrestlerTitles(c.roster, c.championships);
@@ -2123,103 +2107,31 @@ export function extractPlayerCompanyAndRivals(
     }
 
     if (womensDivisionUnlocked && !playerRoster.some((w) => w.gender === 'F')) {
-      const takenNames = new Set(
-        [
-          ...playerRoster,
-          ...freeAgents,
-          ...legends,
-          ...rivalLeagues.flatMap((l) => l.roster),
-        ].map((w) => w.name.toLowerCase())
-      );
-      const takenAliases = new Set(
-        [
-          ...playerRoster,
-          ...freeAgents,
-          ...legends,
-          ...rivalLeagues.flatMap((l) => l.roster),
-        ].map((w) => w.alias.toLowerCase())
-      );
-      const takenFinishers = new Set(
-        [
-          ...playerRoster,
-          ...freeAgents,
-          ...legends,
-          ...rivalLeagues.flatMap((l) => l.roster),
-        ].map((w) => w.finisher.toLowerCase())
-      );
-      const takenBios = new Set(
-        [
-          ...playerRoster,
-          ...freeAgents,
-          ...legends,
-          ...rivalLeagues.flatMap((l) => l.roster),
-        ].map((w) => w.bio.toLowerCase())
-      );
-      const extraFemaleTemplates = [
-        { style: 'Técnico' as const, tier: 'Estelar' as const, skill: 78, pop: 72 },
-        { style: 'Aéreo' as const, tier: 'Media Cartelera' as const, skill: 75, pop: 66 },
-        { style: 'Brawler' as const, tier: 'Promesa' as const, skill: 71, pop: 58 },
-      ];
-      const seedFemales: Wrestler[] = extraFemaleTemplates.map((tpl, idx) => {
-        const wId = `w_extra_f_${chosen.id}_${idx + 1}`;
-        const h = hashNum(wId);
-        const name = pickUniqueName(chosen.country, 'F', wId, takenNames);
-        const personality = PERSONALITIES[h % PERSONALITIES.length];
-        const alignment: Alignment = idx % 2 === 0 ? 'Face' : 'Heel';
-        const alias = pickUniqueAlias({
-          country: chosen.country,
-          gender: 'F',
-          style: tpl.style,
-          seed: wId,
-          usedAliases: takenAliases,
-        });
-        const finisher = pickUniqueFinisher({
-          country: chosen.country,
-          style: tpl.style,
-          seed: wId,
-          usedFinishers: takenFinishers,
-        });
-        const age = 22 + (h % 6);
-        const bio = buildUniqueBiography({
-          id: wId,
-          name,
-          alias,
-          gender: 'F',
-          age,
-          nationality: chosen.country,
-          style: tpl.style,
-          alignment,
-          personality,
-          finisher,
-          promotionName: chosen.name,
-          tier: tpl.tier,
-          masked: false,
-          usedBios: takenBios,
-        });
-        return createCompleteWrestler({
-          id: wId,
-          name,
-          alias,
-          bio,
-          age,
-          gender: 'F',
-          nationality: chosen.country,
-          personality,
-          style: tpl.style,
-          alignment,
-          tier: tpl.tier,
-          skill: tpl.skill,
-          mic: 72 + (h % 10),
-          charisma: 74 + (h % 10),
-          popularity: tpl.pop,
-          salary: Math.round(tpl.skill * 54 + tpl.pop * 28),
-          finisher,
-          accentColor: pickCharacterGearColor(wId),
-          currentPromotionId: 'player',
-          currentWeek: 1,
-        });
+      // Draft real rendered female free agents (same-country preferred) instead of spawning unrendered ghosts
+      const candidateIndices: number[] = [];
+      freeAgents.forEach((w, idx) => {
+        if (w.gender === 'F') candidateIndices.push(idx);
       });
-      playerRoster.push(...seedFemales);
+      candidateIndices.sort((ia, ib) => {
+        const aMatch = freeAgents[ia].nationality === chosen.country ? 0 : 1;
+        const bMatch = freeAgents[ib].nationality === chosen.country ? 0 : 1;
+        return aMatch - bMatch;
+      });
+      const draftedIds = new Set(
+        candidateIndices.slice(0, 3).map((idx) => freeAgents[idx].id)
+      );
+      const draftedFemales = freeAgents
+        .filter((w) => draftedIds.has(w.id))
+        .map((w) => ({
+          ...w,
+          currentPromotionId: 'player',
+          originLeagueId: undefined,
+          originLeagueName: undefined,
+        }));
+      for (let i = freeAgents.length - 1; i >= 0; i--) {
+        if (draftedIds.has(freeAgents[i].id)) freeAgents.splice(i, 1);
+      }
+      playerRoster.push(...draftedFemales);
     }
     if (
       womensDivisionUnlocked &&
@@ -2257,114 +2169,40 @@ export function extractPlayerCompanyAndRivals(
         ? false
         : brand.rosterQuality !== 'novato';
 
-    const activeSet = [
-      ...customStarterPool,
-      ...freeAgents,
-      ...legends,
-      ...rivalLeagues.flatMap((l) => l.roster),
-    ];
-    const usedNames = new Set<string>(activeSet.map((w) => w.name.toLowerCase()));
-    const usedAliases = new Set<string>(activeSet.map((w) => w.alias.toLowerCase()));
-    const usedFinishers = new Set<string>(activeSet.map((w) => w.finisher.toLowerCase()));
-    const usedBios = new Set<string>(activeSet.map((w) => w.bio.toLowerCase()));
-
     const extraCustom: Wrestler[] = [];
-    const extrasNeeded = womensDivisionUnlocked
-      ? [
-          { id: 'w_c11', gender: 'F' as const, style: 'Técnico' as const, tier: 'Media Cartelera' as const },
-          { id: 'w_c12', gender: 'F' as const, style: 'Aéreo' as const, tier: 'Media Cartelera' as const },
-          { id: 'w_c13', gender: 'F' as const, style: 'Powerhouse' as const, tier: 'Promesa' as const },
-          { id: 'w_c14', gender: 'M' as const, style: 'Aéreo' as const, tier: 'Media Cartelera' as const },
-          { id: 'w_c15', gender: 'M' as const, style: 'Brawler' as const, tier: 'Promesa' as const },
-        ]
-      : [
-          { id: 'w_c11', gender: 'M' as const, style: 'Técnico' as const, tier: 'Media Cartelera' as const },
-          { id: 'w_c12', gender: 'M' as const, style: 'Aéreo' as const, tier: 'Media Cartelera' as const },
-          { id: 'w_c13', gender: 'M' as const, style: 'Powerhouse' as const, tier: 'Promesa' as const },
-          { id: 'w_c14', gender: 'M' as const, style: 'Aéreo' as const, tier: 'Media Cartelera' as const },
-          { id: 'w_c15', gender: 'M' as const, style: 'Brawler' as const, tier: 'Promesa' as const },
-        ];
-
-    extrasNeeded.forEach((ex, idx) => {
-      const h = hashNum(ex.id + brand.country);
-      const customForeignPool: CountryCode[] = ['US', 'MX', 'UK', 'CA'].filter(
-        (c) => c !== brand.country
-      ) as CountryCode[];
-      const nat =
-        idx < 4
-          ? brand.country
-          : customForeignPool[h % customForeignPool.length];
-      const name = pickUniqueName(nat, ex.gender, ex.id, usedNames);
-      const personality = PERSONALITIES[h % PERSONALITIES.length];
-      const alignment: Alignment = h % 2 === 0 ? 'Face' : 'Heel';
-      const alias = pickUniqueAlias({
-        country: nat,
-        gender: ex.gender,
-        style: ex.style,
-        seed: ex.id,
-        usedAliases,
-      });
-      const finisher = pickUniqueFinisher({
-        country: nat,
-        style: ex.style,
-        seed: ex.id,
-        usedFinishers,
-      });
-      const age = 21 + (h % 7);
-      const maskType =
-        nat === 'MX' && ex.style === 'Aéreo'
-          ? (['azteca', 'relampago', 'esmeralda'] as const)[h % 3]
-          : undefined;
-      const bio = buildUniqueBiography({
-        id: ex.id,
-        name,
-        alias,
-        gender: ex.gender,
-        age,
-        nationality: nat,
-        style: ex.style,
-        alignment,
-        personality,
-        finisher,
-        promotionName: brand.name,
-        tier: ex.tier,
-        masked: Boolean(maskType),
-        usedBios,
-      });
-      const skill = ex.tier === 'Media Cartelera' ? 74 + (h % 6) : 69 + (h % 5);
-      const pop = ex.tier === 'Media Cartelera' ? 62 + (h % 8) : 52 + (h % 7);
-      const extraSalScale =
-        brand.rosterQuality === 'novato'
-          ? 0.42
-          : brand.rosterQuality === 'estelar'
-          ? 1.00
-          : 0.44;
-      extraCustom.push(
-        createCompleteWrestler({
-          id: ex.id,
-          name,
-          alias,
-          bio,
-          age,
-          gender: ex.gender,
-          nationality: nat,
-          personality,
-          style: ex.style,
-          alignment,
-          tier: ex.tier,
-          skill,
-          mic: 68 + (h % 12),
-          charisma: 70 + (h % 12),
-          popularity: pop,
-          salary: Math.round((skill * 48 + pop * 28) * extraSalScale),
-          finisher,
-          accentColor: pickCharacterGearColor(ex.id),
-          avatarOverrides: { maskType: maskType ?? 'none' },
-          currentPromotionId: 'player',
-          currentWeek: 1,
-        })
+    const desiredGenders: Array<'F' | 'M'> = womensDivisionUnlocked
+      ? ['F', 'F', 'F', 'M', 'M']
+      : ['M', 'M', 'M', 'M', 'M'];
+    const extraSalScale =
+      brand.rosterQuality === 'novato'
+        ? 0.42
+        : brand.rosterQuality === 'estelar'
+        ? 1.0
+        : 0.44;
+    for (const desiredGender of desiredGenders) {
+      let pickIdx = freeAgents.findIndex(
+        (fa) => fa.gender === desiredGender && fa.nationality === brand.country
       );
-    });
+      if (pickIdx < 0) {
+        pickIdx = freeAgents.findIndex((fa) => fa.gender === desiredGender);
+      }
+      if (pickIdx < 0 && freeAgents.length > 0) {
+        pickIdx = 0;
+      }
+      if (pickIdx < 0) break;
+      const [drafted] = freeAgents.splice(pickIdx, 1);
+      const scaledSal = Math.max(1500, Math.round(drafted.salary * extraSalScale));
+      extraCustom.push({
+        ...drafted,
+        salary: scaledSal,
+        contract: { ...drafted.contract, salary: scaledSal },
+        titleHeld: null,
+        titlesHeld: [],
+        currentPromotionId: 'player',
+        originLeagueId: undefined,
+        originLeagueName: undefined,
+      });
+    }
 
     playerRoster = [
       ...customStarterPool.map((w) => ({
@@ -2421,32 +2259,8 @@ export function extractPlayerCompanyAndRivals(
   const officialIds = new Set<string>(
     allCompanies.flatMap((c) => c.roster.map((w) => w.id))
   );
-  // Keep official company rosters ahead of free agents/legends (and custom starters)
-  // so canonical portraits and identities never drift away from approved renders.
-  const orderedGroups: Wrestler[][] = isOfficialTakeover
-    ? [playerRoster, ...rivalLeagues.map((l) => l.roster), freeAgents, legends]
-    : [...rivalLeagues.map((l) => l.roster), playerRoster, freeAgents, legends];
-
-  enforceUniqueAvatarsAndPhotos(orderedGroups);
-
-  const protectedIds = new Set<string>([
-    ...officialIds,
-    ...(!isOfficialTakeover && brand.rosterQuality !== 'novato' ? customStarterPool.map((w) => w.id) : []),
-    ...freeAgents.filter((w) => !w.id.startsWith('fa_x')).map((w) => w.id),
-    ...legends.map((w) => w.id),
-  ]);
-  const promoNameById = new Map<string, string>([
-    ['player', brand.name],
-    ...rivalLeagues.map((l) => [l.id, l.name] as [string, string]),
-  ]);
-
-  reconcileIdentitiesWithPortraits(
-    orderedGroups,
-    protectedIds,
-    (w) =>
-      promoNameById.get(w.currentPromotionId ?? w.originLeagueId ?? '') ??
-      (w.id.startsWith('fa_') ? 'el circuito internacional de agentes libres' : brand.name)
-  );
+  // Closed canonical catalog guarantees 1:1 unique portraits, renders, and identities
+  // across all official leagues, starter rosters, free agents, and legends.
 
   // Deduplicate any residual alias/name/finisher collisions on secondary pools
   // without altering canonical official company wrestlers.

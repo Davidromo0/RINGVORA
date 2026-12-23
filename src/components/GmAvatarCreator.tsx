@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import {
   Check,
   Image as ImageIcon,
+  Lock,
   Palette,
   RotateCcw,
-  Shield,
   Sparkles,
+  Unlock,
   User,
   Users,
 } from './ui/icons';
@@ -15,22 +16,29 @@ import {
   GM_ATTRIBUTE_META,
   GM_ATTRIBUTE_MIN,
   GM_ATTRIBUTE_POINTS_BUDGET,
-  GM_AVATAR_OPTIONS,
-  GM_HAIR_COLORS,
   GM_MANAGEMENT_STYLES,
   GM_ORIGINS,
   GM_PORTRAIT_LIBRARY,
-  GM_SECONDARY_COLORS,
-  GM_SKIN_TONES,
+  GmPortraitEntry,
+  findGmEntryByPortraitOrRender,
+  resolveGmPortraitUrl,
+  resolveGmRenderUrl,
 } from '../data/gms';
 import { COUNTRIES } from '../data/brands';
 import {
+  GM_AMBITIONS,
+  GM_CAREER_BACKGROUNDS,
+  GM_LOCKER_ROOM_APPROACHES,
+  GM_MOTIVATIONS,
+  GM_NEGOTIATION_STYLES,
+  GM_PERSONALITIES,
+  GM_PROMOTER_SPECIALTIES,
   getGmAttributesRemainingPoints,
   getGmGameplayBonuses,
   sumGmAttributes,
 } from '../engine/gmSystem';
-import { CountryCode, GmAttributes, GmProfile, WrestlerAvatarSpec } from '../types/game';
-import { GmPortrait } from './GmPortrait';
+import { CountryCode, GmAttributes, GmProfile } from '../types/game';
+import { GmFullBodyRender, GmPortrait } from './GmPortrait';
 import { assetUrl } from '../utils/assets';
 
 export const GM_AGE_MIN = 22;
@@ -62,7 +70,17 @@ interface GmAvatarCreatorProps {
   onAgeValidityChange?: (valid: boolean) => void;
 }
 
-type CreatorTab = 'retrato' | 'identidad' | 'rostro' | 'rasgos' | 'vestuario';
+type CreatorTab = 'retratos' | 'renders' | 'identidad' | 'estilo';
+type PreviewMode = 'portrait' | 'render';
+type GalleryFilter = 'ALL' | 'M' | 'F' | 'MASKED' | 'REGION';
+type BackdropStyle = 'studio' | 'gold' | 'midnight' | 'crimson';
+
+const BACKDROP_OPTIONS: { id: BackdropStyle; label: string; swatch: string }[] = [
+  { id: 'studio', label: 'Estudio Acero', swatch: '#223047' },
+  { id: 'gold', label: 'Gala Dorada', swatch: '#6B5222' },
+  { id: 'midnight', label: 'Noche Azul', swatch: '#143054' },
+  { id: 'crimson', label: 'Arena Carmesí', swatch: '#5E1A22' },
+];
 
 export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
   value,
@@ -72,9 +90,11 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
   saveLabel = 'Guardar Cambios del GM',
   onAgeValidityChange,
 }) => {
-  const [tab, setTab] = useState<CreatorTab>('retrato');
-  const [portraitFilter, setPortraitFilter] = useState<'ALL' | 'M' | 'F' | 'REGION'>('ALL');
-  const [useCustomSvg, setUseCustomSvg] = useState<boolean>(!value.portraitUrl);
+  const [tab, setTab] = useState<CreatorTab>('retratos');
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('portrait');
+  const [galleryFilter, setGalleryFilter] = useState<GalleryFilter>('ALL');
+  const [syncPair, setSyncPair] = useState<boolean>(true);
+  const [backdrop, setBackdrop] = useState<BackdropStyle>('studio');
   const [ageDraft, setAgeDraft] = useState<string>(String(value.age ?? 35));
   const [ageTouched, setAgeTouched] = useState<boolean>(false);
 
@@ -88,11 +108,16 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
     onAgeValidityChange?.(ageCheck.valid);
   }, [ageCheck.valid, onAgeValidityChange]);
 
+  // Self-heal any legacy GM profile missing portraitUrl or renderUrl so a real asset is always shown
+  const effectivePortraitUrl = value.portraitUrl || resolveGmPortraitUrl(value);
+  const effectiveRenderUrl = value.renderUrl || resolveGmRenderUrl({ ...value, portraitUrl: effectivePortraitUrl }, 'full');
+  const activePortraitEntry = findGmEntryByPortraitOrRender(effectivePortraitUrl, null);
+  const activeRenderEntry = findGmEntryByPortraitOrRender(null, effectiveRenderUrl);
+
   const commitAgeDraft = (raw: string) => {
     setAgeTouched(true);
     const check = validateGmAgeDraft(raw);
     if (!check.valid || check.value === null) {
-      // Do NOT silently restore old value when empty or invalid
       return;
     }
     setAgeDraft(String(check.value));
@@ -107,27 +132,38 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
   const activeStyle =
     GM_MANAGEMENT_STYLES.find((s) => s.id === value.managementStyle) ?? GM_MANAGEMENT_STYLES[0];
 
-  const updateAvatar = (patch: Partial<WrestlerAvatarSpec>) => {
-    setUseCustomSvg(true);
+  const handleSelectPortrait = (entry: GmPortraitEntry) => {
+    setPreviewMode('portrait');
     onChange({
       ...value,
-      portraitUrl: undefined,
+      gender: entry.gender,
+      portraitUrl: entry.url,
+      ...(syncPair
+        ? {
+            renderUrl: entry.renderUrl,
+            renderThumbUrl: entry.renderThumbUrl,
+          }
+        : {}),
       avatar: {
         ...value.avatar,
-        ...patch,
+        facialHair: entry.gender === 'F' ? 'none' : value.avatar.facialHair,
+        maskType: entry.masked ? (value.avatar.maskType === 'none' ? 'azteca' : value.avatar.maskType) : 'none',
       },
     });
   };
 
-  const handleSelectPortrait = (url: string, gender: 'M' | 'F') => {
-    setUseCustomSvg(false);
+  const handleSelectRender = (entry: GmPortraitEntry) => {
+    setPreviewMode('render');
     onChange({
       ...value,
-      gender,
-      portraitUrl: url,
+      gender: entry.gender,
+      renderUrl: entry.renderUrl,
+      renderThumbUrl: entry.renderThumbUrl,
+      ...(syncPair ? { portraitUrl: entry.url } : {}),
       avatar: {
         ...value.avatar,
-        facialHair: gender === 'F' ? 'none' : value.avatar.facialHair,
+        facialHair: entry.gender === 'F' ? 'none' : value.avatar.facialHair,
+        maskType: entry.masked ? (value.avatar.maskType === 'none' ? 'azteca' : value.avatar.maskType) : 'none',
       },
     });
   };
@@ -149,64 +185,99 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
 
   const handleRandomizeLook = () => {
     const pick = <T,>(arr: readonly T[]) => arr[Math.floor(Math.random() * arr.length)];
+    const pool = GM_PORTRAIT_LIBRARY.filter((p) => p.url !== effectivePortraitUrl);
+    const chosen = pick(pool.length > 0 ? pool : GM_PORTRAIT_LIBRARY);
     const accent = pick(GM_ACCENT_COLORS);
-    const sec = pick(GM_SECONDARY_COLORS);
-    const matchingPortraits = GM_PORTRAIT_LIBRARY.filter((p) => p.gender === value.gender);
-    const chosenPortrait = pick(matchingPortraits.length > 0 ? matchingPortraits : GM_PORTRAIT_LIBRARY);
-    const useMask = Boolean(chosenPortrait.masked);
 
-    if (useCustomSvg) {
-      onChange({
-        ...value,
-        accentColor: accent,
-        portraitUrl: undefined,
-        avatar: {
-          ...value.avatar,
-          faceShape: pick(GM_AVATAR_OPTIONS.faceShapes).id,
-          skinTone: pick(GM_SKIN_TONES).hex,
-          hairStyle: pick(GM_AVATAR_OPTIONS.hairStyles).id,
-          hairColor: pick(GM_HAIR_COLORS).hex,
-          facialHair: value.gender === 'F' ? 'none' : pick(GM_AVATAR_OPTIONS.facialHairs).id,
-          eyewear: useMask ? 'none' : pick(GM_AVATAR_OPTIONS.eyewears).id,
-          maskType: useMask ? pick(GM_AVATAR_OPTIONS.maskTypes.slice(1)).id : 'none',
-          facePaint: 'none',
-          scar: Math.random() < 0.2 ? pick(GM_AVATAR_OPTIONS.scars.slice(1)).id : 'none',
-          gearStyle: pick(GM_AVATAR_OPTIONS.gearStyles).id,
-          secondaryColor: sec.hex,
-        },
-      });
-    } else {
-      onChange({
-        ...value,
-        accentColor: accent,
-        portraitUrl: chosenPortrait.url,
-      });
-    }
+    onChange({
+      ...value,
+      gender: chosen.gender,
+      accentColor: accent,
+      portraitUrl: chosen.url,
+      renderUrl: chosen.renderUrl,
+      renderThumbUrl: chosen.renderThumbUrl,
+      avatar: {
+        ...value.avatar,
+        facialHair: chosen.gender === 'F' ? 'none' : value.avatar.facialHair,
+        maskType: chosen.masked ? 'azteca' : 'none',
+      },
+    });
   };
 
-  const filteredPortraits = GM_PORTRAIT_LIBRARY.filter((entry) => {
-    if (portraitFilter === 'M') return entry.gender === 'M';
-    if (portraitFilter === 'F') return entry.gender === 'F';
-    if (portraitFilter === 'REGION') return entry.regions.includes(value.nationality);
+  const filterEntry = (entry: GmPortraitEntry) => {
+    if (galleryFilter === 'M') return entry.gender === 'M';
+    if (galleryFilter === 'F') return entry.gender === 'F';
+    if (galleryFilter === 'MASKED') return Boolean(entry.masked);
+    if (galleryFilter === 'REGION') return entry.regions.includes(value.nationality);
     return true;
-  });
+  };
+
+  const filteredEntries = GM_PORTRAIT_LIBRARY.filter(filterEntry);
+
+  const renderFilterBar = () => (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap gap-1.5">
+        {(
+          [
+            { id: 'ALL', label: `Todos (${GM_PORTRAIT_LIBRARY.length})` },
+            { id: 'M', label: 'Masculino' },
+            { id: 'F', label: 'Femenino' },
+            { id: 'MASKED', label: 'Enmascarado' },
+            { id: 'REGION', label: `Región (${COUNTRIES[value.nationality]?.flagLabel})` },
+          ] as const
+        ).map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            onClick={() => setGalleryFilter(f.id)}
+            className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              galleryFilter === f.id
+                ? 'bg-[#1B2230] border-[#E5A93C] text-[#E5A93C]'
+                : 'bg-[#0B0E14] border-white/10 text-slate-400 hover:text-white'
+            }`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setSyncPair((prev) => !prev)}
+        aria-pressed={syncPair}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+          syncPair
+            ? 'bg-[#38BDF8]/15 border-[#38BDF8]/60 text-[#38BDF8]'
+            : 'bg-[#0B0E14] border-white/10 text-slate-400 hover:text-white'
+        }`}
+        title="Cuando está activo, cambiar el retrato actualiza automáticamente el render a juego (y viceversa)."
+      >
+        {syncPair ? (
+          <Lock className="w-3.5 h-3.5 shrink-0" />
+        ) : (
+          <Unlock className="w-3.5 h-3.5 shrink-0" />
+        )}
+        <span>{syncPair ? 'Retrato y Render vinculados' : 'Selección independiente'}</span>
+      </button>
+    </div>
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       {/* Left Preview Studio Column */}
       <div className="lg:col-span-4 space-y-4">
         <div
-          className="rounded-xl bg-[#10151F] border p-4 space-y-3"
+          className="rounded-xl bg-[#10151F] border p-4 space-y-3.5 overflow-hidden"
           style={{ borderColor: `${value.accentColor}66` }}
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-              Retrato Ejecutivo
+              Vista Ejecutiva
             </span>
             <button
               type="button"
               onClick={handleRandomizeLook}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#E5A93C]" />
               Aleatorio
@@ -215,69 +286,75 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
 
           <div className="flex justify-center">
             <div
-              className="w-44 h-48 sm:w-48 sm:h-52 rounded-xl overflow-hidden border-2 bg-[#0B0E14] shadow-xl"
+              className={`rounded-xl overflow-hidden border-2 bg-[#0B0E14] shadow-xl transition-all duration-200 ${
+                previewMode === 'render'
+                  ? 'w-52 h-72 sm:w-56 sm:h-80'
+                  : 'w-48 h-52 sm:w-52 sm:h-56'
+              }`}
               style={{ borderColor: value.accentColor }}
+              data-testid="gm-creator-preview"
             >
-              <GmPortrait
-                portraitUrl={value.portraitUrl}
-                avatar={value.avatar}
-                accentColor={value.accentColor}
-                name={value.name || 'GM'}
-                age={value.age}
-                gender={value.gender}
-                forceSvg={useCustomSvg}
-                className="w-full h-full"
-              />
+              {previewMode === 'portrait' ? (
+                <GmPortrait
+                  portraitUrl={effectivePortraitUrl}
+                  avatar={value.avatar}
+                  accentColor={value.accentColor}
+                  name={value.name || 'GM'}
+                  age={value.age}
+                  gender={value.gender}
+                  nationality={value.nationality}
+                  className="w-full h-full"
+                />
+              ) : (
+                <GmFullBodyRender
+                  renderUrl={effectiveRenderUrl}
+                  portraitUrl={effectivePortraitUrl}
+                  avatar={value.avatar}
+                  accentColor={value.accentColor}
+                  name={value.name || 'GM'}
+                  gender={value.gender}
+                  nationality={value.nationality}
+                  backdrop={backdrop}
+                  size="full"
+                  className="w-full h-full"
+                />
+              )}
             </div>
           </div>
 
+          {/* Non-overflowing clean preview switcher */}
           <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#0B0E14] border border-white/10">
             <button
               type="button"
-              onClick={() => {
-                setUseCustomSvg(false);
-                if (!value.portraitUrl) {
-                  const fallback =
-                    GM_PORTRAIT_LIBRARY.find(
-                      (p) => p.gender === value.gender && p.regions.includes(value.nationality)
-                    ) ??
-                    GM_PORTRAIT_LIBRARY.find((p) => p.gender === value.gender) ??
-                    GM_PORTRAIT_LIBRARY[0];
-                  onChange({ ...value, portraitUrl: fallback.url });
-                }
-                setTab('retrato');
-              }}
-              className={`py-1.5 px-2 rounded text-xs font-semibold transition-colors cursor-pointer ${
-                !useCustomSvg
+              onClick={() => setPreviewMode('portrait')}
+              className={`min-h-[38px] px-2 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap overflow-hidden ${
+                previewMode === 'portrait'
                   ? 'bg-[#E5A93C] text-[#0B0E14]'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Retrato Estudio
+              Retrato
             </button>
             <button
               type="button"
-              onClick={() => {
-                setUseCustomSvg(true);
-                onChange({ ...value, portraitUrl: undefined });
-                if (tab === 'retrato') setTab('rostro');
-              }}
-              className={`py-1.5 px-2 rounded text-xs font-semibold transition-colors cursor-pointer ${
-                useCustomSvg
+              onClick={() => setPreviewMode('render')}
+              className={`min-h-[38px] px-2 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap overflow-hidden ${
+                previewMode === 'render'
                   ? 'bg-[#38BDF8] text-[#0B0E14]'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Avatar SVG
+              Render Completo
             </button>
           </div>
 
-          <div className="text-center space-y-1">
-            <div className="font-display text-xl font-bold text-white tracking-wide leading-tight">
+          {/* Active visual pair labels */}
+          <div className="text-center space-y-1 min-w-0">
+            <div className="font-display text-xl font-bold text-white tracking-wide leading-tight break-words">
               {value.name || 'Nuevo General Manager'}
             </div>
-            <div className="text-xs font-semibold text-[#E5A93C]">
-              "{value.alias || 'Sin Alias'}"
+            <div className="text-xs font-semibold text-[#E5A93C] break-words">
+              &ldquo;{value.alias || 'Sin Alias'}&rdquo;
             </div>
             <div className="text-xs text-slate-400">
               {COUNTRIES[value.nationality]?.name} · {value.age} años ·{' '}
@@ -285,25 +362,44 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
             </div>
           </div>
 
-          <div className="pt-2 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">
-            <div className="p-2 rounded-lg bg-white/[0.03] border border-white/5">
-              <div className="text-xs uppercase tracking-wider text-slate-400">Origen</div>
-              <div className="font-bold text-slate-100 truncate">{activeOrigin.label}</div>
+          {/* Stacked metadata boxes so full labels never truncate */}
+          <div className="pt-2.5 border-t border-white/10 space-y-2 text-xs">
+            <div className="px-3 py-2 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-between gap-2">
+              <span className="text-slate-400 uppercase tracking-wider shrink-0">Origen</span>
+              <span className="font-bold text-slate-100 text-right leading-snug">
+                {activeOrigin.label}
+              </span>
             </div>
-            <div className="p-2 rounded-lg bg-white/[0.03] border border-white/5">
-              <div className="text-xs uppercase tracking-wider text-slate-400">Estilo</div>
-              <div className="font-bold text-slate-100 truncate">{activeStyle.label}</div>
+            <div className="px-3 py-2 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-between gap-2">
+              <span className="text-slate-400 uppercase tracking-wider shrink-0">Estilo</span>
+              <span className="font-bold text-slate-100 text-right leading-snug">
+                {activeStyle.label}
+              </span>
+            </div>
+            <div className="px-3 py-2 rounded-lg bg-white/[0.03] border border-white/5 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-slate-400 uppercase tracking-wider shrink-0">Retrato</span>
+                <span className="font-semibold text-amber-300 text-right leading-snug">
+                  {activePortraitEntry?.label ?? 'Oficial GM'}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-slate-400 uppercase tracking-wider shrink-0">Render</span>
+                <span className="font-semibold text-sky-300 text-right leading-snug">
+                  {activeRenderEntry?.label ?? 'Oficial GM'}
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Live Gameplay Perks Summary */}
         <div className="rounded-xl bg-[#10151F] border border-white/10 p-4 space-y-2.5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
               Impacto Real en Partida
             </span>
-            <span className="text-xs font-mono-tabular font-bold text-[#E5A93C]">
+            <span className="text-xs font-mono-tabular font-bold text-[#E5A93C] shrink-0">
               Rep. {value.reputation}/100
             </span>
           </div>
@@ -348,15 +444,19 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
       </div>
 
       {/* Right Editor Controls Column */}
-      <div className="lg:col-span-8 space-y-4">
-        <div className="flex overflow-x-auto gap-1.5 bg-[#0E131D] p-1.5 rounded-xl border border-white/10 no-scrollbar sm:flex-wrap sm:overflow-visible">
+      <div className="lg:col-span-8 space-y-4 min-w-0">
+        {/* Clean single-row 4-tab bar */}
+        <div
+          role="tablist"
+          aria-label="Opciones del creador de GM"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[#0E131D] p-1.5 rounded-xl border border-white/10"
+        >
           {(
             [
-              { id: 'retrato', label: 'Retrato', icon: ImageIcon },
+              { id: 'retratos', label: 'Retratos', icon: ImageIcon },
+              { id: 'renders', label: 'Renders', icon: Sparkles },
               { id: 'identidad', label: 'Identidad', icon: User },
-              { id: 'rostro', label: 'Rostro SVG', icon: Sparkles },
-              { id: 'rasgos', label: 'Accesorios', icon: Shield },
-              { id: 'vestuario', label: 'Vestuario', icon: Palette },
+              { id: 'estilo', label: 'Estilo', icon: Palette },
             ] as const
           ).map((item) => {
             const Icon = item.icon;
@@ -364,9 +464,15 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
             return (
               <button
                 key={item.id}
+                role="tab"
                 type="button"
-                onClick={() => setTab(item.id)}
-                className={`shrink-0 sm:flex-1 sm:min-w-[108px] min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                aria-selected={active}
+                onClick={() => {
+                  setTab(item.id);
+                  if (item.id === 'retratos') setPreviewMode('portrait');
+                  if (item.id === 'renders') setPreviewMode('render');
+                }}
+                className={`min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-[#E5A93C] text-[#0B0E14]'
                     : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -379,82 +485,145 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
           })}
         </div>
 
-        {tab === 'retrato' && (
+        {/* Tab 1: Exclusive GM Studio Portraits */}
+        {tab === 'retratos' && (
           <div className="space-y-4 rounded-xl bg-[#10151F] border border-white/10 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+            <div className="space-y-3 pb-3 border-b border-white/10">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-                  Galería de Retratos Ejecutivos (Estilo Luchadores)
+                  Galería de Retratos Ejecutivos ({GM_PORTRAIT_LIBRARY.length} exclusivos)
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Elige una ilustración oficial de estudio para tu GM o cambia a Avatar SVG si prefieres diseñarlo por capas.
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Biblioteca exclusiva para General Managers. Ningún luchador ni leyenda comparte estas ilustraciones.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1">
-                {(
-                  [
-                    { id: 'ALL', label: 'Todos' },
-                    { id: 'M', label: 'Masculino' },
-                    { id: 'F', label: 'Femenino' },
-                    { id: 'REGION', label: `Región (${COUNTRIES[value.nationality]?.flagLabel})` },
-                  ] as const
-                ).map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setPortraitFilter(f.id)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                      portraitFilter === f.id
-                        ? 'bg-[#1B2230] border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
+              {renderFilterBar()}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {filteredPortraits.map((entry) => {
-                const selected = !useCustomSvg && value.portraitUrl === entry.url;
-                return (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    onClick={() => handleSelectPortrait(entry.url, entry.gender)}
-                    className={`group text-left rounded-xl border overflow-hidden transition-all cursor-pointer ${
-                      selected
-                        ? 'bg-[#1B2230] border-[#E5A93C] ring-1 ring-[#E5A93C]/50'
-                        : 'bg-[#0B0E14] border-white/10 hover:border-white/30'
-                    }`}
-                  >
-                    <div className="relative aspect-square w-full overflow-hidden bg-[#0B0E14]">
-                      <img
-                        src={assetUrl(entry.url)}
-                        alt={entry.label}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
-                      />
-                      {selected && (
-                        <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#E5A93C] text-[#0B0E14] flex items-center justify-center shadow">
-                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+            {filteredEntries.length === 0 ? (
+              <div className="py-10 text-center text-xs text-slate-400">
+                No hay retratos para este filtro. Selecciona &ldquo;Todos&rdquo; para ver los {GM_PORTRAIT_LIBRARY.length} disponibles.
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {filteredEntries.map((entry) => {
+                  const selected = effectivePortraitUrl === entry.url;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      onClick={() => handleSelectPortrait(entry)}
+                      className={`group text-left rounded-xl border overflow-hidden transition-all cursor-pointer ${
+                        selected
+                          ? 'bg-[#1B2230] border-[#E5A93C] ring-1 ring-[#E5A93C]/50'
+                          : 'bg-[#0B0E14] border-white/10 hover:border-white/30'
+                      }`}
+                    >
+                      <div className="relative aspect-square w-full overflow-hidden bg-[#0B0E14]">
+                        <img
+                          src={assetUrl(entry.url)}
+                          alt={entry.label}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                        />
+                        {selected && (
+                          <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#E5A93C] text-[#0B0E14] flex items-center justify-center shadow">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-2 space-y-0.5">
+                        <div className="text-xs font-bold text-white leading-tight">
+                          {entry.label}
                         </div>
-                      )}
-                    </div>
-                    <div className="p-2 space-y-0.5">
-                      <div className="text-xs font-bold text-white truncate">{entry.label}</div>
-                      <div className="text-xs text-slate-400 truncate">{entry.archetype}</div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                        <div className="text-xs text-slate-400 line-clamp-2 leading-snug">
+                          {entry.archetype}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
+        {/* Tab 2: Full-Body Transparent GM Renders */}
+        {tab === 'renders' && (
+          <div className="space-y-4 rounded-xl bg-[#10151F] border border-white/10 p-4">
+            <div className="space-y-3 pb-3 border-b border-white/10">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                  Renders de Cuerpo Completo ({GM_PORTRAIT_LIBRARY.length} exclusivos)
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Renders recortados de cuerpo completo sobre fondo transparente. Puedes vincularlos a su retrato o combinarlos libremente.
+                </p>
+              </div>
+              {renderFilterBar()}
+            </div>
+
+            {filteredEntries.length === 0 ? (
+              <div className="py-10 text-center text-xs text-slate-400">
+                No hay renders para este filtro. Selecciona &ldquo;Todos&rdquo; para ver los {GM_PORTRAIT_LIBRARY.length} disponibles.
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                {filteredEntries.map((entry) => {
+                  const selected = effectiveRenderUrl === entry.renderUrl;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      onClick={() => handleSelectRender(entry)}
+                      className={`group text-left rounded-xl border overflow-hidden transition-all cursor-pointer ${
+                        selected
+                          ? 'bg-[#1B2230] border-[#38BDF8] ring-1 ring-[#38BDF8]/50'
+                          : 'bg-[#0B0E14] border-white/10 hover:border-white/30'
+                      }`}
+                    >
+                      <div
+                        className="relative aspect-[2/3] w-full overflow-hidden flex items-end justify-center"
+                        style={{
+                          background: selected
+                            ? `radial-gradient(circle at 50% 24%, ${value.accentColor}30 0%, #151C28 58%, #090C12 100%)`
+                            : 'radial-gradient(circle at 50% 24%, rgba(56,189,248,0.12) 0%, #121824 58%, #090C12 100%)',
+                        }}
+                      >
+                        <img
+                          src={assetUrl(entry.renderThumbUrl)}
+                          alt={`Render de ${entry.label}`}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="h-[94%] w-auto object-contain object-bottom transition-transform duration-200 group-hover:scale-105 select-none pointer-events-none"
+                        />
+                        {selected && (
+                          <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#38BDF8] text-[#0B0E14] flex items-center justify-center shadow">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-2 space-y-0.5">
+                        <div className="text-xs font-bold text-white leading-tight">
+                          {entry.label}
+                        </div>
+                        <div className="text-xs text-slate-400">
+                          {entry.gender === 'F' ? 'Femenino' : 'Masculino'}
+                          {entry.masked ? ' · Enmascarado' : ''}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Tab 3: Identity, Traits & Attributes */}
         {tab === 'identidad' && (
           <div className="space-y-4 rounded-xl bg-[#10151F] border border-white/10 p-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -543,7 +712,7 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
                           },
                         })
                       }
-                      className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                      className={`min-h-[44px] py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                         value.gender === g
                           ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
                           : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
@@ -563,7 +732,7 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
                   onChange={(e) =>
                     onChange({ ...value, nationality: e.target.value as CountryCode })
                   }
-                  className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  className="w-full min-h-[44px] px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
                 >
                   {(Object.keys(COUNTRIES) as CountryCode[]).map((code) => (
                     <option key={code} value={code}>
@@ -617,7 +786,7 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold text-white">{orig.label}</span>
-                        {selected && <Check className="w-3.5 h-3.5 text-[#E5A93C]" />}
+                        {selected && <Check className="w-3.5 h-3.5 text-[#E5A93C] shrink-0" />}
                       </div>
                       <p className="text-xs text-slate-400 mt-0.5 leading-snug">
                         {orig.tagline}
@@ -660,9 +829,145 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
               </div>
             </div>
 
+            {/* Expanded Executive Identity & Traits */}
+            <div className="pt-2 border-t border-white/10 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
+                Perfil Directivo Avanzado (Impacto en Negociación, Rating y Vestidor)
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Trayectoria Previa
+                  </label>
+                  <select
+                    value={value.careerBackground ?? GM_CAREER_BACKGROUNDS[0].id}
+                    onChange={(e) => onChange({ ...value, careerBackground: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_CAREER_BACKGROUNDS.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Personalidad
+                  </label>
+                  <select
+                    value={value.personality ?? GM_PERSONALITIES[0].id}
+                    onChange={(e) => onChange({ ...value, personality: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_PERSONALITIES.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Especialidad como Promotor
+                  </label>
+                  <select
+                    value={value.promoterSpecialty ?? GM_PROMOTER_SPECIALTIES[0].id}
+                    onChange={(e) => onChange({ ...value, promoterSpecialty: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_PROMOTER_SPECIALTIES.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label} ({item.summary})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Estilo de Negociación
+                  </label>
+                  <select
+                    value={value.negotiationStyle ?? GM_NEGOTIATION_STYLES[0].id}
+                    onChange={(e) => onChange({ ...value, negotiationStyle: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_NEGOTIATION_STYLES.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label} ({item.summary})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Manejo del Vestidor
+                  </label>
+                  <select
+                    value={value.lockerRoomApproach ?? GM_LOCKER_ROOM_APPROACHES[0].id}
+                    onChange={(e) => onChange({ ...value, lockerRoomApproach: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_LOCKER_ROOM_APPROACHES.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label} ({item.summary})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Capacidad de Gestión ({value.managementCapacity ?? 6}/10)
+                  </label>
+                  <input
+                    type="range"
+                    min={3}
+                    max={9}
+                    value={value.managementCapacity ?? 6}
+                    onChange={(e) =>
+                      onChange({ ...value, managementCapacity: Number(e.target.value) })
+                    }
+                    className="w-full accent-[#E5A93C] mt-1.5 cursor-pointer"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Motivación Principal
+                  </label>
+                  <select
+                    value={value.motivation ?? GM_MOTIVATIONS[0]}
+                    onChange={(e) => onChange({ ...value, motivation: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_MOTIVATIONS.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    Ambición a Largo Plazo
+                  </label>
+                  <select
+                    value={value.ambition ?? GM_AMBITIONS[0]}
+                    onChange={(e) => onChange({ ...value, ambition: e.target.value })}
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#0B0E14] border border-white/15 text-xs font-semibold text-white focus:border-[#E5A93C] focus:outline-none"
+                  >
+                    {GM_AMBITIONS.map((amb) => (
+                      <option key={amb} value={amb}>
+                        {amb}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
             {/* GM Attribute Distribution */}
             <div className="pt-2 border-t border-white/10 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-[#E5A93C]" />
@@ -713,6 +1018,7 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
                         <button
                           type="button"
                           disabled={val <= GM_ATTRIBUTE_MIN}
+                          aria-label={`Reducir ${meta.label}`}
                           onClick={() => handleAdjustAttribute(meta.key, -1)}
                           className="w-7 h-7 rounded-md bg-white/5 hover:bg-white/15 disabled:opacity-35 text-sm font-bold text-white border border-white/10 cursor-pointer disabled:cursor-not-allowed"
                         >
@@ -721,6 +1027,7 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
                         <button
                           type="button"
                           disabled={val >= GM_ATTRIBUTE_MAX || remainingPoints <= 0}
+                          aria-label={`Aumentar ${meta.label}`}
                           onClick={() => handleAdjustAttribute(meta.key, 1)}
                           className="w-7 h-7 rounded-md bg-white/5 hover:bg-white/15 disabled:opacity-35 text-sm font-bold text-white border border-white/10 cursor-pointer disabled:cursor-not-allowed"
                         >
@@ -735,258 +1042,17 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
           </div>
         )}
 
-        {tab === 'rostro' && (
-          <div className="space-y-4 rounded-xl bg-[#10151F] border border-white/10 p-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Forma del Rostro
+        {/* Tab 4: Live Executive Style (Accent color, backdrop glow, pair sync) */}
+        {tab === 'estilo' && (
+          <div className="space-y-5 rounded-xl bg-[#10151F] border border-white/10 p-4">
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-white">
+                Color Principal (Marco y Luz de Estudio)
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {GM_AVATAR_OPTIONS.faceShapes.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ faceShape: opt.id })}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.faceShape === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Tono de Piel
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                {GM_SKIN_TONES.map((tone) => {
-                  const active = value.avatar.skinTone === tone.hex;
-                  return (
-                    <button
-                      key={tone.hex}
-                      type="button"
-                      aria-label={tone.label}
-                      title={tone.label}
-                      onClick={() => updateAvatar({ skinTone: tone.hex })}
-                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
-                        active
-                          ? 'border-[#E5A93C] bg-[#E5A93C]/15 text-white font-bold'
-                          : 'border-white/10 bg-[#0B0E14] text-slate-300 hover:border-white/25'
-                      }`}
-                    >
-                      <span
-                        className="w-4 h-4 rounded-full border border-white/20"
-                        style={{ backgroundColor: tone.hex }}
-                      />
-                      {tone.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Estilo de Cabello
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {GM_AVATAR_OPTIONS.hairStyles.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ hairStyle: opt.id })}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.hairStyle === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Color de Cabello y Barba
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {GM_HAIR_COLORS.map((c) => {
-                  const active = value.avatar.hairColor === c.hex;
-                  return (
-                    <button
-                      key={c.hex}
-                      type="button"
-                      title={c.label}
-                      onClick={() => updateAvatar({ hairColor: c.hex })}
-                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
-                        active
-                          ? 'border-[#E5A93C] bg-[#E5A93C]/15 text-white font-bold'
-                          : 'border-white/10 bg-[#0B0E14] text-slate-300 hover:border-white/25'
-                      }`}
-                    >
-                      <span
-                        className="w-4 h-4 rounded-full border border-white/25"
-                        style={{ backgroundColor: c.hex }}
-                      />
-                      {c.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Vello Facial
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                {GM_AVATAR_OPTIONS.facialHairs.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ facialHair: opt.id })}
-                    className={`px-2.5 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.facialHair === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {tab === 'rasgos' && (
-          <div className="space-y-4 rounded-xl bg-[#10151F] border border-white/10 p-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Lentes y Visores
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {GM_AVATAR_OPTIONS.eyewears.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ eyewear: opt.id })}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.eyewear === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Máscara Luchística (Avatar SVG)
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {GM_AVATAR_OPTIONS.maskTypes.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ maskType: opt.id })}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.maskType === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Pintura Facial
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {GM_AVATAR_OPTIONS.facePaints.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ facePaint: opt.id })}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.facePaint === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Marcas de Batalla / Cicatrices
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {GM_AVATAR_OPTIONS.scars.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ scar: opt.id })}
-                    className={`px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.scar === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {tab === 'vestuario' && (
-          <div className="space-y-4 rounded-xl bg-[#10151F] border border-white/10 p-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Atuendo de General Manager (Avatar SVG)
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {GM_AVATAR_OPTIONS.gearStyles.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => updateAvatar({ gearStyle: opt.id })}
-                    className={`px-3 py-2.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                      value.avatar.gearStyle === opt.id
-                        ? 'bg-[#E5A93C]/20 border-[#E5A93C] text-[#E5A93C]'
-                        : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:bg-white/5'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Color Principal (Marco / Solapa)
-              </div>
-              <div className="flex flex-wrap gap-2.5">
+              <p className="text-xs text-slate-400">
+                Se aplica al borde de tu retrato, al resplandor de tu render completo y a tu tarjeta de oficina.
+              </p>
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 {GM_ACCENT_COLORS.map((hex) => {
                   const active = value.accentColor === hex;
                   return (
@@ -995,7 +1061,7 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
                       type="button"
                       aria-label={`Color principal ${hex}`}
                       onClick={() => onChange({ ...value, accentColor: hex })}
-                      className={`w-9 h-9 rounded-lg border-2 transition-transform cursor-pointer ${
+                      className={`w-10 h-10 rounded-lg border-2 transition-transform cursor-pointer ${
                         active ? 'border-white scale-110 shadow-lg' : 'border-white/20 hover:scale-105'
                       }`}
                       style={{ backgroundColor: hex }}
@@ -1005,32 +1071,110 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
               </div>
             </div>
 
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Color Secundario (Corbata / Detalles SVG)
+            <div className="space-y-2 pt-3 border-t border-white/10">
+              <div className="text-xs font-bold uppercase tracking-wider text-white">
+                Iluminación de Escenario (Vista Render Completo)
               </div>
-              <div className="flex flex-wrap gap-2">
-                {GM_SECONDARY_COLORS.map((c) => {
-                  const active = value.avatar.secondaryColor === c.hex;
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                {BACKDROP_OPTIONS.map((opt) => {
+                  const active = backdrop === opt.id;
                   return (
                     <button
-                      key={c.hex}
+                      key={opt.id}
                       type="button"
-                      onClick={() => updateAvatar({ secondaryColor: c.hex })}
-                      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
+                      onClick={() => {
+                        setBackdrop(opt.id);
+                        setPreviewMode('render');
+                      }}
+                      className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer space-y-2 ${
                         active
-                          ? 'border-[#E5A93C] bg-[#E5A93C]/15 text-white font-bold'
-                          : 'border-white/10 bg-[#0B0E14] text-slate-300 hover:border-white/25'
+                          ? 'bg-[#1B2230] border-[#E5A93C] text-white'
+                          : 'bg-[#0B0E14] border-white/10 text-slate-300 hover:border-white/30'
                       }`}
                     >
-                      <span
-                        className="w-4 h-4 rounded-full border border-white/25"
-                        style={{ backgroundColor: c.hex }}
+                      <div
+                        className="h-8 w-full rounded-md border border-white/15"
+                        style={{
+                          background: `radial-gradient(circle at 50% 35%, ${opt.swatch} 0%, #090C12 100%)`,
+                        }}
                       />
-                      {c.label}
+                      <div className="text-xs font-bold leading-tight">{opt.label}</div>
                     </button>
                   );
                 })}
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-3 border-t border-white/10">
+              <div className="text-xs font-bold uppercase tracking-wider text-white">
+                Combinación Actual
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#0B0E14] border border-white/10">
+                  <div
+                    className="w-14 h-14 rounded-lg overflow-hidden border shrink-0"
+                    style={{ borderColor: value.accentColor }}
+                  >
+                    <GmPortrait
+                      portraitUrl={effectivePortraitUrl}
+                      avatar={value.avatar}
+                      accentColor={value.accentColor}
+                      name={value.name || 'GM'}
+                      gender={value.gender}
+                      nationality={value.nationality}
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs text-slate-400 uppercase tracking-wider">Retrato</div>
+                    <div className="text-xs font-bold text-white truncate">
+                      {activePortraitEntry?.label ?? 'Oficial GM'}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTab('retratos');
+                        setPreviewMode('portrait');
+                      }}
+                      className="text-xs font-semibold text-[#E5A93C] hover:underline mt-0.5 cursor-pointer"
+                    >
+                      Cambiar retrato
+                    </button>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#0B0E14] border border-white/10">
+                  <div
+                    className="w-12 h-16 rounded-lg overflow-hidden border shrink-0"
+                    style={{ borderColor: value.accentColor }}
+                  >
+                    <GmFullBodyRender
+                      renderUrl={effectiveRenderUrl}
+                      portraitUrl={effectivePortraitUrl}
+                      avatar={value.avatar}
+                      accentColor={value.accentColor}
+                      name={value.name || 'GM'}
+                      gender={value.gender}
+                      nationality={value.nationality}
+                      size="thumb"
+                      backdrop={backdrop}
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs text-slate-400 uppercase tracking-wider">Render</div>
+                    <div className="text-xs font-bold text-white truncate">
+                      {activeRenderEntry?.label ?? 'Oficial GM'}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTab('renders');
+                        setPreviewMode('render');
+                      }}
+                      className="text-xs font-semibold text-[#38BDF8] hover:underline mt-0.5 cursor-pointer"
+                    >
+                      Cambiar render
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1038,8 +1182,9 @@ export const GmAvatarCreator: React.FC<GmAvatarCreatorProps> = ({
               <div className="pt-2 border-t border-white/10 flex justify-end">
                 <button
                   type="button"
+                  disabled={!ageCheck.valid}
                   onClick={onSave}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#E5A93C] hover:bg-[#eab654] text-[#0B0E14] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#E5A93C] hover:bg-[#eab654] disabled:opacity-45 disabled:cursor-not-allowed text-[#0B0E14] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   {saveLabel}

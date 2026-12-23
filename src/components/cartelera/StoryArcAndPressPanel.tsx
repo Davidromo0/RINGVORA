@@ -17,6 +17,8 @@ import {
   STORY_ARC_PAYOFF_CAP,
   STORY_ARC_TEMPLATES,
 } from '../../engine/storyArcs';
+import { ensurePpvPrepActivities } from '../../engine/ppvPrep';
+import { getActiveShowEventContext } from '../../engine/specialEvents';
 import { CareerState, StoryArcTemplateId } from '../../types/game';
 import { soundEngine } from '../../utils/audio';
 import { Badge } from '../ui';
@@ -32,6 +34,7 @@ interface StoryArcAndPressPanelProps {
   onCancelStoryArc: (arcId: string) => void;
   onResolveStoryArcDecision: (arcId: string, optionId: string) => void;
   onResolvePpvPressConference: (optionId: string) => void;
+  onResolvePpvPrepActivity?: (activityId: string, optionId: string) => void;
 }
 
 export const StoryArcAndPressPanel: React.FC<StoryArcAndPressPanelProps> = ({
@@ -40,15 +43,21 @@ export const StoryArcAndPressPanel: React.FC<StoryArcAndPressPanelProps> = ({
   onCancelStoryArc,
   onResolveStoryArcDecision,
   onResolvePpvPressConference,
+  onResolvePpvPrepActivity,
 }) => {
   const activeArcs = (state.storyArcs ?? []).filter((a) => a.status === 'activa');
   const completedArcs = (state.storyArcs ?? []).filter((a) => a.status === 'completada');
-  const isPPV = state.week % 4 === 0;
+  const eventCtx = getActiveShowEventContext(state);
+  const isPPV = Boolean(state.week % 4 === 0 || eventCtx.isPPV || eventCtx.showType !== 'semanal');
   const pressConf = isPPV ? state.activePressConference ?? null : null;
+  const ppvPrepActivities = isPPV ? ensurePpvPrepActivities(state) : [];
+  const pendingPrepCount = ppvPrepActivities.filter((a) => !a.completed).length;
   const hasPendingAction =
-    activeArcs.some((a) => a.awaitingDecision) || Boolean(pressConf && !pressConf.chosenOptionId);
+    activeArcs.some((a) => a.awaitingDecision) ||
+    Boolean(pressConf && !pressConf.chosenOptionId) ||
+    pendingPrepCount > 0;
 
-  const [expanded, setExpanded] = useState(hasPendingAction || activeArcs.length > 0);
+  const [expanded, setExpanded] = useState(hasPendingAction || activeArcs.length > 0 || isPPV);
   const [creating, setCreating] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<StoryArcTemplateId>('traicion');
   const [wrestlerAId, setWrestlerAId] = useState<string>(state.roster[0]?.id ?? '');
@@ -89,11 +98,14 @@ export const StoryArcAndPressPanel: React.FC<StoryArcAndPressPanelProps> = ({
         >
           <BookOpen className="w-4 h-4 text-[#E5A93C] shrink-0" />
           <span className="font-display text-lg font-bold text-white">
-            Historias con Arco y Prensa
+            {isPPV ? 'Preparación del PPV, Historias y Prensa' : 'Historias con Arco y Prensa'}
           </span>
           <Badge tone={activeArcs.length > 0 ? 'gold' : 'neutral'}>
             {activeArcs.length}/2 activas
           </Badge>
+          {pendingPrepCount > 0 && (
+            <Badge tone="amber">{pendingPrepCount} actividad(es) PPV</Badge>
+          )}
           {pressConf && !pressConf.chosenOptionId && (
             <Badge tone="amber">Conferencia PPV pendiente</Badge>
           )}
@@ -198,6 +210,77 @@ export const StoryArcAndPressPanel: React.FC<StoryArcAndPressPanelProps> = ({
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {isPPV && ppvPrepActivities.length > 0 && onResolvePpvPrepActivity && (
+            <div data-testid="ppv-prep-activities" className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#E5A93C] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Actividades Especiales de {eventCtx.eventTitle}
+                </div>
+                <span className="text-xs text-slate-400">
+                  {ppvPrepActivities.filter((a) => a.completed).length}/{ppvPrepActivities.length} completadas
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                {ppvPrepActivities.map((act) => (
+                  <div
+                    key={act.id}
+                    data-testid={`ppv-prep-card-${act.kind}`}
+                    className={`rounded-xl border p-3.5 space-y-2.5 ${
+                      act.completed
+                        ? 'bg-[#0B0E14]/65 border-emerald-500/30'
+                        : 'bg-[#0B0E14]/95 border-[#E5A93C]/35'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-white">{act.title}</div>
+                        <p className="text-xs text-slate-400 mt-0.5">{act.subtitle}</p>
+                      </div>
+                      {act.completed && (
+                        <Badge tone="emerald" icon={<CheckCircle2 className="w-3 h-3" />}>
+                          Hecha
+                        </Badge>
+                      )}
+                    </div>
+                    {act.completed ? (
+                      <div className="text-xs text-emerald-200 bg-emerald-500/10 border border-emerald-500/25 rounded-lg p-2.5">
+                        {act.summaryText}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        {act.options.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              soundEngine.playClick();
+                              onResolvePpvPrepActivity(act.id, opt.id);
+                            }}
+                            className="p-2.5 rounded-lg bg-[#141923] hover:bg-[#1B2230] border border-white/10 hover:border-[#E5A93C]/55 text-left space-y-1 transition-colors cursor-pointer"
+                          >
+                            <div className="text-xs font-bold text-white">{opt.label}</div>
+                            <div className="text-xs text-slate-400 italic line-clamp-2">{opt.quote}</div>
+                            <div className="text-xs font-mono-tabular text-emerald-300 flex flex-wrap gap-x-2">
+                              {opt.fansDelta !== 0 && <span>+{opt.fansDelta.toLocaleString('es-ES')} fans</span>}
+                              {opt.cashDelta !== 0 && (
+                                <span className={opt.cashDelta > 0 ? 'text-[#E5A93C]' : 'text-amber-300'}>
+                                  {opt.cashDelta > 0 ? `+$${(opt.cashDelta / 1000).toFixed(1)}k` : `-$${(Math.abs(opt.cashDelta) / 1000).toFixed(1)}k`}
+                                </span>
+                              )}
+                              {opt.rivalryHeatDelta > 0 && <span className="text-red-300">+{opt.rivalryHeatDelta}% calor</span>}
+                              {opt.ratingModDelta > 0 && <span className="text-sky-300">+{opt.ratingModDelta.toFixed(2)}★</span>}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

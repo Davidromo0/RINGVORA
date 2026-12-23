@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { CANONICAL_CHARACTERS } from '../data/characterCatalog';
 import { createVisualRng, hashVisualSeed } from './rng';
 import {
   clearVisualEventListeners,
@@ -145,6 +146,16 @@ test('ASSET_MANIFEST entries all exist on disk and cover 11 official logos', () 
       `Icon PNG missing: ${name}.png`
     );
   }
+  const gmRenderEntries = Object.entries(ASSET_MANIFEST.gmFullBodyRenders);
+  assert.equal(gmRenderEntries.length, 12, 'Expected 12 exclusive GM full-body renders');
+  for (const [id, paths] of gmRenderEntries) {
+    const fullAbs = path.join(root, paths.full.replace(/^\//, ''));
+    const thumbAbs = path.join(root, paths.thumb.replace(/^\//, ''));
+    assert.ok(fs.existsSync(fullAbs), `Missing GM full render for ${id}`);
+    assert.ok(fs.existsSync(thumbAbs), `Missing GM thumb render for ${id}`);
+    assert.ok(fs.statSync(fullAbs).size <= 450 * 1024, `GM full render too large for ${id}`);
+    assert.ok(fs.statSync(thumbAbs).size <= 90 * 1024, `GM thumb render too large for ${id}`);
+  }
 });
 
 test('normalizeAudioBusVolumes clamps out-of-range values and uses master fallback', () => {
@@ -186,14 +197,16 @@ test('all active full-body renders exist on disk, are approved, and stay under 4
   assert.ok(rejectedFiles.length >= 13, 'Archived rejected v1.1 mismatch renders should remain preserved in _rejected/full/');
 });
 
-test('render-factory queue.json is generated from real ecosystem and matches identity audit', () => {
+test('render-factory queue.json is generated from closed 206-character catalog at 100% coverage', () => {
   const queuePath = path.join(process.cwd(), 'docs', 'render-factory', 'queue.json');
   assert.ok(fs.existsSync(queuePath));
   const queue = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
-  assert.ok(queue.stats.totalUniqueWrestlers >= 200);
-  assert.ok(queue.items.length === queue.stats.totalUniqueWrestlers);
+  assert.equal(queue.stats.totalUniqueWrestlers, 206);
+  assert.equal(queue.stats.doneFullBody, 206);
+  assert.equal(queue.stats.coveragePercent, 100);
+  assert.equal(queue.items.length, 206);
   const cal1 = queue.items.find((x: { id: string }) => x.id === 'cal_1');
-  assert.ok(cal1 && (cal1.status === 'queued' || cal1.status === 'done'));
+  assert.ok(cal1 && cal1.status === 'done');
 });
 
 const SAMPLE_MATCH_SEG: SegmentOutcome = {
@@ -254,31 +267,13 @@ test('buildMatchChoreography handles promo segments with concise two-beat flow',
   assert.equal(c.beats.length, 2);
 });
 
-test('extractPlayerCompanyAndRivals keeps ALL approved renders (including legends and custom starters) aligned with zero duplicates', () => {
-  const root = process.cwd();
-  const decisionsPath = path.join(root, 'docs/render-factory/identity-decisions.json');
-  const raw = JSON.parse(fs.readFileSync(decisionsPath, 'utf8'));
-  const entries = Object.entries(raw.decisions ?? raw) as [string, { status?: string } | string][];
-  const approvedIds = entries
-    .filter(([, v]) => (typeof v === 'string' ? v : v?.status) === 'approved')
-    .map(([k]) => k);
-
-  const idDocs = new Map(
-    approvedIds.map((id) => {
-      const doc = JSON.parse(
-        fs.readFileSync(path.join(root, `docs/render-factory/identity/${id}.json`), 'utf8')
-      );
-      return [id, doc];
-    })
-  );
-
-  // Ensure canonical approved portrait URLs are globally unique across all 69 approved renders
+test('extractPlayerCompanyAndRivals keeps ALL 206 canonical characters aligned with zero duplicates', () => {
+  assert.equal(CANONICAL_CHARACTERS.length, 206);
   const canonicalUrls = new Set<string>();
-  for (const [id, doc] of idDocs) {
-    const url = doc.sourcePortraitUrl || doc.portraitUrl;
-    assert.ok(url, `Missing portraitUrl in identity doc for ${id}`);
-    assert.equal(canonicalUrls.has(url), false, `Duplicate canonical portraitUrl ${url} on ${id}`);
-    canonicalUrls.add(url);
+  for (const c of CANONICAL_CHARACTERS) {
+    assert.equal(c.portraitUrl, `/src/assets/portraits_canonical/${c.id}.webp`);
+    assert.equal(canonicalUrls.has(c.portraitUrl), false, `Duplicate canonical portraitUrl ${c.portraitUrl} on ${c.id}`);
+    canonicalUrls.add(c.portraitUrl);
   }
 
   for (const league of INITIAL_LEAGUES) {
@@ -325,16 +320,16 @@ test('extractPlayerCompanyAndRivals keeps ALL approved renders (including legend
     }
     const byId = new Map(allWrestlers.map((w) => [w.id, w]));
 
-    for (const [id, doc] of idDocs) {
-      if (id.startsWith('w_')) continue; // Custom starters only appear in custom careers
-      const w = byId.get(id);
-      assert.ok(w, `Missing approved wrestler ${id} for takeover ${league.id}`);
-      assert.equal(w.name, doc.name, `Name drift for ${id} in takeover ${league.id}`);
-      const expectedPortrait = doc.sourcePortraitUrl || doc.portraitUrl;
+    for (const c of CANONICAL_CHARACTERS) {
+      if (c.pool === 'starter') continue; // Custom starters only appear in custom careers
+      const w = byId.get(c.id);
+      assert.ok(w, `Missing canonical wrestler ${c.id} for takeover ${league.id}`);
+      assert.equal(w.name, c.name, `Name drift for ${c.id} in takeover ${league.id}`);
+      assert.equal(w.age, c.age, `Age drift for ${c.id} in takeover ${league.id}`);
       assert.equal(
         w.portraitUrl,
-        expectedPortrait,
-        `Portrait drift for ${id} (${w.name}) in takeover ${league.id}`
+        c.portraitUrl,
+        `Portrait drift for ${c.id} (${w.name}) in takeover ${league.id}`
       );
     }
   }
@@ -382,14 +377,13 @@ test('extractPlayerCompanyAndRivals keeps ALL approved renders (including legend
       seen.add(w.portraitUrl);
     }
     const byId = new Map(allWrestlers.map((w) => [w.id, w]));
-    for (const [id, doc] of idDocs) {
-      const w = byId.get(id);
+    for (const c of CANONICAL_CHARACTERS) {
+      const w = byId.get(c.id);
       if (!w) continue;
-      const expectedPortrait = doc.sourcePortraitUrl || doc.portraitUrl;
       assert.equal(
         w.portraitUrl,
-        expectedPortrait,
-        `Portrait drift for ${id} (${w.name}) in custom ${quality}`
+        c.portraitUrl,
+        `Portrait drift for ${c.id} (${w.name}) in custom ${quality}`
       );
     }
   }

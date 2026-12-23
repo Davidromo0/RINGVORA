@@ -36,7 +36,7 @@ class AppErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error('[RingVora GM ErrorBoundary]', error, info.componentStack);
+    console.error('[RINGVORA GM ErrorBoundary]', error, info.componentStack);
   }
 
   private handleRetry = () => {
@@ -68,7 +68,7 @@ class AppErrorBoundary extends React.Component<
                 Recuperación de Emergencia
               </div>
               <h1 className="font-display text-2xl font-extrabold text-white">
-                Ocurrió un error inesperado en RingVora GM
+                Ocurrió un error inesperado en RINGVORA GM
               </h1>
               <p className="text-sm text-slate-300 leading-relaxed">
                 La interfaz encontró un fallo inesperado, pero todas tus partidas guardadas siguen intactas.

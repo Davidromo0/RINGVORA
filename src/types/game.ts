@@ -199,12 +199,106 @@ export interface GmProfile {
   bio: string;
   accentColor: string;
   portraitUrl?: string;
+  renderUrl?: string;
+  renderThumbUrl?: string;
   avatar: WrestlerAvatarSpec;
   attributes: GmAttributes;
   reputation: number; // 1-100
   careerShowsBooked: number;
   careerTitlesAwarded: number;
   bestShowRating: number;
+  // Expanded GM profile attributes (optional for save compatibility)
+  careerBackground?: string;
+  personality?: string;
+  leadershipStyle?: string;
+  promoterSpecialty?: string;
+  strengths?: string[];
+  weaknesses?: string[];
+  motivation?: string;
+  ambition?: string;
+  negotiationStyle?: string;
+  lockerRoomApproach?: string;
+  managementCapacity?: number; // 1-10
+}
+
+export interface GmJobOffer {
+  id: string;
+  leagueId: string;
+  leagueName: string;
+  shortCode: string;
+  country: CountryCode;
+  city: string;
+  prestige: number;
+  fans: number;
+  budget: number;
+  weeklySalary: number;
+  contractWeeks: number;
+  buyoutCoveredPct: number; // 0..100
+  status: 'pendiente' | 'contraoferta' | 'aceptada' | 'rechazada' | 'expirada';
+  origin: 'entrante' | 'postulacion';
+  createdWeek: number;
+  expiresWeek: number;
+  conditions: string[];
+  message: string;
+  counterOfferSalary?: number;
+  counterOfferNote?: string;
+}
+
+export interface GmJobApplicationState {
+  leagueId: string;
+  status: 'en_revision' | 'rechazada' | 'oferta_baja' | 'aceptada';
+  cooldownUntilWeek: number;
+  lastAppliedWeek: number;
+  reason: string;
+}
+
+export interface ActiveScenarioMeta {
+  id: string;
+  title: string;
+  tagline: string;
+  difficultyLabel: string;
+  objectives: string[];
+  winCondition: string;
+  failCondition: string;
+}
+
+export interface PpvPrepActivityState {
+  id: string;
+  week: number;
+  eventTitle: string;
+  kind:
+    | 'conferencia'
+    | 'entrevista'
+    | 'promo'
+    | 'anuncio_combate'
+    | 'reto_abierto'
+    | 'aparicion_especial'
+    | 'careo_verbal'
+    | 'campana_hype'
+    | 'reaccion_prensa'
+    | 'conflicto_backstage'
+    | 'anuncio_corporativo'
+    | 'evento_ciudad';
+  title: string;
+  subtitle: string;
+  completed: boolean;
+  chosenOptionId?: string;
+  summaryText?: string;
+  options: {
+    id: string;
+    label: string;
+    tone: 'deportivo' | 'mediatico' | 'provocador';
+    quote: string;
+    fansDelta: number;
+    hypeDelta: number;
+    moraleDelta: number;
+    rivalryHeatDelta: number;
+    cashDelta: number;
+    prestigeDelta: number;
+    rivalRelationDelta: number;
+    ratingModDelta: number;
+    summary: string;
+  }[];
 }
 
 export interface RivalGmProfile {
@@ -220,6 +314,8 @@ export interface RivalGmProfile {
   bio: string;
   accentColor: string;
   portraitUrl?: string;
+  renderUrl?: string;
+  renderThumbUrl?: string;
   avatar: WrestlerAvatarSpec;
   attributes: GmAttributes;
   preferredFocus: BrandFocus;
@@ -1400,7 +1496,7 @@ export interface BrandConfig {
   womensDivisionStart?: 'auto' | 'abierta' | 'cerrada';
   startingInfraTier?: 'local' | 'teatro';
   startingSponsorId?: string;
-  startScenarioId?: 'rescate_gigante' | 'potencia_exigente' | 'dinastia_reconstruccion';
+  scenarioId?: string;
   gm?: GmProfile;
 }
 
@@ -1413,6 +1509,12 @@ export interface CareerState {
   gmWrestlerRelations?: Record<string, GmWrestlerRelation>;
   gmCareerHistory?: GmCareerTenure[];
   gmLastSwitchWeek?: number;
+  gmContractWeeksRemaining?: number;
+  gmJobOffers?: GmJobOffer[];
+  gmJobApplications?: Record<string, GmJobApplicationState>;
+  activeScenario?: ActiveScenarioMeta | null;
+  ppvPrepActivities?: PpvPrepActivityState[];
+  ppvPrepWeek?: number;
   week: number;
   budget: number;
   fans: number;

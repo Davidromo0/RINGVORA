@@ -27,12 +27,16 @@ function makeCareer() {
   });
 }
 
-test('metaGame: START_SCENARIOS defines 3 distinct valid presets covering oficial and propia', () => {
+test('metaGame: START_SCENARIOS defines strictly 3 distinct oficial presets and 0 propia presets', () => {
   assert.equal(START_SCENARIOS.length, 3);
   const ids = new Set(START_SCENARIOS.map((s) => s.id));
   assert.equal(ids.size, 3);
-  assert.ok(START_SCENARIOS.some((s) => s.companyMode === 'oficial'));
-  assert.ok(START_SCENARIOS.some((s) => s.companyMode === 'propia' && s.vacantTitlesStart));
+  assert.equal(START_SCENARIOS.filter((s) => s.companyMode === 'oficial').length, 3);
+  assert.equal(
+    START_SCENARIOS.filter((s) => (s.companyMode as string) === 'propia').length,
+    0
+  );
+  assert.ok(START_SCENARIOS.some((s) => s.id === 'rescate_gigante'));
 });
 
 test('metaGame: ACHIEVEMENTS_CATALOG contains at least 25 unique achievements across all categories', () => {

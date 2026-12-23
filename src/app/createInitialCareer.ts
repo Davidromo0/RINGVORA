@@ -1,12 +1,11 @@
 import { INITIAL_LEAGUES, ROSTER_QUALITY_MODES, SPONSOR_BRANDS, calculateStartingBudget } from '../data/brands';
-import { enforceUniqueAvatarsAndPhotos } from '../data/avatars';
 import { extractPlayerCompanyAndRivals, seedInitialWorldNews } from '../data/ecosystemGenerator';
 import { createPresetPlayerGm } from '../data/gms';
 import { FREE_AGENT_POOL, INITIAL_RETIRED_LEGENDS, buildStarterRosterForConfig } from '../data/wrestlers';
 import { ensureWrestlerCareerData } from '../engine/careerHistory';
 import { seedInitialFactionsForPromotion } from '../engine/factionsSystem';
 import { buildInitialGmLeagueRelations, buildInitialGmWrestlerRelations } from '../engine/gmSystem';
-import { getStartScenarioById } from '../engine/metaGame';
+import { START_SCENARIOS } from '../engine/metaGame';
 import { seedInitialRivalStories } from '../engine/rivalAI';
 import { DEFAULT_FACILITIES, seedInitialAcademyProspects } from '../engine/scoutingSystem';
 import {
@@ -58,33 +57,25 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
   );
 
   const isTakeover = Boolean(brand.managedCompanyId);
-  // Strictly isolate takeover scenarios: custom creation mode NEVER applies any scenario effects.
-  const activeScenario = isTakeover ? getStartScenarioById(brand.startScenarioId) : null;
-  const fx = activeScenario?.effects;
-
+  const scenario =
+    isTakeover && brand.scenarioId
+      ? START_SCENARIOS.find((s) => s.id === brand.scenarioId && s.companyMode === 'oficial') ?? null
+      : null;
   const baseStartingBudget = isTakeover ? eco.playerBudget : qualityCfg.startingBudget;
-  const startingBudget = Math.max(
-    45000,
-    Math.round(
-      calculateStartingBudget(baseStartingBudget, brand.startingBudgetTier) *
-        (fx?.budgetMult ?? 1)
-    )
-  );
-  const startingFans = Math.max(
-    8000,
-    Math.round((isTakeover ? eco.playerFans : qualityCfg.startingFans) * (fx?.fansMult ?? 1))
-  );
-  const startingPrestige = Math.max(
-    18,
-    Math.min(100, (isTakeover ? eco.playerPrestige : qualityCfg.startingPrestige) + (fx?.prestigeDelta ?? 0))
-  );
+  const rawStartingBudget = calculateStartingBudget(baseStartingBudget, brand.startingBudgetTier);
+  const startingBudget = scenario
+    ? Math.max(25000, Math.round((rawStartingBudget * scenario.budgetMult) / 1000) * 1000)
+    : rawStartingBudget;
+  const rawStartingFans = isTakeover ? eco.playerFans : qualityCfg.startingFans;
+  const startingFans = scenario
+    ? Math.max(4000, Math.round((rawStartingFans * scenario.fansMult) / 500) * 500)
+    : rawStartingFans;
+  const rawStartingPrestige = isTakeover ? eco.playerPrestige : qualityCfg.startingPrestige;
+  const startingPrestige = scenario
+    ? Math.max(15, Math.min(100, rawStartingPrestige + scenario.prestigeDelta))
+    : rawStartingPrestige;
 
-  enforceUniqueAvatarsAndPhotos([
-    eco.playerRoster,
-    ...eco.leagues.map((l) => l.roster),
-    freeAgents,
-    retiredLegends,
-  ]);
+  // Closed canonical catalog guarantees unique IDs, names, portraits, and full-body renders by construction.
 
   const initialAnchor = eco.playerRoster[0];
   const initialRivA = initialAnchor?.id;
@@ -113,34 +104,9 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
     gm: initialGm,
   };
 
-  const hydratedInitialRoster = eco.playerRoster.map((w) => {
-    const base = ensureWrestlerCareerData(w, 'player', initialBrand.name, 1);
-    if (!fx) return base;
-    return {
-      ...base,
-      morale: Math.max(25, Math.min(100, base.morale + fx.moraleDelta)),
-    };
-  });
-  // Apply urgent contract expirations on top stars for takeover scenarios (e.g. Rescate del Gigante)
-  if (fx && fx.urgentContractsCount > 0) {
-    const topIds = [...hydratedInitialRoster]
-      .sort((a, b) => b.ovr - a.ovr)
-      .slice(0, fx.urgentContractsCount)
-      .map((w) => w.id);
-    for (let i = 0; i < hydratedInitialRoster.length; i++) {
-      if (topIds.includes(hydratedInitialRoster[i].id)) {
-        const w = hydratedInitialRoster[i];
-        hydratedInitialRoster[i] = {
-          ...w,
-          contractWeeks: Math.min(w.contractWeeks, fx.urgentContractWeeks),
-          contract: {
-            ...w.contract,
-            expiryWeek: Math.min(w.contract.expiryWeek, 1 + fx.urgentContractWeeks),
-          },
-        };
-      }
-    }
-  }
+  const hydratedInitialRoster = eco.playerRoster.map((w) =>
+    ensureWrestlerCareerData(w, 'player', initialBrand.name, 1)
+  );
   const seededPlayerFactions = seedInitialFactionsForPromotion(
     'player',
     initialBrand.name,
@@ -170,16 +136,7 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
     screen: 'PLAYING',
     brand: initialBrand,
     gm: initialGm,
-    gmLeagueRelations: (() => {
-      const base = buildInitialGmLeagueRelations(initialGm, hydratedSeededLeagues, 1);
-      if (!fx || fx.initialRelationDelta === 0) return base;
-      const adjusted = { ...base };
-      for (const k of Object.keys(adjusted)) {
-        const nextScore = Math.max(-90, Math.min(90, adjusted[k].score + fx.initialRelationDelta));
-        adjusted[k] = { ...adjusted[k], score: nextScore };
-      }
-      return adjusted;
-    })(),
+    gmLeagueRelations: buildInitialGmLeagueRelations(initialGm, hydratedSeededLeagues, 1),
     gmWrestlerRelations: buildInitialGmWrestlerRelations(
       initialGm,
       seededPlayerFactions.roster,
@@ -196,6 +153,20 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
         peakRating: 0,
       },
     ],
+    gmContractWeeksRemaining: 48,
+    gmJobOffers: [],
+    gmJobApplications: {},
+    activeScenario: scenario
+      ? {
+          id: scenario.id,
+          title: scenario.title,
+          tagline: scenario.tagline,
+          difficultyLabel: scenario.difficultyLabel,
+          objectives: [...scenario.objectives],
+          winCondition: scenario.winCondition,
+          failCondition: scenario.failCondition,
+        }
+      : null,
     week: 1,
     budget: startingBudget,
     fans: startingFans,
@@ -226,55 +197,88 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
     ),
     trainingLevel: 1,
     facilities: { ...DEFAULT_FACILITIES },
-    tvContractWeeksRemaining: 24,
-    tvContractBreachWarnings: 0,
-    bankLoanDebt: 0,
-    bankLoanWeeklyPayment: 0,
-    activeSponsorIds:
-      brand.startingSponsorId && SPONSOR_BRANDS.some((s) => s.id === brand.startingSponsorId)
-        ? [brand.startingSponsorId]
-        : [],
+    tvContractWeeksRemaining: scenario?.id === 'rescate_gigante' ? 16 : 24,
+    tvContractBreachWarnings: scenario?.id === 'rescate_gigante' ? 1 : 0,
+    bankLoanDebt: scenario?.debtAmount ?? 0,
+    bankLoanWeeklyPayment: scenario?.debtAmount ? Math.round(scenario.debtAmount / 12) : 0,
+    activeSponsorIds: (() => {
+      const base =
+        brand.startingSponsorId && SPONSOR_BRANDS.some((s) => s.id === brand.startingSponsorId)
+          ? [brand.startingSponsorId]
+          : [];
+      if (scenario?.startingSponsorBonus) {
+        const extra = SPONSOR_BRANDS.find((s) => !base.includes(s.id))?.id;
+        if (extra) return [...base, extra];
+      }
+      return base;
+    })(),
     championships: eco.playerChampionships,
-    roster: seededPlayerFactions.roster,
+    roster: seededPlayerFactions.roster.map((w, idx) => {
+      if (!scenario) return w;
+      const nextMorale = Math.max(25, Math.min(100, w.morale + scenario.moraleDelta));
+      const pressureExpiryWeek =
+        scenario.contractPressureWeeks && idx < 4
+          ? Math.min(w.contract.expiryWeek, 1 + scenario.contractPressureWeeks + (idx % 3))
+          : w.contract.expiryWeek;
+      return {
+        ...w,
+        morale: nextMorale,
+        psychology: {
+          ...w.psychology,
+          careerSatisfaction: Math.max(25, Math.min(100, w.psychology.careerSatisfaction + scenario.moraleDelta)),
+        },
+        contract: {
+          ...w.contract,
+          expiryWeek: pressureExpiryWeek,
+        },
+      };
+    }),
     factions: seededPlayerFactions.factions,
     tagTeams: eco.playerTagTeams,
     freeAgents,
     retiredLegends,
-    rivalries:
-      initialRivA && initialRivB
-        ? [
-            {
-              id: 'riv_initial_1',
-              wrestlerAId: initialRivA,
-              wrestlerBId: initialRivB,
-              heat: fx?.initialRivalryHeat ?? 45,
-              weeksActive: 1,
-              resolved: false,
-              titleInvolved: !brand.vacantTitlesStart,
-              originNote: activeScenario
-                ? `${activeScenario.title}: disputa inicial clave para el futuro de la empresa.`
-                : 'Disputa por la cima de la promoción',
-            },
-          ]
-        : [],
+    rivalries: (() => {
+      const list =
+        initialRivA && initialRivB
+          ? [
+              {
+                id: 'riv_initial_1',
+                wrestlerAId: initialRivA,
+                wrestlerBId: initialRivB,
+                heat: Math.min(95, 45 + (scenario?.rivalryHeatBoost ?? 0)),
+                weeksActive: 1,
+                resolved: false,
+                titleInvolved: !brand.vacantTitlesStart,
+                originNote:
+                  scenario?.id === 'dinastia_turbulenta'
+                    ? 'Guerra abierta en el vestidor por la supremacía'
+                    : 'Disputa por la cima de la promoción',
+              },
+            ]
+          : [];
+      if (scenario?.seedExtraRivalry && seededPlayerFactions.roster.length >= 4) {
+        const altA = seededPlayerFactions.roster.find((w) => w.id !== initialRivA && w.id !== initialRivB);
+        const altB = seededPlayerFactions.roster.find(
+          (w) => w.id !== initialRivA && w.id !== initialRivB && w.id !== altA?.id && w.gender === altA?.gender
+        );
+        if (altA && altB) {
+          list.push({
+            id: 'riv_scenario_2',
+            wrestlerAId: altA.id,
+            wrestlerBId: altB.id,
+            heat: 62,
+            weeksActive: 2,
+            resolved: false,
+            titleInvolved: false,
+            originNote: 'Tensión acumulada de la era anterior',
+          });
+        }
+      }
+      return list;
+    })(),
     pairEncounters: {},
     leagues: hydratedSeededLeagues,
-    worldNews: activeScenario
-      ? [
-          {
-            id: `wn_scenario_${activeScenario.id}_1`,
-            week: 1,
-            leagueId: 'player',
-            leagueName: initialBrand.name,
-            country: initialBrand.country,
-            scope: 'internacional',
-            category: 'oportunidad',
-            headline: `${activeScenario.title}: ${initialGm.name} asume el mando de ${initialBrand.shortCode}`,
-            detail: `${activeScenario.description} Objetivo: ${activeScenario.effects.objectiveSummary}`,
-          },
-          ...seedInitialWorldNews(brand.country, hydratedSeededLeagues, freeAgents, 1),
-        ]
-      : seedInitialWorldNews(brand.country, hydratedSeededLeagues, freeAgents, 1),
+    worldNews: seedInitialWorldNews(brand.country, hydratedSeededLeagues, freeAgents, 1),
     womensDivisionUnlocked: eco.womensDivisionUnlocked,
     activeLoans: [],
     preContracts: [],

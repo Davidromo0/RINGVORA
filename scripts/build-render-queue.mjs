@@ -15,44 +15,67 @@ fs.mkdirSync(FACTORY_DIR, { recursive: true });
 
 // Extract exact universe data using tsx so types/generators stay authoritative
 const dumpScript = `
-import { buildOfficialCompaniesEcosystem, buildExtendedFreeAgentPool } from './src/data/ecosystemGenerator';
-import { INITIAL_RETIRED_LEGENDS, STARTER_ROSTER, FREE_AGENT_POOL } from './src/data/wrestlers';
+import { buildOfficialCompaniesEcosystem } from './src/data/ecosystemGenerator';
+import { CANONICAL_CHARACTERS } from './src/data/characterCatalog';
 import { PORTRAIT_LIBRARY } from './src/data/portraits';
 import { GM_PORTRAIT_LIBRARY } from './src/data/gms';
 
 const leagues = buildOfficialCompaniesEcosystem(1);
-const leagueWrestlers = leagues.flatMap(l => (l.roster || []).map(w => ({ ...w, __source: 'league:' + l.id, __companyName: l.name, __companyShort: l.shortCode, __isChamp: (l.championships || []).some(c => c.championId === w.id) })));
-const usedNames = new Set(leagueWrestlers.map(w => w.name.toLowerCase()));
-const extFree = buildExtendedFreeAgentPool(usedNames, 1).map(w => ({ ...w, __source: 'free_agent_ext', __companyName: 'Agentes Libres', __companyShort: 'FA', __isChamp: false }));
-const baseFree = FREE_AGENT_POOL.map(w => ({ ...w, __source: 'free_agent_base', __companyName: 'Agentes Libres', __companyShort: 'FA', __isChamp: false }));
-const starter = STARTER_ROSTER.map(w => ({ ...w, __source: 'starter_custom', __companyName: 'Plantilla Base Custom', __companyShort: 'CST', __isChamp: false }));
-const legends = INITIAL_RETIRED_LEGENDS.map(w => ({ ...w, __source: 'legend', __companyName: 'Salón de Leyendas', __companyShort: 'LEG', __isChamp: false }));
+const leagueById = new Map(leagues.map((l) => [l.id, l]));
+const championIds = new Set(
+  leagues.flatMap((l) => (l.championships || []).map((c) => c.holderId).filter(Boolean))
+);
 
-const pick = (w) => ({
-  id: w.id,
-  name: w.name,
-  gender: w.gender,
-  nationality: w.nationality,
-  age: w.age,
-  style: w.style,
-  alignment: w.alignment,
-  tier: w.tier,
-  accentColor: w.accentColor,
-  maskType: w.avatar?.maskType || 'none',
-  hairColor: w.avatar?.hairColor || '',
-  skinTone: w.avatar?.skinTone || '',
-  portraitUrl: w.portraitUrl || '',
-  source: w.__source,
-  companyName: w.__companyName,
-  companyShort: w.__companyShort,
-  isChampion: Boolean(w.__isChamp),
-});
+const pick = (c) => {
+  const league = c.companyId ? leagueById.get(c.companyId) : undefined;
+  const source =
+    c.pool === 'league' && c.companyId
+      ? 'league:' + c.companyId
+      : c.pool === 'starter'
+        ? 'starter_custom'
+        : c.pool === 'legend'
+          ? 'legend'
+          : 'free_agent';
+  const companyName = league
+    ? league.name
+    : c.pool === 'starter'
+      ? 'Plantilla Base Custom'
+      : c.pool === 'legend'
+        ? 'Salón de Leyendas'
+        : 'Agentes Libres';
+  const companyShort = league
+    ? league.shortCode
+    : c.pool === 'starter'
+      ? 'CST'
+      : c.pool === 'legend'
+        ? 'LEG'
+        : 'FA';
+  return {
+    id: c.id,
+    name: c.name,
+    gender: c.gender,
+    nationality: c.nationality,
+    age: c.age,
+    style: c.style,
+    alignment: c.alignment,
+    tier: c.tier,
+    accentColor: c.accentColor,
+    maskType: c.avatar?.maskType || 'none',
+    hairColor: c.avatar?.hairColor || '',
+    skinTone: c.avatar?.skinTone || '',
+    portraitUrl: c.portraitUrl || '',
+    source,
+    companyName,
+    companyShort,
+    isChampion: championIds.has(c.id),
+  };
+};
 
 console.log(JSON.stringify({
   leagueCount: leagues.length,
   portraitLibraryCount: PORTRAIT_LIBRARY.length,
   gmPortraitCount: GM_PORTRAIT_LIBRARY.length,
-  wrestlers: [...leagueWrestlers, ...extFree, ...baseFree, ...starter, ...legends].map(pick),
+  wrestlers: CANONICAL_CHARACTERS.map(pick),
 }));
 `;
 

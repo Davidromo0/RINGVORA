@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import { createInitialCareer } from '../app/createInitialCareer';
+import { CANONICAL_CHARACTER_BY_ID } from './characterCatalog';
+import { GM_PORTRAIT_LIBRARY } from './gms';
 import { isKnownManifestAsset } from './renderLibrary';
 import { CANONICAL_RENDER_PORTRAITS } from './canonicalRenderPortraits';
 import { getPortraitEntry } from './portraits';
@@ -46,17 +50,33 @@ function makeBrand(overrides: Partial<BrandConfig>): BrandConfig {
 }
 
 for (const mode of [
-  { label: 'takeover us_apex', brand: makeBrand({ managedCompanyId: 'us_apex', country: 'US' }) },
-  { label: 'custom MX', brand: makeBrand({ managedCompanyId: undefined, country: 'MX' }) },
+  { label: 'takeover us_apex', minExpected: 196, brand: makeBrand({ managedCompanyId: 'us_apex', country: 'US' }) },
+  { label: 'custom MX', minExpected: 184, brand: makeBrand({ managedCompanyId: undefined, country: 'MX' }) },
 ]) {
-  test(`runtime career (${mode.label}) maintains unique portraits, valid assets, locks, gender/mask parity, and valid ages`, () => {
+  test(`runtime career (${mode.label}) maintains unique canonical portraits, 100% full-body renders, zero GM collisions, gender/mask parity, and valid ages`, () => {
     const career = createInitialCareer(mode.brand);
     const wrestlers = collectUniqueRuntimeWrestlers(career);
-    assert.ok(wrestlers.length >= 240, `Expected >= 240 wrestlers, got ${wrestlers.length}`);
+    const gmPortraitUrls = new Set(GM_PORTRAIT_LIBRARY.map((g) => g.url));
+    assert.equal(
+      wrestlers.length,
+      mode.minExpected,
+      `Expected exact ${mode.minExpected} canonical wrestlers in ${mode.label}, got ${wrestlers.length}`
+    );
 
     const seenPortraits = new Map<string, string>();
     for (const w of wrestlers) {
+      assert.ok(
+        CANONICAL_CHARACTER_BY_ID.has(w.id),
+        `Non-canonical ghost wrestler detected in ${mode.label}: ${w.id} (${w.name})`
+      );
+      const renderAbs = path.join(process.cwd(), 'src', 'assets', 'renders', 'full', `${w.id}.webp`);
+      assert.ok(fs.existsSync(renderAbs), `Missing full-body render on disk for ${w.id}`);
       assert.ok(w.portraitUrl, `Missing portraitUrl on ${w.id} (${w.name})`);
+      assert.equal(
+        gmPortraitUrls.has(w.portraitUrl),
+        false,
+        `GM portrait leaked onto wrestler ${w.id}: ${w.portraitUrl}`
+      );
       assert.ok(
         isKnownManifestAsset(w.portraitUrl),
         `Unknown manifest portrait path on ${w.id}: ${w.portraitUrl}`

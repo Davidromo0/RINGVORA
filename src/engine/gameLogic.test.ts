@@ -424,7 +424,7 @@ test('05. hydrateCareerState upgrades legacy .jpg/.png asset URLs to .webp and n
     '/src/assets/images/belt_world_championship_1797350210118.webp'
   );
   assert.equal(hydrated.gm?.portraitUrl, '/src/assets/images/gm_brawler_boss_us_1797540365250.webp');
-  assert.equal(hydrated.roster[0].portraitUrl, '/src/assets/images/portraits/titan.webp');
+  assert.equal(hydrated.roster[0].portraitUrl, '/src/assets/portraits_canonical/w_1.webp');
   // Never downgrade existing .webp
   assert.ok(webpUrl.endsWith('.webp'));
   assert.ok(legacyUrl.endsWith('.jpg'));

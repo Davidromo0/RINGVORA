@@ -96,7 +96,7 @@ const LazyViewFallback = <ViewSkeleton />;
 
 const LazyScreenFallback = (
   <div className="min-h-screen bg-[#0B0E14] text-slate-200 flex items-center justify-center p-6 text-sm">
-    Cargando RingVora GM...
+    Cargando RINGVORA GM...
   </div>
 );
 
@@ -1371,6 +1371,7 @@ export const AppShell: React.FC = () => {
                 onCancelStoryArc={actions.handleCancelStoryArc}
                 onResolveStoryArcDecision={actions.handleResolveStoryArcDecision}
                 onResolvePpvPressConference={actions.handleResolvePpvPressConference}
+                onResolvePpvPrepActivity={actions.handleResolvePpvPrepActivity}
                 onOpenSpecialEvents={() => setSpecialEventsOpen(true)}
                 onOpenTournaments={() => setTournamentsOpen(true)}
               />

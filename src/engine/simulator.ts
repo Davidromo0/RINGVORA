@@ -158,6 +158,7 @@ import {
   buildInitialGmLeagueRelations,
   buildInitialGmWrestlerRelations,
   evaluateCompanySwitchEligibility,
+  generateWeeklyGmJobOffers,
   getGmGameplayBonuses,
   switchPlayerCompany,
 } from './gmSystem';
@@ -5170,7 +5171,7 @@ function simulateWeekShowInner(state: CareerState): {
       }
     }
 
-    // Narrative-aware rematch evaluation (§2): rivalries, title matches, story arcs, and new stipulations
+    // Narrative-aware rematch evaluation: rivalries, title matches, story arcs, and new stipulations
     // soften or remove repetition penalties instead of unfairly punishing feud development.
     const recentWeeksForPair = (recentPairWeeks[pk] ?? []).filter(
       (wk) => state.week - wk <= 3 && wk <= state.week
@@ -5189,7 +5190,9 @@ function simulateWeekShowInner(state: CareerState): {
             seg.category === 'combate' &&
             participants.every((p) => seg.participants.includes(p.name))
         );
-        if (prevSeg?.matchType) return prevSeg.matchType;
+        if (prevSeg?.matchOrPromoName) {
+          return prevSeg.matchOrPromoName.split(':')[0]?.trim() || undefined;
+        }
       }
       return undefined;
     })();
@@ -6598,7 +6601,7 @@ function simulateWeekShowInner(state: CareerState): {
       (collabLeague ? 2600 : 0) +
       (historicRivalryBonus ? 4800 : 0)
   );
-  // Proportional downside cap (§2): bad shows hurt, but a single rough night never wipes out a fan base.
+  // Proportional downside cap: bad shows hurt, but a single rough night never wipes out a fan base.
   const maxNegativeShiftPct = qualityTier === 'desastroso' ? 0.045 : qualityTier === 'malo' ? 0.028 : 0.016;
   const rawCrowdShift =
     unclampedCrowdShift < 0
@@ -6688,11 +6691,17 @@ function simulateWeekShowInner(state: CareerState): {
     (isPPV && prestigeGap >= 0.25 ? 1 : 0) +
     (collabLeague && overallRating >= 3.3 ? 1 : 0) +
     (historicRivalryBonus ? 2 : 0);
-  const prestigeDelta =
+  const rawCombinedPrestigeDelta =
     clamp(earnedPrestigeDelta + eventPrestigeBonus, -2, 3) +
     fundraisingPrestigePenalty +
     debtPrestigePenalty +
     eventOutcomeEval.bonusPrestige;
+  // Cap stacked negative prestige loss so a single bad night never nukes a company.
+  const prestigeDelta = clamp(
+    rawCombinedPrestigeDelta,
+    consecutiveDebtWeeks >= 2 && (qualityTier === 'desastroso' || prestigeGap <= -1.05) ? -4 : -3,
+    4
+  );
   const nextPrestige = clamp(state.prestige + prestigeDelta, 10, 100);
 
   // Return loaned wrestlers to parent leagues before rival AI ticks
@@ -7272,9 +7281,12 @@ function simulateWeekShowInner(state: CareerState): {
       ? Math.max(state.magnoEventoEditions ?? 0, eventCtx.magnoEdition ?? getMagnoEventoEdition(state.week))
       : state.magnoEventoEditions,
     gameOverReason: bankrupted ? 'bankrupt' : hitCampaignLimit ? 'completed' : undefined,
+    ppvPrepActivities: undefined,
+    ppvPrepWeek: undefined,
   };
 
-  return { nextState, outcome };
+  const stateWithJobMarket = generateWeeklyGmJobOffers(nextState);
+  return { nextState: stateWithJobMarket, outcome };
 }
 
 export function takeBankLoan(

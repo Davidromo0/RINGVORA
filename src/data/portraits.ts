@@ -1,4 +1,5 @@
 import { CountryCode, Gender, Wrestler, WrestlingStyle } from '../types/game';
+import { CANONICAL_PORTRAIT_TO_CHARACTER } from './characterCatalogData';
 
 export interface PortraitPersonaTheme {
   names: string[];
@@ -1288,6 +1289,20 @@ function hashSeed(input: string): number {
 
 export function getPortraitEntry(url?: string): PortraitCatalogEntry | undefined {
   if (!url) return undefined;
+  const canonical = CANONICAL_PORTRAIT_TO_CHARACTER.get(url);
+  if (canonical) {
+    return {
+      id: canonical.id,
+      label: canonical.name,
+      url: canonical.portraitUrl,
+      gender: canonical.gender,
+      masked: canonical.masked,
+      styles: [canonical.style],
+      regions: [canonical.nationality],
+      allowMirror: false,
+      reservedForIds: [canonical.id],
+    };
+  }
   return PORTRAIT_BY_URL.get(url);
 }
 
