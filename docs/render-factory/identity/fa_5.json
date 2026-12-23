@@ -1,9 +1,9 @@
 {
   "id": "fa_5",
-  "name": "Dante Glamour",
+  "name": "Sebastian Sterling",
   "source": "free_agent_base",
   "companyName": "Agentes Libres",
-  "portraitUrl": "/src/assets/images/portraits/showman_extravagant.webp",
+  "portraitUrl": "/src/assets/images/roster_portraits/ms_14.webp",
   "portraitExists": true,
   "hasFullBodyRender": false,
   "identityStatus": "pending",

@@ -23,6 +23,7 @@ import {
   StartingBudgetTier,
 } from '../types/game';
 import { getCustomCompanyBriefing, getPromotionBriefing } from '../data/promotionShowcase';
+import type { StartScenarioId } from '../engine/metaGame';
 import { soundEngine } from '../utils/audio';
 import { MainMenuHub } from './title/MainMenuHub';
 import { CompanySelectionScreen } from './title/CompanySelectionScreen';
@@ -81,10 +82,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   );
 
   const [entryView, setEntryView] = useState<EntryView>('menu');
-  const [wizardReturnView, setWizardReturnView] = useState<EntryView>('intro');
+  const [wizardReturnView, setWizardReturnView] = useState<EntryView>('menu');
   const [menuSoundEnabled, setMenuSoundEnabled] = useState<boolean>(true);
   const [rootMenu, setRootMenu] = useState<'nueva' | 'cargar'>('nueva');
   const [companyMode, setCompanyMode] = useState<'oficial' | 'propia'>('oficial');
+  const [selectedScenarioId, setSelectedScenarioId] = useState<StartScenarioId | null>(null);
   const [setupStep, setSetupStep] = useState<'empresa' | 'gm' | 'dificultad'>('empresa');
   const [showAdvancedExtras, setShowAdvancedExtras] = useState<boolean>(false);
   const [gmChoiceMode, setGmChoiceMode] = useState<'preset' | 'custom'>('preset');
@@ -220,6 +222,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         womensDivisionStart,
         startingInfraTier,
         startingSponsorId: startingSponsorId || undefined,
+        startScenarioId: selectedScenarioId ?? undefined,
         gm: finalGm,
       });
       return;
@@ -241,6 +244,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       womensDivisionStart,
       startingInfraTier,
       startingSponsorId: startingSponsorId || undefined,
+      // Custom creation mode NEVER attaches a takeover scenario.
+      startScenarioId: undefined,
       gm: finalGm,
     });
   };
@@ -279,7 +284,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           onContinue();
         } else {
           soundEngine.playClick();
-          setEntryView('universo');
+          setRootMenu('nueva');
+          setCompanyMode('oficial');
+          setSetupStep('empresa');
+          setWizardReturnView('menu');
+          setEntryView('wizard');
         }
       }
     };
@@ -356,11 +365,20 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         }
         onContinue={onContinue}
         onNewCareer={() => {
+          setRootMenu('nueva');
           setCompanyMode('oficial');
-          setEntryView('universo');
+          setSetupStep('empresa');
+          setWizardReturnView('menu');
+          setEntryView('wizard');
         }}
         onOpenLoad={() => setEntryView('cargar')}
-        onOpenUniverse={() => setEntryView('universo')}
+        onOpenUniverse={() => {
+          setRootMenu('nueva');
+          setCompanyMode('oficial');
+          setSetupStep('empresa');
+          setWizardReturnView('menu');
+          setEntryView('wizard');
+        }}
         onOpenHistory={() => setEntryView('estadisticas')}
         onOpenSettings={() => onOpenSettings?.()}
       />
@@ -451,8 +469,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         slots={saveSlots}
         onBack={() => setEntryView('menu')}
         onNewCareer={() => {
+          setRootMenu('nueva');
           setCompanyMode('oficial');
-          setEntryView('universo');
+          setSetupStep('empresa');
+          setWizardReturnView('menu');
+          setEntryView('wizard');
         }}
         onLoadSlot={(slotId) => {
           if (onLoadSlot) onLoadSlot(slotId);
@@ -498,8 +519,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         savedSnapshot={savedSnapshot}
         onBack={() => setEntryView('cargar')}
         onNewCareer={() => {
+          setRootMenu('nueva');
           setCompanyMode('oficial');
-          setEntryView('universo');
+          setSetupStep('empresa');
+          setWizardReturnView('menu');
+          setEntryView('wizard');
         }}
         onLoadSlot={(slotId) => {
           if (onLoadSlot) onLoadSlot(slotId);
@@ -519,6 +543,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       savedBrandName={savedBrandName}
       savedWeek={savedWeek}
       companyMode={companyMode}
+      selectedScenarioId={companyMode === 'oficial' ? selectedScenarioId : null}
       setupStep={setupStep}
       countryFilter={countryFilter}
       filteredCompanies={filteredCompanies}
@@ -563,7 +588,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       onChangeCompanyMode={(mode) => {
         setCompanyMode(mode);
         setSetupStep('empresa');
+        // Complete functional separation: switching modes always resets takeover scenario state.
+        if (mode === 'propia') {
+          setSelectedScenarioId(null);
+          setVacantTitlesStart(false);
+          setStartingBudgetTier('medio');
+          setDifficulty('normal');
+          setCampaignLength(0);
+          setWomensDivisionStart('auto');
+          setStartingInfraTier('local');
+        }
       }}
+      onSelectScenario={setSelectedScenarioId}
       onChangeSetupStep={setSetupStep}
       onChangeCountryFilter={setCountryFilter}
       onSelectOfficial={setSelectedOfficialId}

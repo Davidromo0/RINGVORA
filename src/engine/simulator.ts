@@ -5,7 +5,9 @@ import {
 import {
   QUALITY_BALANCE_CAPS,
   calculateCappedSegmentRivalryBoost,
+  classifyShowQualityTier,
   computeBalancedOverallRating,
+  evaluateRematchPenalty,
   evaluateShowCraftBonuses,
 } from './showQualityBalance';
 import {
@@ -5168,21 +5170,50 @@ function simulateWeekShowInner(state: CareerState): {
       }
     }
 
-    // Repeated matchup penalty in short windows (unless PPV climax blowoff)
+    // Narrative-aware rematch evaluation (§2): rivalries, title matches, story arcs, and new stipulations
+    // soften or remove repetition penalties instead of unfairly punishing feud development.
     const recentWeeksForPair = (recentPairWeeks[pk] ?? []).filter(
       (wk) => state.week - wk <= 3 && wk <= state.week
     );
-    const isPpvRivalryPayoff = Boolean(
-      isPPV && rivalry && rivalry.heat >= 70 && slot.slotIndex === state.booking.length - 1
+    const hasActiveStoryArcForPair = (state.storyArcs ?? []).some(
+      (arc) =>
+        arc.status === 'activa' &&
+        participants.some((p) => p.id === arc.wrestlerAId) &&
+        participants.some((p) => p.id === arc.wrestlerBId)
     );
-    if (recentWeeksForPair.length >= 2) {
-      rating -= 0.42;
-      repeatedMatchCount += 1;
-      highlights.push('Cruce repetido en exceso en semanas recientes (-0.42★)');
-    } else if (recentWeeksForPair.length === 1 && !isPpvRivalryPayoff) {
-      rating -= 0.22;
-      repeatedMatchCount += 1;
-      highlights.push('Revancha inmediata sin suficiente construcción (-0.22★)');
+    const lastPairMatchType = (() => {
+      for (let hi = state.history.length - 1; hi >= Math.max(0, state.history.length - 4); hi--) {
+        const prevShow = state.history[hi];
+        const prevSeg = prevShow.segments.find(
+          (seg) =>
+            seg.category === 'combate' &&
+            participants.every((p) => seg.participants.includes(p.name))
+        );
+        if (prevSeg?.matchType) return prevSeg.matchType;
+      }
+      return undefined;
+    })();
+    const changedStipulation = Boolean(
+      lastPairMatchType ? lastPairMatchType !== slot.matchType : slot.matchType !== 'Normal 1v1'
+    );
+    const rematchEval = evaluateRematchPenalty({
+      recentMatchesInWindow: recentWeeksForPair.length,
+      hasActiveRivalry: Boolean(rivalry && !rivalry.resolved),
+      rivalryHeat: rivalry?.heat ?? 0,
+      isPPV,
+      isTitleMatch: Boolean(belt),
+      isMainEvent: slot.slotIndex === state.booking.length - 1,
+      changedStipulation,
+      hasStoryArc: hasActiveStoryArcForPair,
+    });
+    if (rematchEval.ratingDelta !== 0) {
+      rating += rematchEval.ratingDelta;
+      if (rematchEval.countsAsExcessive) {
+        repeatedMatchCount += 1;
+      }
+      if (rematchEval.highlight) {
+        highlights.push(rematchEval.highlight);
+      }
     }
     recentPairWeeks[pk] = [...recentWeeksForPair, state.week].slice(-4);
 
@@ -6557,15 +6588,22 @@ function simulateWeekShowInner(state: CareerState): {
     });
   }
 
-  const ratingThreshold = 2.65 + state.prestige * 0.013;
+  const qualityTier = classifyShowQualityTier(overallRating);
+  const ratingThreshold = 2.6 + state.prestige * 0.012;
   const ratingDiff = overallRating - ratingThreshold;
-  const rawCrowdShift = Math.round(
-    ratingDiff * (state.fans * 0.036) +
+  const unclampedCrowdShift = Math.round(
+    ratingDiff * (state.fans * (ratingDiff < 0 ? 0.022 : 0.036)) +
       (isPPV ? 1500 : 450) +
       (state.marketingBoostWeeks > 0 ? 1500 : 0) +
       (collabLeague ? 2600 : 0) +
       (historicRivalryBonus ? 4800 : 0)
   );
+  // Proportional downside cap (§2): bad shows hurt, but a single rough night never wipes out a fan base.
+  const maxNegativeShiftPct = qualityTier === 'desastroso' ? 0.045 : qualityTier === 'malo' ? 0.028 : 0.016;
+  const rawCrowdShift =
+    unclampedCrowdShift < 0
+      ? Math.max(-Math.round(state.fans * maxNegativeShiftPct), unclampedCrowdShift)
+      : unclampedCrowdShift;
   const magnoStreaksEval =
     eventCtx.showType === 'magno_evento'
       ? applyMagnoEventoStreaks({
@@ -6631,9 +6669,9 @@ function simulateWeekShowInner(state: CareerState): {
 
   const fundraisingPrestigePenalty =
     fundraisingThisShow > 1 || (fundraisingThisShow > 0 && (state.consecutiveFundraisingWeeks ?? 0) >= 2)
-      ? -2
+      ? -1
       : 0;
-  const debtPrestigePenalty = consecutiveDebtWeeks >= 2 ? -2 : 0;
+  const debtPrestigePenalty = consecutiveDebtWeeks >= 2 ? -1 : 0;
   const prestigeExpectation = 2.55 + (state.prestige / 100) * 1.25;
   const prestigeGap = overallRating - prestigeExpectation;
   let earnedPrestigeDelta = 0;
@@ -6641,9 +6679,9 @@ function simulateWeekShowInner(state: CareerState): {
     earnedPrestigeDelta = 2;
   } else if (prestigeGap >= (state.prestige >= 88 ? 0.35 : 0.18)) {
     earnedPrestigeDelta = state.prestige >= 92 && !isPPV ? 0 : 1;
-  } else if (prestigeGap <= -0.65) {
+  } else if (qualityTier === 'desastroso' || prestigeGap <= -1.05) {
     earnedPrestigeDelta = -2;
-  } else if (prestigeGap <= -0.18) {
+  } else if (qualityTier === 'malo' || prestigeGap <= -0.35) {
     earnedPrestigeDelta = -1;
   }
   const eventPrestigeBonus =
@@ -6651,7 +6689,7 @@ function simulateWeekShowInner(state: CareerState): {
     (collabLeague && overallRating >= 3.3 ? 1 : 0) +
     (historicRivalryBonus ? 2 : 0);
   const prestigeDelta =
-    clamp(earnedPrestigeDelta + eventPrestigeBonus, -3, 3) +
+    clamp(earnedPrestigeDelta + eventPrestigeBonus, -2, 3) +
     fundraisingPrestigePenalty +
     debtPrestigePenalty +
     eventOutcomeEval.bonusPrestige;
@@ -7313,7 +7351,7 @@ function buildCriticReview(input: {
 }): CriticReview {
   const critics = [
     { name: 'Elías "La Pluma" Márquez', outlet: 'Crónica Luchística Semanal' },
-    { name: 'Claire Vance', outlet: 'RingSide Observer' },
+    { name: 'Claire Vance', outlet: 'RingVora Observer' },
     { name: 'Satoshi Kurokawa', outlet: 'Puroresu & Catch Digest' },
   ];
   const critic = critics[input.state.week % critics.length];

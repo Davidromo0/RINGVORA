@@ -105,7 +105,7 @@ export const MainMenuHub: React.FC<MainMenuHubProps> = ({
             />
           </div>
           <span className="font-display font-extrabold text-lg sm:text-2xl tracking-[0.08em] uppercase text-white whitespace-nowrap shrink-0">
-            RingSide <span className="text-[#E5A93C]">GM</span>
+            RingVora <span className="text-[#E5A93C]">GM</span>
           </span>
         </div>
 
@@ -147,8 +147,11 @@ export const MainMenuHub: React.FC<MainMenuHubProps> = ({
               className="font-display font-extrabold text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.94] tracking-[-0.02em] uppercase text-white"
               style={{ textWrap: 'balance' }}
             >
-              RingSide <span className="text-[#E5A93C]">GM</span>
+              RingVora <span className="text-[#E5A93C]">GM</span>
             </h1>
+            <p className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#E5A93C]/90 font-semibold">
+              ROMVORA STUDIOS · Build your wrestling empire.
+            </p>
             <p className="text-sm sm:text-base text-slate-300/95 leading-relaxed max-w-md">
               Dirige tu promotora. Construye rivalidades. Conquista el cuadrilátero.
             </p>

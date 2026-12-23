@@ -15,7 +15,24 @@ import {
   getSeasonAndCalendar,
 } from './careerHistory';
 
-export type StartScenarioId = 'indie_ascenso' | 'gigante_crisis' | 'dinastia_dorada';
+export type StartScenarioId =
+  | 'rescate_gigante'
+  | 'potencia_exigente'
+  | 'dinastia_reconstruccion';
+
+export interface StartScenarioEffects {
+  budgetMult: number;
+  prestigeDelta: number;
+  fansMult: number;
+  moraleDelta: number;
+  initialRivalryHeat: number;
+  urgentContractsCount: number;
+  urgentContractWeeks: number;
+  initialRelationDelta: number;
+  objectiveSummary: string;
+  failConditionSummary: string;
+  winConditionSummary: string;
+}
 
 export interface StartScenarioPreset {
   id: StartScenarioId;
@@ -23,7 +40,8 @@ export interface StartScenarioPreset {
   tagline: string;
   difficultyLabel: string;
   description: string;
-  companyMode: 'oficial' | 'propia';
+  /** Strictly takeover-only ('oficial'). Custom creation mode NEVER uses scenarios. */
+  companyMode: 'oficial';
   difficulty: DifficultyMode;
   startingBudgetTier: StartingBudgetTier;
   rosterQuality: RosterQualityStart;
@@ -33,34 +51,17 @@ export interface StartScenarioPreset {
   startingInfraTier: 'local' | 'teatro';
   focus?: BrandFocus;
   highlights: string[];
+  effects: StartScenarioEffects;
 }
 
 export const START_SCENARIOS: StartScenarioPreset[] = [
   {
-    id: 'indie_ascenso',
-    title: 'Promoción Indie en Ascenso',
-    tagline: 'De gimnasio local a fenómeno global',
-    difficultyLabel: 'Reto equilibrado',
-    description:
-      'Funda tu propia marca con presupuesto ajustado, plantel joven y división femenil abierta desde el primer día.',
-    companyMode: 'propia',
-    difficulty: 'normal',
-    startingBudgetTier: 'ajustado',
-    rosterQuality: 'novato',
-    campaignLength: 0,
-    vacantTitlesStart: false,
-    womensDivisionStart: 'abierta',
-    startingInfraTier: 'local',
-    focus: 'tecnica',
-    highlights: ['Marca propia', 'Plantel novato', 'Presupuesto ajustado'],
-  },
-  {
-    id: 'gigante_crisis',
+    id: 'rescate_gigante',
     title: 'Rescate del Gigante',
-    tagline: 'Liderazgo bajo máxima presión',
+    tagline: 'Detén la caída y recupera la corona',
     difficultyLabel: 'Difícil',
     description:
-      'Toma una promoción oficial con cuentas apretadas y exigencia económica alta. Cada show cuenta para evitar la quiebra.',
+      'Asumes una promotora oficial golpeada por fuga de caja (-30%), caída de prestigio (-8), vestidor tenso (-14 moral) y 2 figuras por vencer contrato.',
     companyMode: 'oficial',
     difficulty: 'dificil',
     startingBudgetTier: 'ajustado',
@@ -69,27 +70,87 @@ export const START_SCENARIOS: StartScenarioPreset[] = [
     vacantTitlesStart: false,
     womensDivisionStart: 'auto',
     startingInfraTier: 'local',
-    highlights: ['Empresa oficial', 'Economía difícil', 'Defiende el trono'],
+    highlights: ['Caja -30%', 'Moral -14 · 2 urgentes', 'Objetivo: +10 prestigio'],
+    effects: {
+      budgetMult: 0.7,
+      prestigeDelta: -8,
+      fansMult: 0.85,
+      moraleDelta: -14,
+      initialRivalryHeat: 76,
+      urgentContractsCount: 2,
+      urgentContractWeeks: 6,
+      initialRelationDelta: -12,
+      objectiveSummary: 'Estabilizar caja positiva y recuperar +10 puntos de prestigio antes de semana 24.',
+      failConditionSummary: 'Quiebra prolongada o caída por debajo de 20 puntos de prestigio.',
+      winConditionSummary: 'Alcanzar prestigio inicial +10 y mantener caja sobre $250,000.',
+    },
   },
   {
-    id: 'dinastia_dorada',
-    title: 'Nueva Dinastía Dorada',
-    tagline: 'Estrellas listas y títulos vacantes',
-    difficultyLabel: 'Accesible',
+    id: 'potencia_exigente',
+    title: 'Potencia Bajo Presión',
+    tagline: 'Dominio comercial con exigencia máxima',
+    difficultyLabel: 'Equilibrado',
     description:
-      'Arranca con gran capital, Teatro Nacional, roster estelar y todos los cinturones vacantes para coronar a tus ídolos.',
-    companyMode: 'propia',
-    difficulty: 'accesible',
-    startingBudgetTier: 'grande',
-    rosterQuality: 'estelar',
-    campaignLength: 24,
-    vacantTitlesStart: true,
+      'La junta directiva inyecta capital (+15% caja, +10% fans, +4 prestigio) pero exige shows de élite constantes y un feudo estelar encendido.',
+    companyMode: 'oficial',
+    difficulty: 'normal',
+    startingBudgetTier: 'medio',
+    rosterQuality: 'equilibrado',
+    campaignLength: 0,
+    vacantTitlesStart: false,
     womensDivisionStart: 'abierta',
     startingInfraTier: 'teatro',
-    focus: 'espectaculo',
-    highlights: ['Roster estelar', 'Títulos vacantes', 'Teatro Nacional'],
+    highlights: ['Caja +15%', 'Fans +10% · Prestigio +4', 'Objetivo: #1 nacional'],
+    effects: {
+      budgetMult: 1.15,
+      prestigeDelta: 4,
+      fansMult: 1.1,
+      moraleDelta: 6,
+      initialRivalryHeat: 68,
+      urgentContractsCount: 1,
+      urgentContractWeeks: 10,
+      initialRelationDelta: 6,
+      objectiveSummary: 'Sostener shows >= 3.6★ y liderar el ranking nacional al cierre de la temporada.',
+      failConditionSummary: 'Acumular mala racha de TV que desplome el prestigio y la audiencia.',
+      winConditionSummary: 'Alcanzar el #1 nacional y cerrar la temporada con beneficio neto positivo.',
+    },
+  },
+  {
+    id: 'dinastia_reconstruccion',
+    title: 'Reconstrucción de la Era',
+    tagline: 'Cinturones vacantes y nuevo proyecto',
+    difficultyLabel: 'Estratégico',
+    description:
+      'Una reestructuración total deja todos los títulos vacantes para que corones una nueva generación con vestidor motivado (+8 moral) y relaciones neutrales.',
+    companyMode: 'oficial',
+    difficulty: 'normal',
+    startingBudgetTier: 'medio',
+    rosterQuality: 'equilibrado',
+    campaignLength: 48,
+    vacantTitlesStart: true,
+    womensDivisionStart: 'abierta',
+    startingInfraTier: 'local',
+    highlights: ['Títulos vacantes', 'Moral +8 · Renovación', 'Objetivo: 48 semanas'],
+    effects: {
+      budgetMult: 1.0,
+      prestigeDelta: -2,
+      fansMult: 0.95,
+      moraleDelta: 8,
+      initialRivalryHeat: 58,
+      urgentContractsCount: 0,
+      urgentContractWeeks: 0,
+      initialRelationDelta: 0,
+      objectiveSummary: 'Coronar a todos los nuevos campeones antes de la semana 8 y cerrar la temporada 1.',
+      failConditionSummary: 'Dejar el campeonato principal vacante demasiado tiempo o caer en deuda.',
+      winConditionSummary: 'Celebrar la Gala de Temporada con todos los cinturones defendidos y prestigio >= 60.',
+    },
   },
 ];
+
+export function getStartScenarioById(id?: StartScenarioId | null): StartScenarioPreset | null {
+  if (!id) return null;
+  return START_SCENARIOS.find((s) => s.id === id) ?? null;
+}
 
 export type AchievementCategory = 'shows' | 'titulos' | 'economia' | 'universo' | 'gestion';
 

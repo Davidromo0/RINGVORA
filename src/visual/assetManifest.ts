@@ -8,8 +8,8 @@ export interface FullBodyRenderEntry {
 }
 
 export const ASSET_MANIFEST = {
-  generatedFilesCount: 827,
-  totalAssetBytes: 30352134,
+  generatedFilesCount: 833,
+  totalAssetBytes: 30605099,
   logos: {
   "ca_maple": "/src/assets/images/logos/ca_maple.webp",
   "jp_nippon": "/src/assets/images/logos/jp_nippon.webp",
@@ -814,6 +814,21 @@ export const ASSET_MANIFEST = {
   "us_apex_r_27": {
     "full": "/src/assets/renders/full/us_apex_r_27.webp",
     "thumb": "/src/assets/renders/thumb/us_apex_r_27.webp",
+    "identityStatus": "approved"
+  },
+  "us_apex_r_4": {
+    "full": "/src/assets/renders/full/us_apex_r_4.webp",
+    "thumb": "/src/assets/renders/thumb/us_apex_r_4.webp",
+    "identityStatus": "approved"
+  },
+  "us_apex_r_5": {
+    "full": "/src/assets/renders/full/us_apex_r_5.webp",
+    "thumb": "/src/assets/renders/thumb/us_apex_r_5.webp",
+    "identityStatus": "approved"
+  },
+  "us_apex_r_7": {
+    "full": "/src/assets/renders/full/us_apex_r_7.webp",
+    "thumb": "/src/assets/renders/thumb/us_apex_r_7.webp",
     "identityStatus": "approved"
   },
   "us_ironclad_r_1": {

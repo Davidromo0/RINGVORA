@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.ringsidegm.app',
-  appName: 'RingSide GM',
+  appName: 'RingVora GM',
   webDir: 'dist',
   backgroundColor: '#0B0E14',
   android: {

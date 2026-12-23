@@ -1,6 +1,6 @@
 # Cómo generar el APK (Android) y el IPA (iOS) GRATIS y sin Mac
 
-**RingSide GM** está 100 % preparado con **Capacitor 9** y **GitHub Actions** para generar tanto un **`.apk` instalable en Android** como un **`.ipa` sin firma para iPhone/iPad**, **sin Mac, sin Android Studio y sin pagar nada**.
+**RingVora GM** (de **ROMVORA STUDIOS**) está 100 % preparado con **Capacitor 9** y **GitHub Actions** para generar tanto un **`.apk` instalable en Android** como un **`.ipa` sin firma para iPhone/iPad**, **sin Mac, sin Android Studio y sin pagar nada**.
 
 > **Consejo de costo $0:** Cuando subas este proyecto a GitHub, crea el repositorio como **Público (Public)** si quieres minutos **ilimitados y gratis** en GitHub Actions (incluidos los servidores `macos-latest` que compilan el `.ipa`). En repositorios privados también hay minutos gratis mensuales, pero macOS consume minutos más rápido (×10).
 
@@ -14,8 +14,8 @@
 4. Pulsa el botón **Run workflow** (arriba a la derecha).
 5. Deja `build_type` en **`debug`** y pulsa **Run workflow**.
 6. Espera ~5–8 minutos a que salga el check verde ✅.
-7. Entra a la ejecución terminada y abajo, en **Artifacts**, descarga **`ringside-gm-android-debug-apk`**.
-8. Descomprime el `.zip` → dentro está **`RingSideGM-debug.apk`**.
+7. Entra a la ejecución terminada y abajo, en **Artifacts**, descarga **`ringvora-gm-android-debug-apk`**.
+8. Descomprime el `.zip` → dentro está **`RingVoraGM-debug.apk`**.
 9. Pásalo a tu teléfono Android, tócalo para instalar (permite *Instalar apps desconocidas* si Android te lo pide) y ¡listo!
 
 > **¿Publicar en Google Play más adelante?** El mismo workflow soporta `release` (`.apk` y `.aab` firmado) si añades los *Secrets* `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD` en **Settings → Secrets and variables → Actions**.
@@ -28,8 +28,8 @@
 2. En el menú izquierdo selecciona **Build iOS IPA (Unsigned / Free)**.
 3. Pulsa **Run workflow** → **Run workflow**.
 4. Un servidor real de **macOS con Xcode** compilará tu proyecto Capacitor 9 (SPM) y empaquetará el archivo sin firma (unos ~8–12 minutos).
-5. Cuando termine con check verde ✅, baja a **Artifacts** y descarga **`ringside-gm-ios-unsigned-ipa`**.
-6. Descomprime el `.zip` → dentro está **`RingSideGM-unsigned.ipa`**.
+5. Cuando termine con check verde ✅, baja a **Artifacts** y descarga **`ringvora-gm-ios-unsigned-ipa`**.
+6. Descomprime el `.zip` → dentro está **`RingVoraGM-unsigned.ipa`**.
 
 ### Cómo instalar ese `.ipa` gratis en tu iPhone (desde Windows)
 
@@ -37,7 +37,7 @@ Como no tienes cuenta de pago de Apple (\$99/año), el `.ipa` se genera **sin fi
 
 - **Sideloadly (la más fácil en Windows):**
   1. Instala Sideloadly (gratis) y conecta tu iPhone por cable USB.
-  2. Arrastra `RingSideGM-unsigned.ipa` a Sideloadly.
+  2. Arrastra `RingVoraGM-unsigned.ipa` a Sideloadly.
   3. Pon tu Apple ID normal (gratis) y pulsa **Start**.
   4. En el iPhone ve a **Ajustes → General → VPN y gestión de dispositivos** y pulsa **Confiar** en tu perfil.
   5. En iOS 16+ activa **Ajustes → Privacidad y seguridad → Modo de desarrollador**.
@@ -76,7 +76,7 @@ npm run cap:sync:android
 npm run cap:sync:ios
 
 # Empaquetar HTML5 para itch.io en Windows (PowerShell)
-Compress-Archive -Path dist\* -DestinationPath ringside-gm-1.0.0-beta.1.zip -Force
+Compress-Archive -Path dist\* -DestinationPath ringvora-gm-1.0.0-beta.1.zip -Force
 ```
 
 > **Nota sobre `ios/` en Windows:** Windows no permite crear enlaces simbólicos sin privilegios de administrador, por lo que `npx cap sync ios` completa el enlazado SPM (`@capacitor/app` y `@capacitor/status-bar`) automáticamente dentro del runner **`macos-latest`** de GitHub Actions. No hace falta hacer nada manualmente.

@@ -77,72 +77,13 @@ export const GM_PORTRAIT_LIBRARY: GmPortraitEntry[] = [
     regions: ['MX', 'US'],
     archetype: 'Genio de Taquilla · Blazer con Solapa Dorada',
   },
-  {
-    id: 'gm_us_magnate',
-    label: 'Magnate Corporativo',
-    url: '/src/assets/images/portraits/manager_suit.webp',
-    gender: 'M',
-    regions: ['US', 'UK', 'CA'],
-    archetype: 'Hegemonía Global · Traje Ejecutivo',
-  },
-  {
-    id: 'gm_uk_queen',
-    label: 'Estratega Borgoña',
-    url: '/src/assets/images/portraits/woman_heel_burgundy.webp',
-    gender: 'F',
-    regions: ['UK', 'US', 'CA'],
-    archetype: 'Diplomacia y Negociación · Saco Borgoña',
-  },
-  {
-    id: 'gm_jp_elder',
-    label: 'Patriarca Puroresu',
-    url: '/src/assets/images/portraits/legend_watanabe_jp.webp',
-    gender: 'M',
-    regions: ['JP'],
-    archetype: 'Leyenda de Tokio · Disciplina Clásica',
-  },
-  {
-    id: 'gm_uk_lord',
-    label: 'Canciller Británico',
-    url: '/src/assets/images/portraits/legend_reginald_uk.webp',
-    gender: 'M',
-    regions: ['UK', 'CA'],
-    archetype: 'Catch Clásico · Porte Aristocrático',
-  },
-  {
-    id: 'gm_us_texan',
-    label: 'Capataz Sureño',
-    url: '/src/assets/images/portraits/legend_vance_us.webp',
-    gender: 'M',
-    regions: ['US'],
-    archetype: 'Vieja Escuela · Promotor Independiente',
-  },
-  {
-    id: 'gm_ca_tactician',
-    label: 'Ingeniero Técnico',
-    url: '/src/assets/images/portraits/euro_tactician.webp',
-    gender: 'M',
-    regions: ['CA', 'UK', 'US'],
-    archetype: 'Escuela Canadiense · Estrategia de Lona',
-  },
-  {
-    id: 'gm_showman',
-    label: 'Showman Mediático',
-    url: '/src/assets/images/portraits/showman_pompadour.webp',
-    gender: 'M',
-    regions: ['US', 'MX', 'CA'],
-    archetype: 'Espectáculo y Ratings · Gafas de Sol',
-  },
-  {
-    id: 'gm_mx_cometa',
-    label: 'Ícono Dorado',
-    url: '/src/assets/images/portraits/legend_cometa_mx.webp',
-    gender: 'M',
-    regions: ['MX'],
-    masked: true,
-    archetype: 'Ex-Luchador · Máscara Dorada Histórica',
-  },
 ];
+
+/** Strict quarantine check: only assets in GM_PORTRAIT_LIBRARY may be assigned to General Managers. */
+export function isExclusiveGmPortraitUrl(url?: string | null): boolean {
+  if (!url) return false;
+  return GM_PORTRAIT_LIBRARY.some((entry) => entry.url === url);
+}
 
 export const GM_SKIN_TONES: { hex: string; label: string }[] = [
   { hex: '#F5D0B5', label: 'Claro Cálido' },
@@ -619,7 +560,7 @@ export const PLAYER_GM_PRESETS: PlayerGmPreset[] = [
       managementStyle: 'diplomatico',
       bio: 'Estratega londinense que domina el arte de las cláusulas internacionales, cesiones limpias y el equilibrio financiero de promotoras históricas.',
       accentColor: '#B91C1C',
-      portraitUrl: '/src/assets/images/portraits/woman_heel_burgundy.webp',
+      portraitUrl: '/src/assets/images/gm_director_female_us_1797540363632.webp',
       avatar: {
         avatarId: 'gm_preset_eleanor',
         faceShape: 'angular',
@@ -691,7 +632,7 @@ export const PLAYER_GM_PRESETS: PlayerGmPreset[] = [
       managementStyle: 'espectaculo',
       bio: 'Maestro del micrófono y las activaciones comerciales. Transforma cualquier función semanal en un espectáculo de luces, taquilla llena y títulos memorables.',
       accentColor: '#F59E0B',
-      portraitUrl: '/src/assets/images/portraits/showman_pompadour.webp',
+      portraitUrl: '/src/assets/images/gm_brawler_boss_us_1797540365250.webp',
       avatar: {
         avatarId: 'gm_preset_johnny',
         faceShape: 'angular',
@@ -801,7 +742,7 @@ export const OFFICIAL_RIVAL_GMS: Record<string, RivalGmProfile> = {
     managementStyle: 'negociador',
     bio: 'Desde las torres corporativas de Nueva York dirige la hegemonía global de AWW fundada en 1984. Negocia con frialdad absoluta cada derecho televisivo y protege sus cinco campeonatos mundiales como activos estratégicos.',
     accentColor: '#E5A93C',
-    portraitUrl: '/src/assets/images/portraits/manager_suit.webp',
+    portraitUrl: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
     preferredFocus: 'espectaculo',
     avatar: {
       avatarId: 'gm_us_apex',
@@ -891,7 +832,7 @@ export const OFFICIAL_RIVAL_GMS: Record<string, RivalGmProfile> = {
     managementStyle: 'disciplinado',
     bio: 'Veterano promotor texano que fundó Lone Star Pro en Dallas en 2008 como cantera de pesos pesados y lucha territorial clásica. Exige respeto a la vieja escuela y construye estrellas desde abajo.',
     accentColor: '#EA580C',
-    portraitUrl: '/src/assets/images/portraits/legend_vance_us.webp',
+    portraitUrl: '/src/assets/images/gm_brawler_boss_us_1797540365250.webp',
     preferredFocus: 'caos',
     avatar: {
       avatarId: 'gm_us_lonestar',
@@ -1011,7 +952,7 @@ export const OFFICIAL_RIVAL_GMS: Record<string, RivalGmProfile> = {
     managementStyle: 'disciplinado',
     bio: 'Leyenda viviente del dojo de Tokio que preside Nippon Pro Spirit, estandarte japonés desde 1972. Respeta el espíritu de combate, las giras de intercambio serio y la jerarquía dentro del ring.',
     accentColor: '#3B82F6',
-    portraitUrl: '/src/assets/images/portraits/legend_watanabe_jp.webp',
+    portraitUrl: '/src/assets/images/gm_dojo_master_jp_1797540364638.webp',
     preferredFocus: 'tecnica',
     avatar: {
       avatarId: 'gm_jp_nippon',
@@ -1071,7 +1012,7 @@ export const OFFICIAL_RIVAL_GMS: Record<string, RivalGmProfile> = {
     managementStyle: 'diplomatico',
     bio: 'Estratega londinense al mando de Britannia Crown Wrestling, institución británica fundada en 1966. Combina modales aristocráticos con rigor táctico para preservar el catch clásico europeo.',
     accentColor: '#B91C1C',
-    portraitUrl: '/src/assets/images/portraits/legend_reginald_uk.webp',
+    portraitUrl: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
     preferredFocus: 'tecnica',
     avatar: {
       avatarId: 'gm_uk_britannia',
@@ -1101,7 +1042,7 @@ export const OFFICIAL_RIVAL_GMS: Record<string, RivalGmProfile> = {
     managementStyle: 'disciplinado',
     bio: 'Excampeón técnico de Toronto que encabeza Maple Leaf Grappling, legado canadiense nacido en 1978. Defiende la pureza de las sumisiones, el trato leal al talento y la diplomacia deportiva.',
     accentColor: '#EF4444',
-    portraitUrl: '/src/assets/images/portraits/euro_tactician.webp',
+    portraitUrl: '/src/assets/images/gm_dojo_master_jp_1797540364638.webp',
     preferredFocus: 'tecnica',
     avatar: {
       avatarId: 'gm_ca_maple',
@@ -1155,7 +1096,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'Voz de la Arena',
         gender: 'M',
         age: 42,
-        portraitUrl: '/src/assets/images/portraits/legend_cometa_mx.webp',
+        portraitUrl: '/src/assets/images/gm_masked_executive_mx_1797540362873.webp',
         style: 'visionario',
       },
     ],
@@ -1165,7 +1106,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'El Negociador de Red',
         gender: 'M',
         age: 49,
-        portraitUrl: '/src/assets/images/portraits/manager_suit.webp',
+        portraitUrl: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
         style: 'negociador',
       },
       {
@@ -1181,7 +1122,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'El Promotor del Ring',
         gender: 'M',
         age: 44,
-        portraitUrl: '/src/assets/images/portraits/showman_pompadour.webp',
+        portraitUrl: '/src/assets/images/gm_brawler_boss_us_1797540365250.webp',
         style: 'espectaculo',
       },
     ],
@@ -1199,7 +1140,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'Guardián del Puroresu',
         gender: 'M',
         age: 57,
-        portraitUrl: '/src/assets/images/portraits/legend_watanabe_jp.webp',
+        portraitUrl: '/src/assets/images/gm_dojo_master_jp_1797540364638.webp',
         style: 'diplomatico',
       },
     ],
@@ -1209,7 +1150,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'El Comisionado de Londres',
         gender: 'M',
         age: 53,
-        portraitUrl: '/src/assets/images/portraits/legend_reginald_uk.webp',
+        portraitUrl: '/src/assets/images/gm_promoter_mx_veteran_1797540364405.webp',
         style: 'diplomatico',
       },
       {
@@ -1217,7 +1158,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'La Estratega Real',
         gender: 'F',
         age: 38,
-        portraitUrl: '/src/assets/images/portraits/woman_heel_burgundy.webp',
+        portraitUrl: '/src/assets/images/gm_director_female_us_1797540363632.webp',
         style: 'negociador',
       },
     ],
@@ -1227,7 +1168,7 @@ export function generateInterimGmForCompany(params: {
         alias: 'El Maestro de Quebec',
         gender: 'M',
         age: 43,
-        portraitUrl: '/src/assets/images/portraits/euro_tactician.webp',
+        portraitUrl: '/src/assets/images/gm_dojo_master_jp_1797540364638.webp',
         style: 'disciplinado',
       },
       {

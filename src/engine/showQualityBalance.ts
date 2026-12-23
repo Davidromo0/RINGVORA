@@ -97,6 +97,102 @@ export function calculateCappedSegmentRivalryBoost(
  * Applies soft diminishing returns above `softCeilingStart` so passive high-OVR rosters
  * cannot brute-force 4.4★+ shows purely through inflated segment averages.
  */
+export type ShowQualityTier =
+  | 'clasico'
+  | 'bueno'
+  | 'solido'
+  | 'mediocre'
+  | 'malo'
+  | 'desastroso';
+
+export interface RematchEvaluationInput {
+  recentMatchesInWindow: number;
+  hasActiveRivalry: boolean;
+  rivalryHeat: number;
+  isPPV: boolean;
+  isTitleMatch: boolean;
+  isMainEvent: boolean;
+  changedStipulation: boolean;
+  hasStoryArc: boolean;
+}
+
+export interface RematchEvaluationResult {
+  ratingDelta: number;
+  countsAsExcessive: boolean;
+  highlight: string | null;
+}
+
+/**
+ * Narrative-aware rematch evaluation (§2):
+ * - Rewards justified rivalry rematches, title defenses, story arcs, and stipulation changes
+ *   instead of blindly punishing recurring feud matches.
+ * - Softens unmotivated repetition penalties so bad repetition still matters without wrecking ratings.
+ */
+export function evaluateRematchPenalty(input: RematchEvaluationInput): RematchEvaluationResult {
+  const count = Math.max(0, Math.floor(input.recentMatchesInWindow));
+  if (count === 0) {
+    return { ratingDelta: 0, countsAsExcessive: false, highlight: null };
+  }
+
+  const hotRivalry = input.hasActiveRivalry && input.rivalryHeat >= 60;
+  const warmRivalry = input.hasActiveRivalry && input.rivalryHeat >= 35;
+  const highStakes = input.isPPV || input.isTitleMatch || input.isMainEvent || input.hasStoryArc;
+
+  if (count === 1) {
+    if (hotRivalry || (warmRivalry && (highStakes || input.changedStipulation))) {
+      return { ratingDelta: 0, countsAsExcessive: false, highlight: null };
+    }
+    if (input.changedStipulation || input.isTitleMatch || input.hasStoryArc) {
+      return { ratingDelta: 0, countsAsExcessive: false, highlight: null };
+    }
+    if (warmRivalry) {
+      return {
+        ratingDelta: -0.04,
+        countsAsExcessive: false,
+        highlight: 'Revancha en desarrollo de rivalidad (-0.04★)',
+      };
+    }
+    return {
+      ratingDelta: -0.08,
+      countsAsExcessive: true,
+      highlight: 'Revancha inmediata sin suficiente construcción (-0.08★)',
+    };
+  }
+
+  // count >= 2 (3rd+ meeting in short window)
+  if (hotRivalry && (input.changedStipulation || input.isPPV || input.hasStoryArc)) {
+    return {
+      ratingDelta: -0.06,
+      countsAsExcessive: false,
+      highlight: 'Tercer capítulo de rivalidad candente (-0.06★ fatiga mínima)',
+    };
+  }
+  if (input.hasActiveRivalry) {
+    return {
+      ratingDelta: -0.12,
+      countsAsExcessive: true,
+      highlight: 'Cruce repetido dentro de rivalidad sin giro nuevo (-0.12★)',
+    };
+  }
+  return {
+    ratingDelta: -0.22,
+    countsAsExcessive: true,
+    highlight: 'Cruce repetido en exceso sin justificación narrativa (-0.22★)',
+  };
+}
+
+/**
+ * Classifies overall show rating into clear proportional consequence tiers (§2).
+ */
+export function classifyShowQualityTier(overallRating: number): ShowQualityTier {
+  if (overallRating >= 4.25) return 'clasico';
+  if (overallRating >= 3.4) return 'bueno';
+  if (overallRating >= 2.6) return 'solido';
+  if (overallRating >= 2.15) return 'mediocre';
+  if (overallRating >= 1.65) return 'malo';
+  return 'desastroso';
+}
+
 export function applyQualityCeilingCurve(rawBaseOverall: number, isPPV: boolean): number {
   const start = QUALITY_BALANCE_CAPS.softCeilingStart;
   const slope = QUALITY_BALANCE_CAPS.softCeilingSlope;

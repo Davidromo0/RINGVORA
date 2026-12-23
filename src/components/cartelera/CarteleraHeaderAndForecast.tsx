@@ -95,29 +95,69 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
   onOpenSpecialEvents,
 }) => {
   const [stingerOpen, setStingerOpen] = React.useState(false);
+  const autoShownKeyRef = React.useRef<string | null>(null);
   const urgentAlerts = (state.satisfactionAlerts ?? []).filter((a) => !a.resolved && a.urgent);
   const projectedPostShowCash = state.budget + expectedProfit;
   const marginPct = expectedRevenue > 0 ? Math.round((expectedProfit / expectedRevenue) * 100) : 0;
   const isPreDebut = state.history.length === 0;
   const eventCtx = getActiveShowEventContext(state);
+  const isSpecialOrPpv = isPPV || eventCtx.showType !== 'semanal';
   const eventBrandKey = resolveEventBrandKey({
     showType: eventCtx.showType,
     themeId: eventCtx.theme?.id,
   });
   const eventBrand = getEventBrand(eventBrandKey);
+  const editionNumber =
+    eventCtx.showType === 'magno_evento' || eventCtx.showType === 'aniversario'
+      ? Math.max(1, Math.ceil(state.week / 48))
+      : Math.max(1, Math.ceil(state.week / 4));
+  const calendarImportance =
+    eventCtx.showType === 'magno_evento'
+      ? 'Magno Evento del Año'
+      : eventCtx.showType === 'aniversario'
+      ? 'Gala de Aniversario'
+      : eventCtx.showType === 'gira_internacional'
+      ? 'Gira Internacional'
+      : eventCtx.showType === 'tematico'
+      ? 'Especial Temático'
+      : 'PPV Mensual Oficial';
   const roadInfo = getRoadToMagnoEvento(state);
   const magnoAchievedCount = roadInfo.cardPreview.pillars.filter((p) => p.achieved).length;
   const availableTitleShotsCount = (state.pendingTitleShots ?? []).filter(
     (s) => s.status === 'disponible'
   ).length;
 
+  // Automatically trigger the cinematic stinger ONCE per PPV/special edition before editing the card.
+  // Regular weekly shows NEVER auto-trigger. Re-renders or state updates inside the card NEVER replay it.
+  const ppvIntroKey = `${state.brand.managedCompanyId ?? state.brand.shortCode}:w${state.week}:${eventBrandKey}`;
+  React.useEffect(() => {
+    if (!isSpecialOrPpv) return;
+    if (autoShownKeyRef.current === ppvIntroKey) return;
+    let alreadySeen = false;
+    try {
+      const raw = window.sessionStorage.getItem('ringvora_seen_ppv_intros_v1');
+      const seenList: string[] = raw ? JSON.parse(raw) : [];
+      alreadySeen = seenList.includes(ppvIntroKey);
+      if (!alreadySeen) {
+        const nextList = [...seenList.slice(-24), ppvIntroKey];
+        window.sessionStorage.setItem('ringvora_seen_ppv_intros_v1', JSON.stringify(nextList));
+      }
+    } catch {
+      // sessionStorage may be unavailable in restricted contexts; ref still guards re-renders.
+    }
+    autoShownKeyRef.current = ppvIntroKey;
+    if (!alreadySeen) {
+      setStingerOpen(true);
+    }
+  }, [isSpecialOrPpv, ppvIntroKey]);
+
   return (
     <>
       {stingerOpen && (
         <EventStingerOverlay
           brandKey={eventBrandKey}
-          title={eventCtx.showType !== 'semanal' ? eventCtx.eventTitle : undefined}
-          subtitle={`Semana ${state.week} · ${eventCtx.city}, ${eventCtx.countryLabel}`}
+          title={eventCtx.showType !== 'semanal' ? eventCtx.eventTitle : `${state.brand.shortCode} · ${eventBrand.name}`}
+          subtitle={`Edición #${editionNumber} · ${calendarImportance} · ${eventCtx.city}, ${eventCtx.countryLabel}`}
           countryCode={eventCtx.activeTour?.country}
           onClose={() => setStingerOpen(false)}
         />
@@ -140,7 +180,7 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
           }
         >
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-            {eventCtx.showType !== 'semanal' && (
+            {isSpecialOrPpv && (
               <EventLogo
                 brandKey={eventBrandKey}
                 size="lg"
@@ -150,12 +190,10 @@ export const CarteleraHeaderAndForecast: React.FC<CarteleraHeaderAndForecastProp
               />
             )}
             <div className="min-w-0">
-              <div className={`text-xs font-medium mb-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 ${eventCtx.showType !== 'semanal' ? eventBrand.accentTextClass : 'text-[#E5A93C]'}`}>
+              <div className={`text-xs font-medium mb-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 ${isSpecialOrPpv ? eventBrand.accentTextClass : 'text-[#E5A93C]'}`}>
                 <span>
-                  {eventCtx.showType !== 'semanal'
-                    ? eventCtx.shortTag
-                    : isPPV
-                    ? 'Evento Especial PPV'
+                  {isSpecialOrPpv
+                    ? `${calendarImportance} · Edición #${editionNumber}`
                     : 'Show Semanal en Vivo'}
                   {' · '}Semana {state.week}
                   {' · '}

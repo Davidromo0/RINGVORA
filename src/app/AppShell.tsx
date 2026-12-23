@@ -96,7 +96,7 @@ const LazyViewFallback = <ViewSkeleton />;
 
 const LazyScreenFallback = (
   <div className="min-h-screen bg-[#0B0E14] text-slate-200 flex items-center justify-center p-6 text-sm">
-    Cargando RingSide GM...
+    Cargando RingVora GM...
   </div>
 );
 

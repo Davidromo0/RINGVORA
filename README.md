@@ -1,4 +1,5 @@
-# RingSide GM
+# RingVora GM — Wrestling Promotion Simulator
+**ROMVORA STUDIOS** · *Build your wrestling empire.*
 
 Simulador estratégico de **General Manager de lucha libre profesional** pensado para jugar en escritorio y móvil, 100 % local y compatible con instalación offline como **PWA**.
 
@@ -77,5 +78,5 @@ En el panel de itch.io:
 - `src/utils/`: Persistencia `IndexedDB`/`localStorage` (`saveManager.ts`), preferencias (`preferences.ts`), telemetría local opt-in (`telemetry.ts`), WebAudio (`audio.ts`), tarjetas PNG (`shareCard.ts`), PWA (`usePWAInstall.ts`) y rutas (`assets.ts`).
 
 <!-- STATS:START -->
-> **Estado real verificado:** 229/229 tests pasando · 11 promociones oficiales · 277 luchadores únicos en catálogo · 180/277 renders de cuerpo completo con identidad aprobada (13 rechazados en `_rejected/`).
+> **Estado real verificado:** 229/229 tests pasando · 11 promociones oficiales · 277 luchadores únicos en catálogo · 183/277 renders de cuerpo completo con identidad aprobada (13 rechazados en `_rejected/`).
 <!-- STATS:END -->

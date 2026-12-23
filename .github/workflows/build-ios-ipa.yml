@@ -70,8 +70,8 @@ jobs:
           PLIST="ios/App/App/Info.plist"
           APP_VER=$(node -p "require('./package.json').version.split('-')[0]")
           BUILD_NUM="${{ github.run_number }}"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'RingSide GM'" "$PLIST" || \
-            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 'RingSide GM'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'RingVora GM'" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 'RingVora GM'" "$PLIST"
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString '$APP_VER'" "$PLIST" || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion '$BUILD_NUM'" "$PLIST" || true
           /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST" || \
@@ -128,13 +128,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ipa-build/Payload" out-ipa
           cp -R "$APP_BUNDLE" "$RUNNER_TEMP/ipa-build/Payload/"
           cd "$RUNNER_TEMP/ipa-build"
-          zip -r -y "$GITHUB_WORKSPACE/out-ipa/RingSideGM-unsigned.ipa" Payload
-          ls -lh "$GITHUB_WORKSPACE/out-ipa/RingSideGM-unsigned.ipa"
+          zip -r -y "$GITHUB_WORKSPACE/out-ipa/RingVoraGM-unsigned.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/out-ipa/RingVoraGM-unsigned.ipa"
 
       - name: Upload Unsigned IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ringside-gm-ios-unsigned-ipa
-          path: out-ipa/RingSideGM-unsigned.ipa
+          name: ringvora-gm-ios-unsigned-ipa
+          path: out-ipa/RingVoraGM-unsigned.ipa
           retention-days: 30
           if-no-files-found: error

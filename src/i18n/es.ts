@@ -83,7 +83,7 @@ export const es = {
   'settings.tutorial.replay': 'Repetir tutorial interactivo',
 
   'settings.pwa.title': 'Aplicación y Modo Offline',
-  'settings.pwa.desc': 'Instala RingSide GM como app nativa y juega sin conexión',
+  'settings.pwa.desc': 'Instala RingVora GM como app nativa y juega sin conexión',
   'settings.pwa.offline': 'Sin conexión',
   'settings.pwa.installed': 'Instalada',
   'settings.pwa.install': 'Instalar App',
@@ -125,7 +125,7 @@ export const es = {
   'settings.about.creditsBody': 'Simulador táctico de General Manager de lucha libre profesional. Motor económico, IA de ligas rivales, sistema de negociaciones y estética Broadcast TV diseñados para juego rápido en escritorio y móvil.',
 
   // Tutorial Overlay
-  'tutorial.ariaLabel': 'Tutorial interactivo de RingSide GM',
+  'tutorial.ariaLabel': 'Tutorial interactivo de RingVora GM',
   'tutorial.badge': 'Guía Rápida · Paso {current} de {total}',
   'tutorial.skip': 'Saltar tutorial',
   'tutorial.prev': 'Anterior',

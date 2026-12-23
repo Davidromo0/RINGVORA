@@ -645,6 +645,70 @@ export interface CompanySwitchEvaluation {
   reason: string;
 }
 
+export interface GmCareerOffer {
+  leagueId: string;
+  leagueName: string;
+  shortCode: string;
+  country: string;
+  prestige: number;
+  budget: number;
+  interestScore: number;
+  tierLabel: 'Oferta Prioritaria' | 'Oferta Formal' | 'Negociación Abierta';
+  reason: string;
+  minReputation: number;
+}
+
+/**
+ * Generates proactive incoming GM job offers from rival promotions based on real career merit (§4):
+ * reputation, recent show quality, profitability, tenure experience, and diplomatic relations.
+ */
+export function generateGmCareerOffers(state: CareerState): GmCareerOffer[] {
+  const gm = state.gm ?? createPresetPlayerGm({ nationality: state.brand.country });
+  const totalShows = state.history.length;
+  const recentShows = state.history.slice(-6);
+  const avgRecentRating =
+    recentShows.length > 0
+      ? recentShows.reduce((s, r) => s + r.overallRating, 0) / recentShows.length
+      : 0;
+  const weeksInCurrent = state.week - (state.gmLastSwitchWeek ?? 1);
+  if (weeksInCurrent < 12 || totalShows < 8) return [];
+
+  const offers: GmCareerOffer[] = [];
+  for (const lig of state.leagues) {
+    if (lig.status === 'cerrada' || lig.status === 'fusionada') continue;
+    const rel = (state.gmLeagueRelations ?? {})[lig.id]?.score ?? 0;
+    const ev = evaluateCompanySwitchEligibility(state, lig);
+    const interest = Math.round(
+      gm.reputation * 0.45 +
+        avgRecentRating * 10 +
+        Math.min(18, totalShows * 0.35) +
+        rel * 0.28 +
+        (state.budget >= 400000 ? 6 : 0) -
+        Math.max(0, lig.prestige - state.prestige) * 0.45
+    );
+    if (ev.allowed && interest >= 58) {
+      offers.push({
+        leagueId: lig.id,
+        leagueName: lig.name,
+        shortCode: lig.shortCode,
+        country: lig.country,
+        prestige: lig.prestige,
+        budget: lig.budget,
+        interestScore: clamp(interest, 0, 100),
+        tierLabel:
+          interest >= 78
+            ? 'Oferta Prioritaria'
+            : interest >= 68
+            ? 'Oferta Formal'
+            : 'Negociación Abierta',
+        reason: `${lig.name} valora tu media reciente de ${avgRecentRating.toFixed(2)}★ y ${totalShows} shows emitidos.`,
+        minReputation: ev.minReputation,
+      });
+    }
+  }
+  return offers.sort((a, b) => b.interestScore - a.interestScore).slice(0, 3);
+}
+
 export function evaluateCompanySwitchEligibility(
   state: CareerState,
   targetLeague: RivalPromotion
@@ -652,27 +716,52 @@ export function evaluateCompanySwitchEligibility(
   const gm = state.gm ?? createPresetPlayerGm({ nationality: state.brand.country });
   const bonuses = getGmGameplayBonuses(gm);
   const relationScore = (state.gmLeagueRelations ?? {})[targetLeague.id]?.score ?? 0;
+  const weeksInCurrent = state.week - (state.gmLastSwitchWeek ?? 1);
+  const totalShows = state.history.length;
+  const recentShows = state.history.slice(-4);
+  const avgRecentRating =
+    recentShows.length > 0
+      ? recentShows.reduce((s, r) => s + r.overallRating, 0) / recentShows.length
+      : 0;
 
-  // Cooldown check: minimum 2 weeks between voluntary switches unless forced
-  if (state.gmLastSwitchWeek && state.week - state.gmLastSwitchWeek < 2) {
+  // §4 Strict contract commitment: minimum 12 weeks before voluntary switch
+  const minCommitmentWeeks = 12;
+  const minReputation = clamp(
+    Math.round(targetLeague.prestige * 0.94 - relationScore * 0.18 - bonuses.switchReputationBonus * 0.65),
+    35,
+    95
+  );
+  const effectiveScore = Math.round(
+    gm.reputation +
+      bonuses.switchReputationBonus * 0.4 +
+      relationScore * 0.15 +
+      (avgRecentRating >= 3.5 ? 5 : avgRecentRating > 0 && avgRecentRating < 2.2 ? -6 : 0)
+  );
+
+  if (weeksInCurrent < minCommitmentWeeks) {
     return {
       allowed: false,
-      minReputation: Math.max(25, targetLeague.prestige - 12),
-      effectiveScore: gm.reputation,
+      minReputation,
+      effectiveScore,
       relationScore,
-      fitLabel: 'Periodo de adaptación',
-      reason: `Debes dirigir al menos 2 semanas en tu empresa actual antes de volver a cambiar de promotora.`,
+      fitLabel: 'Compromiso vigente',
+      reason: `Tienes contrato vigente con ${state.brand.shortCode}. Debes cumplir al menos ${minCommitmentWeeks} semanas en el puesto (faltan ${minCommitmentWeeks - weeksInCurrent}).`,
     };
   }
 
-  const minReputation = clamp(
-    Math.round(targetLeague.prestige * 0.88 - relationScore * 0.22 - bonuses.switchReputationBonus),
-    20,
-    92
-  );
-  const effectiveScore = Math.round(gm.reputation + bonuses.switchReputationBonus * 0.5 + relationScore * 0.15);
+  // Prevent escaping debt/bankruptcy without proving competence first
+  if (state.budget < 0 && gm.reputation < minReputation + 8) {
+    return {
+      allowed: false,
+      minReputation: minReputation + 8,
+      effectiveScore,
+      relationScore,
+      fitLabel: 'Rechazo por crisis',
+      reason: `${targetLeague.shortCode} rechaza tu solicitud mientras tu empresa actual esté en números rojos. Estabiliza las finanzas primero.`,
+    };
+  }
 
-  if (relationScore <= -60) {
+  if (relationScore <= -50) {
     return {
       allowed: false,
       minReputation,
@@ -683,6 +772,19 @@ export function evaluateCompanySwitchEligibility(
     };
   }
 
+  // Elite promotions require proven track record
+  const minShowsRequired = targetLeague.prestige >= 80 ? 16 : targetLeague.prestige >= 65 ? 8 : 4;
+  if (totalShows < minShowsRequired) {
+    return {
+      allowed: false,
+      minReputation,
+      effectiveScore,
+      relationScore,
+      fitLabel: 'Experiencia insuficiente',
+      reason: `${targetLeague.name} exige un historial mínimo de ${minShowsRequired} shows emitidos (tienes ${totalShows}).`,
+    };
+  }
+
   if (gm.reputation < minReputation) {
     return {
       allowed: false,
@@ -690,16 +792,16 @@ export function evaluateCompanySwitchEligibility(
       effectiveScore,
       relationScore,
       fitLabel: 'Reputación insuficiente',
-      reason: `La junta directiva de ${targetLeague.name} exige reputación ${minReputation}+ (tienes ${gm.reputation}). Mejora shows o relaciones diplomáticas.`,
+      reason: `La junta directiva de ${targetLeague.name} exige reputación ${minReputation}+ (tienes ${gm.reputation}). Mejora shows, rentabilidad o diplomacia.`,
     };
   }
 
   const fitLabel =
     relationScore >= 35
-      ? 'Invitación Prioritaria'
-      : gm.reputation >= targetLeague.prestige + 5
+      ? 'Oferta Prioritaria'
+      : gm.reputation >= targetLeague.prestige + 6
       ? 'Candidato Favorito'
-      : 'Elegible para Firma';
+      : 'Negociación Aprobada';
 
   return {
     allowed: true,
@@ -707,7 +809,7 @@ export function evaluateCompanySwitchEligibility(
     effectiveScore,
     relationScore,
     fitLabel,
-    reason: `La directiva de ${targetLeague.name} aprueba tu llegada inmediata como nuevo General Manager.`,
+    reason: `La junta de ${targetLeague.name} acepta tu incorporación tras validar tu trayectoria (${totalShows} shows, reputación ${gm.reputation}).`,
   };
 }
 
@@ -971,17 +1073,22 @@ export function switchPlayerCompany(
     peakRating: 0,
   };
 
-  // Update GM-League relations: add warm relation to outgoingCompany; keep map clean
+  // Update GM-League relations: leaving before 24 weeks creates mild board friction; later leaves stay warm.
+  const tenureWeeks = state.week - (state.gmLastSwitchWeek ?? 1);
+  const outgoingRelScore = tenureWeeks < 24 ? -18 : 28;
   const nextLeagueRelations = { ...(state.gmLeagueRelations ?? {}) };
   delete nextLeagueRelations[targetLeague.id];
   nextLeagueRelations[outgoingCompany.id] = {
     leagueId: outgoingCompany.id,
     gmId: outgoingGm.id,
     gmName: outgoingGm.name,
-    score: 38,
-    status: getGmLeagueRelationStatus(38),
+    score: outgoingRelScore,
+    status: getGmLeagueRelationStatus(outgoingRelScore),
     lastActionWeek: state.week,
-    notes: `Dejaste ${outgoingCompany.shortCode} en buenos términos para emprender un nuevo reto.`,
+    notes:
+      tenureWeeks < 24
+        ? `Tu salida prematura tras ${tenureWeeks} semanas generó molestia en la directiva de ${outgoingCompany.shortCode}.`
+        : `Cerraste un ciclo sólido en ${outgoingCompany.shortCode} para emprender un nuevo reto.`,
   };
 
   const nextWrestlerRelations = buildInitialGmWrestlerRelations(

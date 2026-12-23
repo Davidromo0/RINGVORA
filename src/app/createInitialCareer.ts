@@ -6,6 +6,7 @@ import { FREE_AGENT_POOL, INITIAL_RETIRED_LEGENDS, buildStarterRosterForConfig }
 import { ensureWrestlerCareerData } from '../engine/careerHistory';
 import { seedInitialFactionsForPromotion } from '../engine/factionsSystem';
 import { buildInitialGmLeagueRelations, buildInitialGmWrestlerRelations } from '../engine/gmSystem';
+import { getStartScenarioById } from '../engine/metaGame';
 import { seedInitialRivalStories } from '../engine/rivalAI';
 import { DEFAULT_FACILITIES, seedInitialAcademyProspects } from '../engine/scoutingSystem';
 import {
@@ -57,10 +58,26 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
   );
 
   const isTakeover = Boolean(brand.managedCompanyId);
+  // Strictly isolate takeover scenarios: custom creation mode NEVER applies any scenario effects.
+  const activeScenario = isTakeover ? getStartScenarioById(brand.startScenarioId) : null;
+  const fx = activeScenario?.effects;
+
   const baseStartingBudget = isTakeover ? eco.playerBudget : qualityCfg.startingBudget;
-  const startingBudget = calculateStartingBudget(baseStartingBudget, brand.startingBudgetTier);
-  const startingFans = isTakeover ? eco.playerFans : qualityCfg.startingFans;
-  const startingPrestige = isTakeover ? eco.playerPrestige : qualityCfg.startingPrestige;
+  const startingBudget = Math.max(
+    45000,
+    Math.round(
+      calculateStartingBudget(baseStartingBudget, brand.startingBudgetTier) *
+        (fx?.budgetMult ?? 1)
+    )
+  );
+  const startingFans = Math.max(
+    8000,
+    Math.round((isTakeover ? eco.playerFans : qualityCfg.startingFans) * (fx?.fansMult ?? 1))
+  );
+  const startingPrestige = Math.max(
+    18,
+    Math.min(100, (isTakeover ? eco.playerPrestige : qualityCfg.startingPrestige) + (fx?.prestigeDelta ?? 0))
+  );
 
   enforceUniqueAvatarsAndPhotos([
     eco.playerRoster,
@@ -96,9 +113,34 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
     gm: initialGm,
   };
 
-  const hydratedInitialRoster = eco.playerRoster.map((w) =>
-    ensureWrestlerCareerData(w, 'player', initialBrand.name, 1)
-  );
+  const hydratedInitialRoster = eco.playerRoster.map((w) => {
+    const base = ensureWrestlerCareerData(w, 'player', initialBrand.name, 1);
+    if (!fx) return base;
+    return {
+      ...base,
+      morale: Math.max(25, Math.min(100, base.morale + fx.moraleDelta)),
+    };
+  });
+  // Apply urgent contract expirations on top stars for takeover scenarios (e.g. Rescate del Gigante)
+  if (fx && fx.urgentContractsCount > 0) {
+    const topIds = [...hydratedInitialRoster]
+      .sort((a, b) => b.ovr - a.ovr)
+      .slice(0, fx.urgentContractsCount)
+      .map((w) => w.id);
+    for (let i = 0; i < hydratedInitialRoster.length; i++) {
+      if (topIds.includes(hydratedInitialRoster[i].id)) {
+        const w = hydratedInitialRoster[i];
+        hydratedInitialRoster[i] = {
+          ...w,
+          contractWeeks: Math.min(w.contractWeeks, fx.urgentContractWeeks),
+          contract: {
+            ...w.contract,
+            expiryWeek: Math.min(w.contract.expiryWeek, 1 + fx.urgentContractWeeks),
+          },
+        };
+      }
+    }
+  }
   const seededPlayerFactions = seedInitialFactionsForPromotion(
     'player',
     initialBrand.name,
@@ -128,7 +170,16 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
     screen: 'PLAYING',
     brand: initialBrand,
     gm: initialGm,
-    gmLeagueRelations: buildInitialGmLeagueRelations(initialGm, hydratedSeededLeagues, 1),
+    gmLeagueRelations: (() => {
+      const base = buildInitialGmLeagueRelations(initialGm, hydratedSeededLeagues, 1);
+      if (!fx || fx.initialRelationDelta === 0) return base;
+      const adjusted = { ...base };
+      for (const k of Object.keys(adjusted)) {
+        const nextScore = Math.max(-90, Math.min(90, adjusted[k].score + fx.initialRelationDelta));
+        adjusted[k] = { ...adjusted[k], score: nextScore };
+      }
+      return adjusted;
+    })(),
     gmWrestlerRelations: buildInitialGmWrestlerRelations(
       initialGm,
       seededPlayerFactions.roster,
@@ -196,17 +247,34 @@ export function createInitialCareer(brand: BrandConfig): CareerState {
               id: 'riv_initial_1',
               wrestlerAId: initialRivA,
               wrestlerBId: initialRivB,
-              heat: 45,
+              heat: fx?.initialRivalryHeat ?? 45,
               weeksActive: 1,
               resolved: false,
               titleInvolved: !brand.vacantTitlesStart,
-              originNote: 'Disputa por la cima de la promoción',
+              originNote: activeScenario
+                ? `${activeScenario.title}: disputa inicial clave para el futuro de la empresa.`
+                : 'Disputa por la cima de la promoción',
             },
           ]
         : [],
     pairEncounters: {},
     leagues: hydratedSeededLeagues,
-    worldNews: seedInitialWorldNews(brand.country, hydratedSeededLeagues, freeAgents, 1),
+    worldNews: activeScenario
+      ? [
+          {
+            id: `wn_scenario_${activeScenario.id}_1`,
+            week: 1,
+            leagueId: 'player',
+            leagueName: initialBrand.name,
+            country: initialBrand.country,
+            scope: 'internacional',
+            category: 'oportunidad',
+            headline: `${activeScenario.title}: ${initialGm.name} asume el mando de ${initialBrand.shortCode}`,
+            detail: `${activeScenario.description} Objetivo: ${activeScenario.effects.objectiveSummary}`,
+          },
+          ...seedInitialWorldNews(brand.country, hydratedSeededLeagues, freeAgents, 1),
+        ]
+      : seedInitialWorldNews(brand.country, hydratedSeededLeagues, freeAgents, 1),
     womensDivisionUnlocked: eco.womensDivisionUnlocked,
     activeLoans: [],
     preContracts: [],

@@ -1046,5 +1046,23 @@
     "status": "approved",
     "note": "Unique portrait portraits/headshot_w_9.webp + matching full-body render: British-Spanish tactician, goatee, sky-blue/black compression rashguard & tights, clean cutout.",
     "updatedAt": "2026-12-20T21:37:43.258Z"
+  },
+  "us_apex_r_4": {
+    "id": "us_apex_r_4",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/mp_17.webp: hombre afroamericano, fade corto, perilla recortada, chaleco tactico caqui, pantalon cargo carbon, rodilleras y botas.",
+    "updatedAt": "2026-12-22T23:37:30.540Z"
+  },
+  "us_apex_r_5": {
+    "id": "us_apex_r_5",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/wj_35.webp: mujer atletica, cresta morada con laterales rapados, maquillaje morado, top negro/morado moteado, mallas y botas a juego.",
+    "updatedAt": "2026-12-22T23:37:30.540Z"
+  },
+  "us_apex_r_7": {
+    "id": "us_apex_r_7",
+    "status": "approved",
+    "note": "Coincidencia exacta con roster_portraits/mp_07.webp: powerhouse calvo con barba espesa, torso muscular, trusa negra/gris con ribete plateado, vendas blancas y botas negras.",
+    "updatedAt": "2026-12-22T23:37:30.540Z"
   }
 }

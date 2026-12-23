@@ -1400,6 +1400,7 @@ export interface BrandConfig {
   womensDivisionStart?: 'auto' | 'abierta' | 'cerrada';
   startingInfraTier?: 'local' | 'teatro';
   startingSponsorId?: string;
+  startScenarioId?: 'rescate_gigante' | 'potencia_exigente' | 'dinastia_reconstruccion';
   gm?: GmProfile;
 }
 

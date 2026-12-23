@@ -846,6 +846,96 @@ const PRESS_CONFERENCE_SCRIPTS: {
       },
     ],
   },
+  {
+    title: 'Careo Verbal en Vivo: Tensión Antes de la Campana',
+    subtitle: 'Las figuras del evento estelar se encuentran cara a cara durante la emisión promocional previa al PPV.',
+    options: [
+      {
+        label: 'Aprobar firma de contrato respetuosa',
+        tone: 'respetuoso',
+        quote: '"El respeto se gana entre las cuerdas y la afición merece un duelo puro."',
+        fansDelta: 1400,
+        rivalRelationDelta: 4,
+        rivalryHeatDelta: 8,
+      },
+      {
+        label: 'Permitir desafío sin filtros',
+        tone: 'provocador',
+        quote: '"No hay seguridad suficiente cuando el orgullo y el oro están en juego."',
+        fansDelta: 2900,
+        rivalRelationDelta: -4,
+        rivalryHeatDelta: 18,
+      },
+      {
+        label: 'Convertirlo en campaña viral de patrocinio',
+        tone: 'corporativo',
+        quote: '"Llevamos el espectáculo al prime time con respaldo récord de socios."',
+        fansDelta: 1200,
+        rivalRelationDelta: 3,
+        rivalryHeatDelta: 9,
+      },
+    ],
+  },
+  {
+    title: 'Festival de Aficionados en la Ciudad Anfitriona',
+    subtitle: 'La ciudad sede recibe actividades comunitarias, firmas, entrevistas y una aparición sorpresa previa al PPV.',
+    options: [
+      {
+        label: 'Encuentro abierto y firmas de autógrafos',
+        tone: 'respetuoso',
+        quote: '"Sin la ciudad y su gente no existe ninguna noche histórica."',
+        fansDelta: 1900,
+        rivalRelationDelta: 5,
+        rivalryHeatDelta: 6,
+      },
+      {
+        label: 'Irrumpir con un reto abierto en el escenario',
+        tone: 'provocador',
+        quote: '"Quien se crea listo para esta arena, que suba ahora mismo."',
+        fansDelta: 2500,
+        rivalRelationDelta: -3,
+        rivalryHeatDelta: 15,
+      },
+      {
+        label: 'Presentar anuncio corporativo y nueva gira',
+        tone: 'corporativo',
+        quote: '"Este fin de semana marca el inicio de nuestra expansión internacional."',
+        fansDelta: 1250,
+        rivalRelationDelta: 6,
+        rivalryHeatDelta: 7,
+      },
+    ],
+  },
+  {
+    title: 'Mesa Redonda con la Prensa Especializada',
+    subtitle: 'Analistas y críticos debaten el conflicto de vestidores y el peso de los títulos en juego.',
+    options: [
+      {
+        label: 'Reconocer el mérito del vestidor',
+        tone: 'respetuoso',
+        quote: '"Cada atleta de esta cartelera se ha ganado su lugar a pulso."',
+        fansDelta: 1300,
+        rivalRelationDelta: 5,
+        rivalryHeatDelta: 7,
+      },
+      {
+        label: 'Responder con polémica a los críticos',
+        tone: 'provocador',
+        quote: '"Si creen que es fácil llenar una arena, que se suban a intentarlo."',
+        fansDelta: 2350,
+        rivalRelationDelta: -6,
+        rivalryHeatDelta: 14,
+      },
+      {
+        label: 'Revelar incentivos de taquilla y patrocinadores',
+        tone: 'corporativo',
+        quote: '"El crecimiento en audiencia y rentabilidad habla por sí solo."',
+        fansDelta: 1050,
+        rivalRelationDelta: 3,
+        rivalryHeatDelta: 8,
+      },
+    ],
+  },
 ];
 
 export function generatePpvPressConference(state: CareerState): PpvPressConference | null {
@@ -853,11 +943,18 @@ export function generatePpvPressConference(state: CareerState): PpvPressConferen
   if ((state.pressConferenceResolvedWeeks ?? []).includes(state.week)) return null;
   const scriptIdx = Math.floor(state.week / 4 - 1) % PRESS_CONFERENCE_SCRIPTS.length;
   const script = PRESS_CONFERENCE_SCRIPTS[(scriptIdx + PRESS_CONFERENCE_SCRIPTS.length) % PRESS_CONFERENCE_SCRIPTS.length];
+  const topRiv = state.rivalries.find((r) => !r.resolved);
+  const nameA = topRiv ? state.roster.find((w) => w.id === topRiv.wrestlerAId)?.name : undefined;
+  const nameB = topRiv ? state.roster.find((w) => w.id === topRiv.wrestlerBId)?.name : undefined;
+  const contextSuffix =
+    nameA && nameB
+      ? ` Foco especial en ${nameA} vs ${nameB} (${state.brand.city}).`
+      : ` Sede confirmada: ${state.brand.city}.`;
   return {
     id: `press_w${state.week}`,
     week: state.week,
     title: script.title,
-    subtitle: script.subtitle,
+    subtitle: `${script.subtitle}${contextSuffix}`,
     options: [
       { id: 'opt_respetuoso', ...script.options[0] },
       { id: 'opt_provocador', ...script.options[1] },
@@ -906,15 +1003,37 @@ export function resolvePpvPressConference(
       : r
   );
 
-  const summaryText = `Declaración "${chosen.label}": +${chosen.fansDelta.toLocaleString('es-ES')} fans, ${
+  // Real multi-system consequences tailored to the chosen build-up tone:
+  const sponsorCashBonus =
+    chosen.tone === 'corporativo' ? 18000 : chosen.tone === 'respetuoso' ? 6000 : 0;
+  const moraleDelta =
+    chosen.tone === 'respetuoso' ? 4 : chosen.tone === 'provocador' ? -1 : 2;
+  const ratingModDelta =
+    chosen.tone === 'provocador' ? 0.08 : chosen.tone === 'respetuoso' ? 0.05 : 0.03;
+  const crowdModDelta =
+    chosen.tone === 'provocador' ? 0.08 : chosen.tone === 'corporativo' ? 0.05 : 0.04;
+  const prestigeDelta = chosen.fansDelta >= 2400 || chosen.tone === 'corporativo' ? 1 : 0;
+
+  const nextRoster =
+    moraleDelta !== 0
+      ? state.roster.map((w) => shiftWrestlerMorale(w, moraleDelta, 12, 100))
+      : state.roster;
+
+  const cashPart = sponsorCashBonus > 0 ? `, +$${sponsorCashBonus.toLocaleString('es-ES')} patrocinio` : '';
+  const summaryText = `Acción "${chosen.label}": +${chosen.fansDelta.toLocaleString('es-ES')} fans, ${
     chosen.rivalRelationDelta >= 0 ? '+' : ''
-  }${chosen.rivalRelationDelta} relación con rivales, +${chosen.rivalryHeatDelta}% calor del feudo principal.`;
+  }${chosen.rivalRelationDelta} relación con rivales, +${chosen.rivalryHeatDelta}% calor, +${ratingModDelta.toFixed(2)}★ próx. show${cashPart}.`;
 
   return {
     ok: true,
     nextState: {
       ...state,
+      budget: state.budget + sponsorCashBonus,
       fans: Math.max(1000, state.fans + chosen.fansDelta),
+      prestige: Math.min(100, state.prestige + prestigeDelta),
+      roster: nextRoster,
+      nextShowRatingMod: Number(Math.min(0.45, (state.nextShowRatingMod ?? 0) + ratingModDelta).toFixed(2)),
+      nextShowCrowdMod: Number(Math.min(0.35, (state.nextShowCrowdMod ?? 0) + crowdModDelta).toFixed(2)),
       gmLeagueRelations: nextRelations,
       rivalries: nextRivalries,
       pressConferenceResolvedWeeks: Array.from(

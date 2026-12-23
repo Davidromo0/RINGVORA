@@ -85,7 +85,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.tutorial.replay': 'Replay interactive tutorial',
 
   'settings.pwa.title': 'App & Offline Mode',
-  'settings.pwa.desc': 'Install RingSide GM as a native app and play offline',
+  'settings.pwa.desc': 'Install RingVora GM as a native app and play offline',
   'settings.pwa.offline': 'Offline',
   'settings.pwa.installed': 'Installed',
   'settings.pwa.install': 'Install App',
@@ -127,7 +127,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.about.creditsBody': 'Tactical pro-wrestling General Manager simulator. Economic engine, rival league AI, negotiations system and Broadcast TV presentation built for fast desktop and mobile play.',
 
   // Tutorial Overlay
-  'tutorial.ariaLabel': 'Interactive RingSide GM tutorial',
+  'tutorial.ariaLabel': 'Interactive RingVora GM tutorial',
   'tutorial.badge': 'Quick Guide · Step {current} of {total}',
   'tutorial.skip': 'Skip tutorial',
   'tutorial.prev': 'Previous',

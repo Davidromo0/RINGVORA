@@ -269,7 +269,7 @@ export const NoticiasView: React.FC<NoticiasViewProps> = ({
         <div>
           <div className="text-xs font-medium text-[#E5A93C] mb-1 flex items-center gap-1.5">
             <Newspaper className="w-3.5 h-3.5" />
-            Redacción RingSide Press · Edición Semana {state.week}
+            Redacción RingVora Press · Edición Semana {state.week}
           </div>
           <h1 className="font-display font-bold text-3xl text-white tracking-tight">
             Noticias del Circuito Mundial

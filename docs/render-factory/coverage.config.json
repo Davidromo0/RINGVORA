@@ -1,8 +1,8 @@
 {
-  "minApprovedRenders": 180,
-  "minApprovedPercent": 64.9,
+  "minApprovedRenders": 183,
+  "minApprovedPercent": 66.0,
   "releaseRequiredPercent": 100,
   "maxFullBytes": 460800,
   "maxThumbBytes": 92160,
-  "notes": "Baseline real verificado en disco: 180/277 renders aprobados (64.98%; 13 rechazados archivados en _rejected/; 0 mismatch)."
+  "notes": "Baseline real verificado en disco: 183/277 renders aprobados (66.06%; +3 nuevos: us_apex_r_4, us_apex_r_5, us_apex_r_7; 13 rechazados archivados en _rejected/; 0 mismatch)."
 }

@@ -115,7 +115,7 @@ export function downloadLegacyShareCardPng(state: CareerState, report: SeasonGal
   // Footer
   ctx.fillStyle = '#64748B';
   ctx.font = '500 16px system-ui, sans-serif';
-  ctx.fillText('RingSide GM — Crónica de Carrera', 60, 582);
+  ctx.fillText('RingVora GM — ROMVORA STUDIOS', 60, 582);
 
   const link = document.createElement('a');
   const safeCode = (state.brand.shortCode || 'rsgm').toLowerCase().replace(/[^a-z0-9]/g, '');

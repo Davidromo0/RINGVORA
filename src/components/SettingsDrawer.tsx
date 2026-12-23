@@ -134,7 +134,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
       }
 
       const payload = {
-        app: 'RingSide GM',
+        app: 'RingVora GM',
         version: APP_VERSION,
         exportedAt: new Date().toISOString(),
         career: targetCareer,
@@ -146,7 +146,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
       const a = document.createElement('a');
       const slug = targetCareer.brand.shortCode.toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'gm';
       a.href = url;
-      a.download = `ringside-gm-${slug}-semana-${targetCareer.week}.json`;
+      a.download = `ringvora-gm-${slug}-semana-${targetCareer.week}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -799,7 +799,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-bold text-white text-sm">
                 <Info className="w-4 h-4 text-[#E5A93C]" />
-                <span>RingSide GM</span>
+                <span>RingVora GM</span>
               </div>
               <Badge tone="gold">{t('settings.about.version', { version: APP_VERSION })}</Badge>
             </div>

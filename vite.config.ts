@@ -56,10 +56,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: './',
-          name: 'RingSide GM — Simulador de Lucha Libre',
-          short_name: 'RingSide GM',
+          name: 'RingVora GM — Wrestling Promotion Simulator',
+          short_name: 'RingVora GM',
           description:
-            'Simulador estratégico de General Manager de lucha libre profesional. Dirige tu empresa, ficha estrellas y domina la audiencia.',
+            'ROMVORA STUDIOS presenta RingVora GM. Build your wrestling empire: dirige tu promotora, ficha estrellas, reserva grandes PPV y domina la audiencia.',
           lang: 'es',
           theme_color: '#0B0E14',
           background_color: '#0B0E14',

@@ -51,6 +51,7 @@ interface WizardViewProps {
   savedBrandName?: string;
   savedWeek?: number;
   companyMode: 'oficial' | 'propia';
+  selectedScenarioId: StartScenarioId | null;
   setupStep: 'empresa' | 'gm' | 'dificultad';
   countryFilter: 'ALL' | CountryCode;
   filteredCompanies: RivalPromotion[];
@@ -93,6 +94,7 @@ interface WizardViewProps {
   onOpenSavedGames?: () => void;
   onLaunchCareer: () => void;
   onChangeCompanyMode: (mode: 'oficial' | 'propia') => void;
+  onSelectScenario: (id: StartScenarioId | null) => void;
   onChangeSetupStep: (step: 'empresa' | 'gm' | 'dificultad') => void;
   onChangeCountryFilter: (filter: 'ALL' | CountryCode) => void;
   onSelectOfficial: (id: string) => void;
@@ -126,6 +128,7 @@ export const WizardView: React.FC<WizardViewProps> = ({
   savedBrandName,
   savedWeek,
   companyMode,
+  selectedScenarioId,
   setupStep,
   countryFilter,
   filteredCompanies,
@@ -168,6 +171,7 @@ export const WizardView: React.FC<WizardViewProps> = ({
   onOpenSavedGames,
   onLaunchCareer,
   onChangeCompanyMode,
+  onSelectScenario,
   onChangeSetupStep,
   onChangeCountryFilter,
   onSelectOfficial,
@@ -208,10 +212,10 @@ export const WizardView: React.FC<WizardViewProps> = ({
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-[#E5A93C]">
-              <span>RingSide GM</span>
+              <span>RingVora GM</span>
               <span className="text-slate-500" aria-hidden="true">·</span>
               <span className="text-slate-300 font-medium normal-case tracking-normal">
-                Simulador Ejecutivo de Lucha Libre
+                ROMVORA STUDIOS · Wrestling Promotion Simulator
               </span>
             </div>
             <h1 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white mt-0.5">
@@ -229,7 +233,13 @@ export const WizardView: React.FC<WizardViewProps> = ({
               className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0B0E14]/90 hover:bg-[#1B2230] border border-white/15 hover:border-[#E5A93C]/50 text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-4 h-4 text-[#E5A93C]" />
-              <span>{wizardReturnView === 'intro' ? 'Volver a introducción' : 'Volver a empresas'}</span>
+              <span>
+                {wizardReturnView === 'menu'
+                  ? 'Volver al menú'
+                  : wizardReturnView === 'intro'
+                  ? 'Volver a introducción'
+                  : 'Volver a empresas'}
+              </span>
             </button>
             <button
               type="button"
@@ -400,95 +410,97 @@ export const WizardView: React.FC<WizardViewProps> = ({
               })}
             </section>
 
-            {/* Escenarios de Inicio compatibles con el modo elegido */}
-            {(() => {
-              const compatibleScenarios = START_SCENARIOS.filter(
-                (sc) => sc.companyMode === companyMode
-              );
-              if (compatibleScenarios.length === 0) return null;
-              const gridColsClass =
-                compatibleScenarios.length === 1
-                  ? 'grid-cols-1'
-                  : compatibleScenarios.length === 2
-                  ? 'grid-cols-1 md:grid-cols-2'
-                  : 'grid-cols-1 md:grid-cols-3';
-              return (
-                <section
-                  data-testid="start-scenarios-grid"
-                  className="rounded-2xl bg-[#141923]/90 border border-white/10 p-3.5 sm:p-4 space-y-2.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs font-bold text-[#E5A93C] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      {companyMode === 'oficial'
-                        ? 'Escenario rápido para empresa oficial'
-                        : 'Escenarios rápidos para tu marca propia'}
-                    </div>
-                    <span className="text-xs text-slate-400">Opcional · editable en cada paso</span>
+            {/* Escenarios de Inicio: EXCLUSIVO de Modo Controlar Empresa (0 en Crear tu Empresa) */}
+            {companyMode === 'oficial' && (
+              <section
+                data-testid="start-scenarios-grid"
+                className="rounded-2xl bg-[#141923]/90 border border-[#E5A93C]/25 p-3.5 sm:p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-bold text-[#E5A93C] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Escenarios de Dirección (Controlar Empresa)
                   </div>
-                  <div className={`grid ${gridColsClass} gap-2.5`}>
-                    {compatibleScenarios.map((sc: StartScenarioPreset) => {
-                      const isActive =
-                        companyMode === sc.companyMode &&
-                        difficulty === sc.difficulty &&
-                        startingBudgetTier === sc.startingBudgetTier &&
-                        vacantTitlesStart === sc.vacantTitlesStart;
-                      const applyScenario = (id: StartScenarioId) => {
-                        const preset = START_SCENARIOS.find((item) => item.id === id);
-                        if (!preset) return;
-                        soundEngine.playSignContract();
-                        onChangeCompanyMode(preset.companyMode);
+                  <div className="flex items-center gap-2">
+                    {selectedScenarioId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundEngine.playClick();
+                          onSelectScenario(null);
+                        }}
+                        className="text-xs text-slate-300 hover:text-white underline cursor-pointer"
+                      >
+                        Sin escenario
+                      </button>
+                    )}
+                    <span className="text-xs text-slate-400">3 escenarios reales · opcional</span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                  {START_SCENARIOS.map((sc: StartScenarioPreset) => {
+                    const isActive = selectedScenarioId === sc.id;
+                    const applyScenario = (id: StartScenarioId) => {
+                      const preset = START_SCENARIOS.find((item) => item.id === id);
+                      if (!preset) return;
+                      soundEngine.playSignContract();
+                      onSelectScenario(isActive ? null : preset.id);
+                      if (!isActive) {
                         onChangeDifficulty(preset.difficulty);
                         onChangeStartingBudgetTier(preset.startingBudgetTier);
                         onChangeCampaignLength(preset.campaignLength);
                         onChangeVacantTitlesStart(preset.vacantTitlesStart);
                         onChangeWomensDivisionStart(preset.womensDivisionStart);
                         onChangeStartingInfraTier(preset.startingInfraTier);
-                        if (preset.companyMode === 'propia') {
-                          onSelectQuality(preset.rosterQuality);
-                          if (preset.focus) onChangeFocus(preset.focus);
-                        }
-                      };
-                      return (
-                        <button
-                          key={sc.id}
-                          type="button"
-                          data-testid={`scenario-card-${sc.id}`}
-                          onClick={() => applyScenario(sc.id)}
-                          className={`text-left p-3 rounded-xl border transition-colors cursor-pointer space-y-1.5 min-h-[44px] ${
-                            isActive
-                              ? 'bg-[#E5A93C]/12 border-[#E5A93C]'
-                              : 'bg-[#0B0E14] border-white/10 hover:border-white/25'
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="text-xs font-bold text-white leading-snug">{sc.title}</div>
+                      }
+                    };
+                    return (
+                      <button
+                        key={sc.id}
+                        type="button"
+                        data-testid={`scenario-card-${sc.id}`}
+                        aria-pressed={isActive}
+                        onClick={() => applyScenario(sc.id)}
+                        className={`text-left p-3 rounded-xl border transition-colors cursor-pointer space-y-1.5 min-h-[44px] ${
+                          isActive
+                            ? 'bg-[#E5A93C]/12 border-[#E5A93C] shadow-[0_0_0_1px_rgba(229,169,60,0.3)]'
+                            : 'bg-[#0B0E14] border-white/10 hover:border-white/25'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="text-xs font-bold text-white leading-snug">{sc.title}</div>
+                          <span
+                            className={`text-xs font-semibold shrink-0 ${
+                              isActive ? 'text-[#E5A93C]' : 'text-slate-400'
+                            }`}
+                          >
+                            {sc.difficultyLabel}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-400 leading-snug">{sc.tagline}</p>
+                        <div className="flex flex-wrap gap-1 pt-0.5">
+                          {sc.highlights.map((h) => (
                             <span
-                              className={`text-xs font-semibold shrink-0 ${
-                                isActive ? 'text-[#E5A93C]' : 'text-slate-400'
-                              }`}
+                              key={h}
+                              className="px-2 py-0.5 rounded bg-white/5 text-xs text-slate-300"
                             >
-                              {sc.difficultyLabel}
+                              {h}
                             </span>
+                          ))}
+                        </div>
+                        {isActive && (
+                          <div className="pt-1.5 border-t border-white/10 space-y-1 text-xs text-slate-300">
+                            <div><span className="text-[#E5A93C] font-semibold">Objetivo:</span> {sc.effects.objectiveSummary}</div>
+                            <div><span className="text-emerald-400 font-semibold">Éxito:</span> {sc.effects.winConditionSummary}</div>
+                            <div><span className="text-red-400 font-semibold">Riesgo:</span> {sc.effects.failConditionSummary}</div>
                           </div>
-                          <p className="text-xs text-slate-400 leading-snug">{sc.tagline}</p>
-                          <div className="flex flex-wrap gap-1 pt-0.5">
-                            {sc.highlights.map((h) => (
-                              <span
-                                key={h}
-                                className="px-2 py-0.5 rounded bg-white/5 text-xs text-slate-300"
-                              >
-                                {h}
-                              </span>
-                            ))}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })()}
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
 
             <div className="rounded-xl bg-[#141923] border border-white/10 p-2 space-y-2">
               <nav aria-label="Pasos de creación" className="grid grid-cols-3 gap-1.5">
