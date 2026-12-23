@@ -7,6 +7,11 @@ export interface FullBodyRenderEntry {
   readonly identityStatus: IdentityStatus;
 }
 
+export interface GmFullBodyRenderEntry {
+  readonly full: string;
+  readonly thumb: string;
+}
+
 export const ASSET_MANIFEST = {
   generatedFilesCount: 1085,
   totalAssetBytes: 34336394,
@@ -1062,6 +1067,7 @@ export const ASSET_MANIFEST = {
     "identityStatus": "approved"
   }
 } as Record<string, FullBodyRenderEntry>,
+  gmFullBodyRenders: {} as Record<string, GmFullBodyRenderEntry>,
   canonicalPortraits: [
   "/src/assets/portraits_canonical/aww_1.webp",
   "/src/assets/portraits_canonical/aww_2.webp",
