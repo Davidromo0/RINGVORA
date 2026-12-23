@@ -56,10 +56,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: './',
-          name: 'RingVora GM — Wrestling Promotion Simulator',
+          name: 'RINGVORA GM — Wrestling Promotion Simulator',
           short_name: 'RingVora GM',
           description:
-            'ROMVORA STUDIOS presenta RingVora GM. Build your wrestling empire: dirige tu promotora, ficha estrellas, reserva grandes PPV y domina la audiencia.',
+            'Build your wrestling empire. Simulador estratégico de General Manager de lucha libre profesional por ROMVORA STUDIOS.',
           lang: 'es',
           theme_color: '#0B0E14',
           background_color: '#0B0E14',
@@ -96,7 +96,7 @@ export default defineConfig(() => {
               urlPattern: /\.(?:webp|png|jpg|jpeg|mp3|ogg|wav)$/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'ringside-runtime-assets-v1',
+                cacheName: 'ringvora-runtime-assets-v1',
                 expiration: {
                   maxEntries: 900,
                   maxAgeSeconds: 60 * 60 * 24 * 30,

@@ -1,5 +1,5 @@
-# RingVora GM — Wrestling Promotion Simulator
-**ROMVORA STUDIOS** · *Build your wrestling empire.*
+# RINGVORA GM — Wrestling Promotion Simulator
+> **ROMVORA STUDIOS** · *Build your wrestling empire.*
 
 Simulador estratégico de **General Manager de lucha libre profesional** pensado para jugar en escritorio y móvil, 100 % local y compatible con instalación offline como **PWA**.
 
@@ -30,19 +30,18 @@ npm install
 # Ejecutar entorno de desarrollo (puerto 3000)
 npm run dev
 
-# Verificación completa (TypeScript + reglas UI + cero-SVG + renders + 229 tests + build PWA)
+# Verificación completa (TypeScript + reglas UI + 167 tests + build PWA)
 npm run verify
 
 # Comandos individuales
 npm run lint                       # tsc --noEmit
 node scripts/check-ui-rules.mjs    # 0 tokens < 12px y vistas <= 600 líneas
-npm test                           # 229 tests unitarios y de simulación
+npm test                           # 167 tests unitarios y de simulación
 npm run build                      # Compila dist/ + Service Worker PWA
 npm run preview                    # Previsualiza el build de producción
 ```
 
-- **APK (Android) e IPA (iOS) gratis y sin Mac:** consulta [`docs/APK_E_IPA_GRATIS.md`](./docs/APK_E_IPA_GRATIS.md) (workflows listos en `.github/workflows/build-android-apk.yml` y `.github/workflows/build-ios-ipa.yml`).
-- **Detalles técnicos Android (Capacitor):** consulta [`docs/ANDROID_CAPACITOR.md`](./docs/ANDROID_CAPACITOR.md).
+- **Preparación Android (Capacitor):** consulta [`docs/ANDROID_CAPACITOR.md`](./docs/ANDROID_CAPACITOR.md) (`Estado: Configurado`, requiere Node >= 24 y Android Studio localmente).
 
 ## Despliegue
 
@@ -78,5 +77,5 @@ En el panel de itch.io:
 - `src/utils/`: Persistencia `IndexedDB`/`localStorage` (`saveManager.ts`), preferencias (`preferences.ts`), telemetría local opt-in (`telemetry.ts`), WebAudio (`audio.ts`), tarjetas PNG (`shareCard.ts`), PWA (`usePWAInstall.ts`) y rutas (`assets.ts`).
 
 <!-- STATS:START -->
-> **Estado real verificado:** 229/229 tests pasando · 11 promociones oficiales · 277 luchadores únicos en catálogo · 183/277 renders de cuerpo completo con identidad aprobada (13 rechazados en `_rejected/`).
+> **Estado real verificado:** 167/167 tests pasando · 11 promociones oficiales · 277 luchadores únicos en catálogo · 127/277 renders de cuerpo completo con identidad aprobada (0 rechazados en `_rejected/`).
 <!-- STATS:END -->

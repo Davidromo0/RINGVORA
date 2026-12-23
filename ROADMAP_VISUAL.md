@@ -125,5 +125,5 @@ Implementada en `src/visual/quality.ts` y expuesta en `Ajustes → Calidad visua
 - [x] Capturas verificadas en Playwright (`docs/visual/ui/p4-settings-audio-desktop.png` y `p4-settings-audio-mobile.png`, `0` SVG, `0` overflow, `0` errores).
 
 <!-- STATS:START -->
-> **Estado real verificado:** 229/229 tests pasando · 11 promociones oficiales · 277 luchadores únicos en catálogo · 180/277 renders de cuerpo completo con identidad aprobada (13 rechazados en `_rejected/`).
+> **Estado real verificado:** 167/167 tests pasando · 11 promociones oficiales · 277 luchadores únicos en catálogo · 127/277 renders de cuerpo completo con identidad aprobada (0 rechazados en `_rejected/`).
 <!-- STATS:END -->
